@@ -1576,6 +1576,336 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
 .chip-v small{font-size:12px}
 .hud-name{font-size:19px}
 
+/* ============================ PASSE 5 : MENUS ============================ */
+/* barre du bas : 5 onglets, Accueil au centre */
+#tabbar.tab5{grid-template-columns:repeat(5,1fr);overflow:visible}
+#tabbar.tab5 button .tab-ico{position:relative}
+#tabbar.tab5 .tab-main .tab-ico{width:54px;height:54px;margin-top:-24px;border-radius:50%;border:2px solid rgba(244,194,79,.55);
+  background:radial-gradient(circle at 50% 30%,#2a3850,#0b111a 75%);box-shadow:0 -4px 18px rgba(0,0,0,.6),0 0 0 4px rgba(6,9,14,.95)}
+#tabbar.tab5 .tab-main .tab-ico svg{width:26px;height:26px}
+#tabbar.tab5 .tab-main.on .tab-ico{transform:none;border-color:var(--gold);background:radial-gradient(circle at 50% 30%,#ffe592,#d8961b 80%);box-shadow:0 0 20px rgba(244,194,79,.55),0 0 0 4px rgba(6,9,14,.95)}
+#tabbar.tab5 .tab-main.on .tab-ico svg{color:#2a1a02;filter:none}
+#tabbar.tab5 .tab-main.on::before{display:none}
+.tab-badge,.bell-badge{position:absolute;top:-3px;right:2px;min-width:17px;height:17px;padding:1px 4px 0;border-radius:9px;background:var(--red);border:1.5px solid #0a0e14;color:#fff;font-family:var(--fb);font-weight:800;font-size:11px;line-height:14px;text-align:center}
+.tab-badge[hidden],.bell-badge[hidden]{display:none}
+
+/* cloche du journal (accueil) */
+.bb-bell{position:relative;margin-left:auto;flex:none;width:44px;height:44px;min-height:44px;padding:0;border-radius:13px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.25));color:var(--goldtxt);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.bb-bell svg{width:24px;height:24px}
+.bb-bell .bell-badge{top:-6px;right:-6px}
+.bb-bell:has(.bell-badge:not([hidden])) svg{animation:ring 2.4s ease-in-out infinite;transform-origin:50% 10%}
+@keyframes ring{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(14deg)}82%{transform:rotate(-12deg)}89%{transform:rotate(7deg)}95%{transform:rotate(-4deg)}}
+
+/* journal de guerre : panneau latéral */
+#newsDrawer{position:fixed;inset:0;z-index:120;pointer-events:none}
+#newsDrawer .nd-scrim{position:absolute;inset:0;background:rgba(2,4,8,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);opacity:0;transition:opacity .3s}
+#newsDrawer .nd-panel{position:absolute;top:0;right:0;bottom:0;width:min(88vw,400px);display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#121a26,#070a0f);border-left:1px solid rgba(244,194,79,.35);box-shadow:-20px 0 50px rgba(0,0,0,.7);
+  transform:translateX(105%);transition:transform .38s cubic-bezier(.2,.9,.25,1);padding-top:env(safe-area-inset-top)}
+#newsDrawer.open{pointer-events:auto}
+#newsDrawer.open .nd-scrim{opacity:1}
+#newsDrawer.open .nd-panel{transform:none}
+.nd-head{display:flex;align-items:center;gap:11px;padding:16px 14px 13px;border-bottom:1px solid var(--line)}
+.nd-head>svg{width:30px;height:30px;color:var(--gold);flex:none}
+.nd-head .cmd-x{margin-left:auto}
+.nd-t{font-family:var(--fd);font-weight:600;font-size:26px;line-height:.9;letter-spacing:.05em}
+.nd-s{font-size:11.5px;font-weight:700;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin-top:3px}
+#newsDrawer #newslist{flex:1;overflow-y:auto;padding:12px 14px 30px 30px;position:relative}
+#newsDrawer #newslist::before{content:"";position:absolute;left:17px;top:18px;bottom:20px;width:2px;background:linear-gradient(180deg,var(--gold),rgba(244,194,79,.05))}
+#newsDrawer .news-item{position:relative;margin:0 0 10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.035);font-size:14px;line-height:1.35}
+#newsDrawer .news-item::before{content:"";position:absolute;left:-17px;top:14px;width:10px;height:10px;border-radius:50%;background:#0b111a;border:2px solid var(--gold)}
+#newsDrawer .news-item:first-child{border-color:rgba(244,194,79,.45);background:rgba(244,194,79,.07)}
+#newsDrawer .news-item:first-child::before{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+#newsDrawer .news-item small{display:block;margin-top:5px;font-family:var(--fd);font-size:14px;letter-spacing:.06em;color:var(--dim)}
+
+/* clan */
+.clan-card{display:flex;align-items:center;gap:13px;padding:13px;border-radius:16px;border:1px solid rgba(54,180,255,.35);
+  background:radial-gradient(120% 120% at 0% 0%,rgba(54,180,255,.2),transparent 55%),linear-gradient(180deg,#152233,#0b111a);box-shadow:var(--surface-hi)}
+.cc-crest svg{width:64px;height:64px;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.cc-id{min-width:0}
+.cc-k{font-size:11.5px;font-weight:800;letter-spacing:.18em;color:var(--blue)}
+.cc-n{font-family:var(--fd);font-weight:600;font-size:32px;line-height:.95;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-s{font-size:13px;color:var(--dim);font-weight:600}
+.cc-s b{color:#fff}
+.clan-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 10px}
+.clan-stats div{display:flex;flex-direction:column;align-items:center;padding:7px 2px 6px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.clan-stats b{font-family:var(--fd);font-weight:600;font-size:24px;line-height:1;color:var(--goldtxt)}
+.clan-stats sup{font-size:12px}
+.clan-stats span{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+#teamTabs{display:flex;gap:4px}
+#teamTabs button{flex:1 1 auto;padding-left:4px;padding-right:4px;font-size:14px;letter-spacing:.03em}
+#teamTabs button[data-ttab="chat"]{flex-grow:.6}
+.chat-rule{display:flex;align-items:center;gap:7px;margin:2px 0 10px;padding:8px 11px;border-radius:12px;border:1px dashed rgba(244,194,79,.3);font-size:12.5px;font-weight:600;color:var(--dim)}
+.chat-rule svg{width:16px;height:16px;flex:none}
+#ttab-chat #chatlog{min-height:calc(100svh - 470px);border-radius:14px;padding:10px;background:rgba(0,0,0,.25);border:1px solid var(--line)}
+
+/* offre exclusive */
+.offer{position:relative;display:flex;align-items:center;gap:12px;margin:10px 10px 8px;padding:10px 12px 10px 10px;border-radius:16px;overflow:hidden;cursor:pointer;
+  border:1px solid rgba(255,140,60,.55);background:radial-gradient(90% 140% at 0% 50%,rgba(255,110,40,.35),transparent 60%),linear-gradient(100deg,#2a0f0a,#140a10 55%,#0b0e15);
+  box-shadow:0 10px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.offer .of-rays{position:absolute;left:-40px;top:50%;width:200px;height:200px;margin-top:-100px;pointer-events:none;opacity:.35;
+  background:repeating-conic-gradient(from 0deg,rgba(255,170,80,.5) 0 8deg,transparent 8deg 24deg);animation:spin 16s linear infinite;-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.offer .skin-card{width:52px;transform:rotate(-8deg);animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:rotate(-4deg) translateY(-4px)}}
+.of-txt{position:relative;display:flex;flex-direction:column;min-width:0;flex:1}
+.of-k{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;letter-spacing:.16em}
+.of-k i{font-style:normal;color:#ffb27a}
+.of-k em{font-style:normal;padding:1px 5px;border-radius:5px;background:var(--red);color:#fff;letter-spacing:.04em}
+.of-t{font-family:var(--fd);font-weight:600;font-size:27px;line-height:.95;letter-spacing:.04em;color:#fff;text-shadow:0 0 18px rgba(255,120,40,.6)}
+.of-s{font-size:12px;font-weight:600;color:#d7b9a8;white-space:nowrap}
+.of-s b{font-family:var(--fd);font-size:14px;color:#fff;letter-spacing:.05em}
+.of-btn{position:relative;flex:none;display:flex;align-items:center;gap:4px;padding:8px 10px 6px;border-radius:12px;background:var(--btn-gold);color:#2a1a02;
+  font-family:var(--fd);font-weight:600;font-size:22px;line-height:1;border:1px solid #ffeab0;box-shadow:0 6px 16px rgba(244,194,79,.3)}
+.of-btn s{font-size:14px;opacity:.6}
+.of-btn svg{width:16px;height:16px;margin-top:-3px}
+.of-btn.owned{background:linear-gradient(180deg,#2e3a4d,#151c27);color:#fff;border-color:var(--line);box-shadow:none}
+.of-own{color:var(--green)}
+.offer.big{margin:0 0 6px;padding:14px}
+.offer.big .skin-card{width:72px}
+.offer.big .of-t{font-size:32px}
+
+/* aperçu de dos de carte */
+.skin-card{position:relative;display:block;width:60px;aspect-ratio:4/5;flex:none;border-radius:10px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.skin-card .face{border-radius:9px}
+.skin-card .face.back .brand{font-size:9px;line-height:1.05}
+.skin-card .face.back .cb-logo{width:52%}
+
+/* boutique */
+.shop-head{display:flex;align-items:center;gap:11px;margin:2px 0 12px}
+.shop-head>svg{width:34px;height:34px;color:var(--gold);flex:none}
+.shop-head h2{margin:0;font-size:32px;line-height:.9}
+.sh-sub{font-size:12px;font-weight:600;color:var(--dim)}
+.shop-sec{display:flex;align-items:baseline;justify-content:space-between;margin:14px 2px 8px}
+.shop-sec h3{margin:0;font-size:20px;letter-spacing:.08em}
+.shop-sec span{font-size:12px;font-weight:700;color:var(--dim);letter-spacing:.06em}
+.skin-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.skin-tile{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 3px 7px;border-radius:13px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(0,0,0,.25));color:#fff;cursor:pointer}
+.skin-tile .skin-card{width:100%;max-width:56px}
+.skin-tile.eq{border-color:var(--green);box-shadow:0 0 0 1px rgba(56,224,140,.35),0 0 14px rgba(56,224,140,.2)}
+.st-n{font-size:10.5px;font-weight:800;letter-spacing:.02em;line-height:1.1;text-align:center;min-height:23px;display:flex;align-items:center}
+.st-p{display:flex;align-items:center;gap:2px;font-family:var(--fd);font-weight:600;font-size:16px;line-height:1;color:var(--goldtxt)}
+.st-p svg{width:13px;height:13px;margin-top:-2px}
+.skin-tile.eq .st-p{color:var(--green);font-size:13px}
+.pack-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pack{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 3px 8px;border-radius:13px;cursor:pointer;color:#fff;
+  border:1px solid rgba(244,194,79,.35);background:radial-gradient(80% 60% at 50% 25%,rgba(244,194,79,.22),transparent 70%),linear-gradient(180deg,#1b2433,#0b111a)}
+.pack.off{filter:grayscale(.7) brightness(.75)}
+.pk-ico{display:flex;justify-content:center;height:28px;align-items:center}
+.pk-ico svg{width:22px;height:22px;margin:0 -5px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+.pk-amt{font-family:var(--fd);font-weight:600;font-size:21px;line-height:1;color:var(--goldtxt)}
+.pk-l{font-size:9.5px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.04em;text-align:center;line-height:1.1}
+.pk-price{display:flex;align-items:center;gap:3px;margin-top:4px;padding:3px 7px 1px;border-radius:8px;background:rgba(56,224,140,.14);border:1px solid rgba(56,224,140,.35);font-family:var(--fd);font-size:15px;color:#bff5d6}
+.pk-price svg{width:13px;height:13px;margin-top:-2px}
+.shop-pass{display:flex;align-items:center;gap:11px;width:100%;margin:14px 0 4px;padding:12px;border-radius:14px;cursor:pointer;text-align:left;color:#fff;
+  border:1px solid rgba(244,194,79,.5);background:linear-gradient(100deg,rgba(244,194,79,.22),#111823 60%)}
+.shop-pass svg{width:34px;height:34px;flex:none}
+.shop-pass b{display:block;font-family:var(--fd);font-weight:600;font-size:22px;letter-spacing:.05em;line-height:1}
+.shop-pass small{font-size:12px;color:var(--dim);font-weight:600}
+.shop-pass i{margin-left:auto;font-style:normal;font-size:28px;color:var(--gold)}
+.skin-modal{text-align:center}
+.skin-modal .sm-prev{display:flex;justify-content:center;margin:8px 0 10px;perspective:600px}
+.skin-modal .sm-prev .skin-card{width:130px;animation:smSpin 3.5s ease-in-out infinite}
+@keyframes smSpin{0%,100%{transform:rotateY(-14deg) rotateX(4deg)}50%{transform:rotateY(14deg) rotateX(-4deg)}}
+.skin-modal .skin-card .face.back .brand{font-size:18px}
+.skin-modal h3{font-size:30px;margin:4px 0 0}
+.sm-rar{display:inline-block;padding:3px 10px 1px;border-radius:8px;font-family:var(--fd);font-size:15px;letter-spacing:.12em;background:#2b3546}
+.sm-rar.r-rare{background:#1b4f82}.sm-rar.r-epique{background:#5b2d8f}.sm-rar.r-legendaire{background:linear-gradient(90deg,#d8561b,#f4a33a);color:#2a0d02}
+.gold-btn{background:var(--btn-gold)!important;color:#2a1a02!important;border-color:#ffeab0!important}
+
+/* skins de dos de carte */
+.cbs-rouge.face.back,[data-cb="rouge"] .card .face.back{border-color:rgba(255,61,77,.75);
+  background:radial-gradient(80% 50% at 50% 40%,rgba(255,61,77,.35),transparent 70%),repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 2px,transparent 2px 9px),linear-gradient(170deg,#3a0d13 0%,#1a0609 60%,#090203 100%)}
+.cbs-camo.face.back,[data-cb="camo"] .card .face.back{border-color:rgba(150,180,110,.7);
+  background:radial-gradient(30% 22% at 20% 25%,#3d4a2a 60%,transparent 62%),radial-gradient(28% 20% at 75% 35%,#26301b 60%,transparent 62%),radial-gradient(34% 24% at 40% 75%,#4a5634 60%,transparent 62%),radial-gradient(22% 18% at 85% 85%,#1b2214 60%,transparent 62%),linear-gradient(170deg,#2f3a22,#161c10)}
+.cbs-neon.face.back,[data-cb="neon"] .card .face.back{border-color:#36e0ff;box-shadow:inset 0 0 18px rgba(54,224,255,.45),0 0 12px rgba(54,224,255,.4);
+  background:linear-gradient(rgba(54,224,255,.14) 1px,transparent 1px) 0 0/100% 12px,linear-gradient(90deg,rgba(54,224,255,.14) 1px,transparent 1px) 0 0/12px 100%,radial-gradient(70% 50% at 50% 40%,rgba(54,180,255,.35),transparent 70%),linear-gradient(170deg,#06162a,#020812)}
+.cbs-or.face.back,[data-cb="or"] .card .face.back{border-color:#fff1c2;
+  background:radial-gradient(70% 45% at 50% 38%,rgba(255,255,255,.45),transparent 70%),repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 2px,transparent 2px 7px),linear-gradient(160deg,#ffe8a3 0%,#e2a73a 45%,#8a5410 100%)}
+.cbs-or.face.back .brand,[data-cb="or"] .card .face.back .brand{color:#2a1a02;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.cbs-phenix.face.back,[data-cb="phenix"] .card .face.back{border-color:#ffb03a;box-shadow:inset 0 0 22px rgba(255,120,30,.5),0 0 14px rgba(255,120,30,.45);
+  background:radial-gradient(60% 45% at 50% 105%,#ffd35a 0%,#ff7a1a 35%,transparent 70%),radial-gradient(35% 30% at 20% 95%,rgba(255,80,20,.8),transparent 70%),radial-gradient(35% 30% at 80% 95%,rgba(255,80,20,.8),transparent 70%),linear-gradient(175deg,#2b0606 0%,#170303 60%,#3a0b03 100%);
+  background-size:100% 100%;animation:phx 2.4s ease-in-out infinite alternate}
+@keyframes phx{to{filter:brightness(1.18) saturate(1.2)}}
+
+/* ============================ PASSE 6 : ÉCONOMIE ============================ */
+.sec-lock{display:flex;align-items:center;gap:4px;color:#9ff0c4!important}
+.sec-lock svg{width:13px;height:13px}
+.gold-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.gpack{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 4px 8px;border-radius:14px;cursor:pointer;color:#fff;overflow:hidden;
+  border:1px solid rgba(244,194,79,.4);background:radial-gradient(90% 60% at 50% 22%,rgba(244,194,79,.28),transparent 70%),linear-gradient(180deg,#1d2636,#0b111a);box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.gpack.hot{border-color:var(--gold);box-shadow:0 0 0 1px rgba(244,194,79,.5),0 0 18px rgba(244,194,79,.25)}
+.gpack::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-18deg);animation:gshine 4.5s ease-in-out infinite}
+.gpack:nth-child(2)::after{animation-delay:.7s}.gpack:nth-child(3)::after{animation-delay:1.4s}.gpack:nth-child(4)::after{animation-delay:2.1s}.gpack:nth-child(5)::after{animation-delay:2.8s}.gpack:nth-child(6)::after{animation-delay:3.5s}
+@keyframes gshine{0%,60%{left:-60%}85%,100%{left:130%}}
+.gp-tag{position:absolute;top:0;left:0;right:0;padding:2px 0 1px;background:linear-gradient(90deg,#d8561b,#ff3d4d);font-size:9px;font-weight:800;letter-spacing:.1em;text-align:center}
+.gp-ico{display:flex;justify-content:center;align-items:flex-end;height:34px;margin-top:4px}
+.gp-ico svg{width:24px;height:24px;margin:0 -7px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+.gp-ico svg:nth-child(2n){transform:translateY(-6px)}
+.gp-amt{font-family:var(--fd);font-weight:600;font-size:25px;line-height:1;color:var(--goldtxt);margin-top:2px}
+.gp-bonus{font-size:10px;font-weight:700;color:#9ff0c4;min-height:12px;line-height:1.1;text-align:center}
+.gp-price{width:100%;margin-top:6px;padding:5px 0 3px;border-radius:9px;background:var(--btn-blue);border:1px solid #9fdcff;font-family:var(--fd);font-weight:600;font-size:19px;line-height:1;text-align:center;color:#fff}
+.rpack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.rpack{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 4px 8px;border-radius:14px;cursor:pointer;color:#fff;overflow:hidden;
+  border:1px solid var(--line);background:linear-gradient(180deg,#182131,#0b111a)}
+.rpack.en{background:radial-gradient(90% 60% at 50% 22%,rgba(56,224,140,.22),transparent 70%),linear-gradient(180deg,#152530,#0b111a);border-color:rgba(56,224,140,.35)}
+.rpack.bi{background:radial-gradient(90% 60% at 50% 22%,rgba(120,220,140,.16),transparent 70%),linear-gradient(180deg,#1a2430,#0b111a)}
+.rpack.off{filter:grayscale(.6) brightness(.78)}
+.rp-ico{display:flex;justify-content:center;align-items:center;height:28px}
+.rp-ico svg{width:22px;height:22px;margin:0 -4px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.7))}
+.rp-amt{font-family:var(--fd);font-weight:600;font-size:23px;line-height:1}
+.rpack.en .rp-amt{color:#8dffc4}
+.rp-l{font-size:10px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.04em}
+.rp-price{display:flex;align-items:center;justify-content:center;gap:3px;width:100%;margin-top:6px;padding:5px 0 3px;border-radius:9px;background:var(--btn-gold);border:1px solid #ffeab0;color:#2a1a02;font-family:var(--fd);font-weight:600;font-size:18px;line-height:1}
+.rp-price svg{width:14px;height:14px;margin-top:-3px}
+.reserve-card{display:flex;align-items:center;gap:10px;margin:0 0 8px;padding:9px 10px;border-radius:13px;border:1px solid rgba(56,224,140,.35);background:linear-gradient(100deg,rgba(56,224,140,.14),rgba(10,16,24,.9) 70%)}
+.rc-ico{flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(56,224,140,.18)}
+.rc-ico svg{width:22px;height:22px}
+.rc-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.rc-txt b{font-family:var(--fd);font-weight:600;font-size:18px;letter-spacing:.05em;line-height:1}
+.rc-txt span{font-size:11.5px;font-weight:600;color:var(--dim);line-height:1.25}
+.rc-btn{flex:none;padding:7px 10px 5px;border-radius:10px;border:1px solid #c3f5d6;background:linear-gradient(180deg,#5ef0a0,#16a35a);color:#05301a;font-family:var(--fd);font-weight:600;font-size:16px;line-height:1;cursor:pointer}
+.rc-btn:disabled{background:#2a3444;border-color:var(--line);color:#8b98ab;cursor:default}
+#ndReserve{padding:12px 14px 0}
+#ndReserve .reserve-card{margin:0}
+.en-bank{position:absolute;left:-6px;bottom:-7px;padding:1px 5px 0;border-radius:8px;background:linear-gradient(180deg,#5ef0a0,#16a35a);border:1.5px solid #0a0e14;color:#05301a;font-family:var(--fb);font-weight:800;font-size:10.5px;line-height:13px;animation:bankPulse 1.8s ease-in-out infinite}
+.en-bank[hidden]{display:none}
+@keyframes bankPulse{50%{box-shadow:0 0 10px #38e08c}}
+.reserve-modal,.confirm-modal,.pay-ok{text-align:center}
+.rm-ico,.cm-ico{width:64px;height:64px;margin:0 auto 6px;border-radius:18px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(56,224,140,.35),rgba(56,224,140,.05) 70%);border:1px solid rgba(56,224,140,.4)}
+.cm-ico.bi{background:radial-gradient(circle,rgba(244,194,79,.3),rgba(244,194,79,.05) 70%);border-color:rgba(244,194,79,.4)}
+.rm-ico svg,.cm-ico svg{width:38px;height:38px}
+.rm-now{font-family:var(--fd);font-size:24px;color:var(--dim);margin:-4px 0 4px}
+.rm-now b{font-size:42px;color:#8dffc4}
+.cm-what{font-family:var(--fd);font-weight:600;font-size:34px;line-height:1;color:var(--goldtxt);margin:2px 0 10px}
+.pay-modal{text-align:left}
+.pm-head{display:flex;align-items:center;gap:7px;font-family:var(--fd);font-weight:600;font-size:22px;letter-spacing:.08em;color:#9ff0c4;margin-bottom:10px}
+.pm-head svg{width:20px;height:20px}
+.pm-item{display:flex;align-items:center;gap:14px;padding:12px;border-radius:13px;border:1px solid rgba(244,194,79,.35);background:rgba(244,194,79,.08)}
+.pm-item b{display:block;font-family:var(--fd);font-weight:600;font-size:30px;line-height:1;color:var(--goldtxt)}
+.pm-item small{font-size:12px;color:var(--dim);font-weight:600}
+.pm-item .gp-ico{margin:0 6px}
+.pm-total{display:flex;justify-content:space-between;align-items:baseline;margin:12px 2px}
+.pm-total span{font-weight:700;color:var(--dim)}
+.pm-total b{font-family:var(--fd);font-weight:600;font-size:30px}
+.pm-method{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:50px;margin-bottom:8px;border-radius:13px;font-family:var(--fb);font-weight:800;font-size:16px;cursor:pointer}
+.pm-method svg{width:20px;height:20px}
+.pm-method.mobile{background:#f2f4f7;color:#0b0f15;border:1px solid #fff}
+.pm-method.card{background:var(--btn-blue);color:#fff;border:1px solid #9fdcff}
+.pay-modal.busy .pm-method{opacity:.6;pointer-events:none}
+.pm-spin{width:16px;height:16px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite}
+.pm-note{font-size:11.5px;color:var(--dim);line-height:1.35;margin:4px 2px 10px}
+.po-burst{display:flex;justify-content:center;height:60px;align-items:center;animation:poIn .6s cubic-bezier(.2,1.6,.4,1) both}
+.po-burst svg{width:40px;height:40px;margin:0 -9px;filter:drop-shadow(0 0 12px rgba(244,194,79,.7))}
+.po-burst svg:nth-child(2n){transform:translateY(-10px)}
+@keyframes poIn{from{transform:scale(.3);opacity:0}}
+.po-amt{font-family:var(--fd);font-weight:600;font-size:46px;line-height:1;color:var(--goldtxt);text-shadow:0 0 20px rgba(244,194,79,.6)}
+
+/* ============================ PASSE 7 : DÉMARRAGE + CLANS ============================ */
+#splash{overflow-y:auto;justify-content:flex-start;padding-top:max(36px,env(safe-area-inset-top))}
+#splash:not(.ready){justify-content:center}
+.nat-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;max-height:132px;overflow-y:auto;padding:6px;border-radius:12px;border:1px solid rgba(244,194,79,.25);background:rgba(4,7,11,.7)}
+.nat{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 0 3px;border-radius:9px;border:1px solid transparent;background:rgba(255,255,255,.04);color:#fff;cursor:pointer}
+.nat span{font-size:22px;line-height:1.1}
+.nat small{font-size:8px;font-weight:700;color:var(--dim);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px}
+.nat.on{border-color:var(--gold);background:rgba(244,194,79,.18);box-shadow:0 0 10px rgba(244,194,79,.35)}
+.nat.on small{color:var(--goldtxt)}
+.sp-back{position:relative;z-index:1;display:none;flex-direction:column;align-items:center;gap:12px;width:min(84vw,330px)}
+#splash.ready.returning .sp-form{display:none}
+#splash.ready.returning .sp-back{display:flex;animation:spIn .6s both}
+#splash.returning .sp-back .sp-play{display:block;width:100%}
+.sb-hello{display:flex;flex-direction:column;align-items:center;line-height:1}
+.sb-hello span{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.sb-hello b{font-family:var(--fd);font-weight:600;font-size:40px;letter-spacing:.04em}
+.sb-hello small{font-size:14px;font-weight:700;color:var(--goldtxt)}
+
+#clanFinder{position:fixed;inset:0;z-index:230;pointer-events:none}
+#clanFinder::before{content:"";position:absolute;inset:0;background:rgba(2,4,8,.7);opacity:0;transition:opacity .3s}
+#clanFinder.open{pointer-events:auto}
+#clanFinder.open::before{opacity:1}
+.cf-panel{position:absolute;left:0;right:0;bottom:0;top:max(14px,env(safe-area-inset-top));max-width:540px;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;
+  border-radius:22px 22px 0 0;border:1px solid rgba(244,194,79,.35);border-bottom:none;background:linear-gradient(180deg,#141d2a,#070a0f 60%);box-shadow:0 -20px 50px rgba(0,0,0,.7);
+  transform:translateY(105%);transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+#clanFinder.open .cf-panel{transform:none}
+.cf-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 10px}
+.cf-head svg{width:46px;height:46px}
+.cf-k{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--blue)}
+.cf-t{font-family:var(--fd);font-weight:600;font-size:32px;line-height:.95;letter-spacing:.04em}
+.cf-search{display:flex;align-items:center;gap:8px;margin:0 14px 8px;padding:0 12px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.35)}
+.cf-search svg{width:18px;height:18px;color:var(--dim);flex:none}
+.cf-search input{flex:1;min-width:0;height:100%;border:none;background:none;outline:none;color:#fff;font-family:var(--fb);font-weight:600;font-size:16px}
+.cf-filters{display:flex;gap:6px;padding:0 14px 8px}
+.cf-chip{padding:6px 12px 5px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--dim);font-family:var(--fb);font-weight:700;font-size:13px;cursor:pointer}
+.cf-chip.on{border-color:var(--blue);background:rgba(54,180,255,.16);color:#d8f0ff}
+.cf-chip.on::before{content:"✓ "}
+.cf-sort{display:flex;align-items:center;gap:4px;margin:0 14px 8px;padding:3px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid var(--line)}
+.cf-sort span{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--dim);padding:0 6px;text-transform:uppercase}
+.cf-sort button{flex:1;padding:7px 0 5px;border-radius:9px;border:none;background:none;color:var(--dim);font-family:var(--fd);font-weight:500;font-size:16px;letter-spacing:.04em;cursor:pointer}
+.cf-sort button.on{background:var(--btn-gold);color:#2a1a02}
+.cf-cols,.cf-row{display:grid;grid-template-columns:1fr 50px 50px 54px 78px;align-items:center;gap:4px}
+.cf-cols{padding:0 16px 4px 64px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.cf-cols span{text-align:center}.cf-cols span:first-child{text-align:left;margin-left:-48px}
+.cf-list{flex:1;overflow-y:auto;padding:2px 14px 12px}
+.cf-row{grid-template-columns:42px 1fr 50px 50px 54px 78px;padding:7px 8px;margin-bottom:6px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.035)}
+.cf-cols{grid-template-columns:1fr 50px 50px 54px 78px}
+.cf-crest svg{width:40px;height:40px;display:block}
+.cf-name{min-width:0;display:flex;flex-direction:column}
+.cf-name b{font-family:var(--fd);font-weight:600;font-size:19px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf-name small{font-size:11px;color:var(--dim);font-weight:600}
+.cf-num{text-align:center;font-family:var(--fd);font-weight:600;font-size:18px;line-height:1}
+.cf-num small{font-size:12px;color:var(--dim)}
+.cf-join{height:32px;border-radius:10px;border:1px solid #c3f5d6;background:linear-gradient(180deg,#5ef0a0,#16a35a);color:#05301a;font-family:var(--fd);font-weight:600;font-size:15px;cursor:pointer}
+.cf-join:disabled{background:#232c3a;border-color:var(--line);color:#7d8a9d;cursor:default}
+.cf-row.full{opacity:.75}
+.cf-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:30px 18px;text-align:center;border-radius:16px;border:1px dashed rgba(244,194,79,.3)}
+.cf-empty svg{width:54px;height:54px;opacity:.5}
+.cf-empty b{font-family:var(--fd);font-weight:600;font-size:22px;letter-spacing:.06em}
+.cf-empty span{font-size:13px;font-weight:600;color:var(--dim);line-height:1.4}
+.cf-create{padding:10px 14px max(14px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:rgba(5,8,12,.95)}
+.cf-new{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:14px;border:1px solid #ffeab0;background:var(--btn-gold);color:#2a1a02;cursor:pointer;text-align:left;box-shadow:0 8px 24px rgba(244,194,79,.28)}
+.cn-ico{flex:none;width:36px;height:36px;border-radius:11px;background:rgba(42,26,2,.18);display:flex;align-items:center;justify-content:center}
+.cn-ico svg{width:22px;height:22px}
+.cn-txt{display:flex;flex-direction:column;flex:1}
+.cn-txt b{font-family:var(--fd);font-weight:600;font-size:24px;line-height:1;letter-spacing:.05em}
+.cn-txt small{font-size:12px;font-weight:700;opacity:.75}
+.cn-price{display:flex;align-items:center;gap:3px;padding:6px 10px 4px;border-radius:10px;background:rgba(42,26,2,.85);color:var(--goldtxt);font-family:var(--fd);font-weight:600;font-size:22px;line-height:1}
+.cn-price svg,.cs-buy svg{width:18px;height:18px;margin-top:-3px;vertical-align:middle}
+.cf-sheet{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;padding:14px 16px max(16px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#141d2a,#070a0f);
+  transform:translateX(105%);transition:transform .38s cubic-bezier(.2,.9,.25,1);overflow-y:auto}
+.cf-sheet.open{transform:none}
+.cs-head{display:flex;align-items:center;gap:10px}
+.cs-t{font-family:var(--fd);font-weight:600;font-size:28px;letter-spacing:.05em}
+.cs-prev{display:flex;flex-direction:column;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--line);background:radial-gradient(80% 70% at 50% 30%,rgba(54,180,255,.16),transparent 70%)}
+.cs-prev svg{width:96px;height:96px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6));animation:float 3s ease-in-out infinite}
+.cp-n{font-family:var(--fd);font-weight:600;font-size:28px;line-height:1;margin-top:6px;letter-spacing:.04em}
+.cp-s{font-size:13px;font-weight:600;color:var(--dim)}
+.cs-colors{display:flex;gap:8px;flex-wrap:wrap}
+.cs-col{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.15);background:var(--c);cursor:pointer;box-shadow:inset 0 -4px 8px rgba(0,0,0,.35)}
+.cs-col.on{border-color:#fff;box-shadow:0 0 0 3px var(--c),0 0 14px var(--c)}
+#clanFinder .sp-field input{width:100%;height:48px;border-radius:12px;border:1px solid rgba(244,194,79,.35);background:rgba(4,7,11,.78);color:#fff;font-family:var(--fd);font-size:23px;padding:5px 14px 0;outline:none}
+#clanFinder .sp-field span{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--steel)}
+.cs-buy{display:block!important;width:100%;min-width:0;margin:0}
+.cs-buy:disabled{filter:grayscale(1) brightness(.7)}
+
+.cf-cols,.cf-row{grid-template-columns:40px minmax(0,1fr) 40px 38px 44px 70px!important;gap:4px}
+.cf-cols{padding:0 22px 4px 22px}
+.cf-cols span:nth-child(2){text-align:left}
+.cf-join{font-size:14px;padding:0 2px}
+.cf-crest svg{width:38px;height:38px}
+.cf-num{font-size:16px}
+/* retouches passe 7 */
+.cf-cols svg{width:16px;height:16px;display:block;margin:0 auto;color:var(--dim)}
+.cf-cols span{display:flex;justify-content:center}.cf-cols span:nth-child(2){justify-content:flex-start}
+.rp-price{background:linear-gradient(180deg,#2a2011,#140e05);border-color:rgba(244,194,79,.55);color:var(--goldtxt)}
+.rp-price svg{width:16px;height:16px}
+.of-btn{background:linear-gradient(180deg,#2a2011,#140e05);border-color:var(--gold);color:var(--goldtxt);box-shadow:0 0 16px rgba(244,194,79,.3)}
+.of-btn svg{width:18px;height:18px}
+.of-btn s{color:#b9a272;opacity:.8}
+.offer .of-s{white-space:normal;line-height:1.2}
+.offer .of-s b{white-space:nowrap}
+.cs-buy svg{width:30px!important;height:30px!important;filter:drop-shadow(0 0 1px #2a1a02) drop-shadow(0 0 1px #2a1a02)}
+
 </style>
 </head>
 <body>
@@ -1645,6 +1975,7 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
   <circle cx="40" cy="34" r="4" fill="#e01e2b"/>
 </symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path class="ico-line" d="M3.5 10.5L12 3.8l8.5 6.7V20a1 1 0 0 1-1 1H15v-6.2H9V21H4.5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><path class="ico-line" d="M5 8.5h14l-1.1 11.4a1 1 0 0 1-1 .9H7.1a1 1 0 0 1-1-.9z"/><path class="ico-line" d="M9 11V7a3 3 0 0 1 6 0v4"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle class="ico-line" cx="12" cy="8" r="4"/><path class="ico-line" d="M4 21c1.4-4.2 4.4-6.2 8-6.2s6.6 2 8 6.2"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><circle class="ico-line" cx="9" cy="8.5" r="3.5"/><path class="ico-line" d="M2.5 20c1-3.6 3.6-5.6 6.5-5.6s5.5 2 6.5 5.6"/><circle class="ico-line" cx="17" cy="9" r="2.7"/><path class="ico-line" d="M16.6 14.4c2.6.2 4.2 2 4.9 5"/></symbol>
 <symbol id="i-bell" viewBox="0 0 24 24"><path class="ico-line" d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.6 2H4.4z"/><path class="ico-line" d="M10 21a2.2 2.2 0 0 0 4 0"/></symbol>
@@ -1659,12 +1990,13 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
   <div class="sp-load" aria-hidden="true"><i></i></div>
   <div class="sp-hint">Déploiement des troupes…</div>
   <form class="sp-form" id="spForm" autocomplete="off" novalidate>
+    <div class="sp-field"><span>Ta nationalité</span><div class="nat-grid" id="natGrid" data-keep-emoji></div></div>
     <label class="sp-field"><span>Ton pseudo</span><input id="spPseudo" maxlength="16" placeholder="Ex. Shadow47" spellcheck="false" autocapitalize="off" /></label>
-    <label class="sp-field"><span>Nom de ton clan</span><input id="spClan" maxlength="20" placeholder="Ex. Les Loups" spellcheck="false" /></label>
     <div class="sp-err" id="spErr" role="alert"></div>
-    <button class="sp-play" id="spPlay" type="submit">JOUER</button>
-    <div class="sp-note">Nouveau monde : aucun joueur, aucun clan. Tu pars de zéro.</div>
+    <button class="sp-play" id="spPlay" type="submit">VALIDER</button>
+    <div class="sp-note">Nationalité définitive · seul le Support pourra la changer</div>
   </form>
+  <div class="sp-back" id="spBack"><div class="sb-hello" id="spHello"></div><button class="sp-play" id="spGo" type="button">JOUER</button></div>
   <div class="sp-credit">création camsfury</div>
 </div>
 <div id="app">
@@ -1678,7 +2010,7 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
       </div>
     </div>
     <div class="hud-chips">
-      <div class="res chip c-en" id="res-energy" title="Énergie"><span class="chip-ic"><svg viewBox="0 0 24 24"><use href="#i-bolt"/></svg></span><span class="chip-v"><span id="v-energy">0</span><small id="v-energymax">/50</small></span><i class="chip-bar"><b id="v-enbar"></b></i></div>
+      <div class="res chip c-en res-tap" id="res-energy" role="button" tabindex="0" aria-label="Énergie : ouvrir la réserve"><span class="chip-ic"><svg viewBox="0 0 24 24"><use href="#i-bolt"/></svg></span><span class="chip-v"><span id="v-energy">0</span><small id="v-energymax">/50</small></span><i class="chip-bar"><b id="v-enbar"></b></i><b class="en-bank" id="enBank" hidden></b></div>
       <div class="res chip c-gold res-tap" id="res-gold" role="button" tabindex="0" aria-label="Or : ouvrir la boutique"><span class="chip-ic"><svg viewBox="0 0 24 24"><use href="#i-gold"/></svg></span><span class="chip-v" id="v-gold">0</span><span class="res-plus" aria-hidden="true">+</span></div>
       <div class="res chip c-money res-tap" id="res-money" role="button" tabindex="0" aria-label="Argent : ouvrir la boutique"><span class="chip-ic"><svg viewBox="0 0 24 24"><use href="#i-money"/></svg></span><span class="chip-v" id="v-money">0</span><span class="res-plus" aria-hidden="true">+</span></div>
     </div>
@@ -1687,7 +2019,7 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
   <!-- ACCUEIL : classement, ligue, match 11 lignes, vue ligne -->
   <section class="panel on" id="panel-home">
     <div class="view on" id="view-home">
-      <div class="brandbar"><svg class="bb-logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg><div class="bb-word"><span class="wordmark">Shadow <b>War</b></span><small><span class="js-cn">Mon clan</span> · Saison 1</small></div><span class="bb-live"><i></i>EN LIGNE</span></div>
+      <div class="brandbar"><svg class="bb-logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg><div class="bb-word"><span class="wordmark">Shadow <b>War</b></span><small><span class="js-cn">Mon clan</span> · Saison 1</small></div><button type="button" class="bb-bell" id="bellBtn" aria-label="Journal de guerre (actualités)"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg><b class="bell-badge" id="bellBadge" hidden></b></button></div>
       <div class="home-pad" id="homeTop"></div>
     <button id="linesBar" aria-label="Ouvrir la guerre du jour : carte des 11 secteurs et toutes les lignes, 22 contre 22">
       <span class="lb-main">GUERRE DU JOUR · <b>22</b> VS <i>22</i>
@@ -1802,17 +2134,27 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
 
   <!-- ÉQUIPE : effectif 22 / base (reconstruction) / historique / réputation -->
   <section class="panel" id="panel-team">
-    <div id="teamTrophy"></div>
+    <div id="clanHead"></div>
+    <div id="teamTrophy" hidden></div>
     <div class="subtabs" id="teamTabs">
-      <button data-ttab="effectif" class="on">EFFECTIF</button>
-      <button data-ttab="base">RECONSTRUCTION</button>
+      <button data-ttab="effectif" class="on">MEMBRES</button><button data-ttab="chat">CHAT</button>
+      <button data-ttab="base">BASE</button>
       <button data-ttab="historique">HISTORIQUE</button>
       <button data-ttab="reputation">RÉPUTATION</button>
     </div>
     <div class="view on" id="ttab-effectif">
-      <p class="sub">22 commandants · touche 🎁 pour envoyer un cadeau (2 or).</p>
+      <p class="sub">22 places · 1 joueur + 21 recrues BOT · 🎁 cadeau = 2 or</p>
       <div class="eff-head"><span>#</span><span>Joueur</span><span>Niv.</span><span>Total</span><span>Saison</span><span></span></div>
       <div id="members"></div>
+    </div>
+    <div class="view" id="ttab-chat">
+      <div class="chat-rule"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>Chat privé du clan · reste respectueux et fair-play</div>
+      <div id="chatlog"></div>
+    <form id="chatform">
+      <input id="chatinput" type="text" maxlength="140" placeholder="Message à ton équipe…" autocomplete="off" />
+      <button class="mega" type="button" id="megaBtn" aria-label="Annonces">📣<span class="badge3" id="megaBadge">3</span></button>
+      <button class="send-btn" type="submit">ENVOYER</button>
+    </form>
     </div>
     <div class="view" id="ttab-base">
       <h2>Reconstruction — gagne tes niveaux ⭐</h2>
@@ -1823,6 +2165,9 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
     <div class="view" id="ttab-historique"><div id="teamHistory"></div></div>
     <div class="view" id="ttab-reputation"><div id="teamRep"></div></div>
   </section>
+
+  <!-- BOUTIQUE -->
+  <section class="panel" id="panel-shop"><div id="shopBox"></div></section>
 
   <!-- PROFIL -->
   <section class="panel" id="panel-profile"><div id="profileBox"></div></section>
@@ -1849,40 +2194,54 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
     <div class="credit">création camsfury</div></div>
   </section>
 
-  <!-- NEWS -->
-  <section class="panel" id="panel-news">
-    <h2>Actualités</h2>
-    <p class="sub">Journal de guerre de l'<span class="js-cn">Mon clan</span> : batailles, championnat, reconstruction.</p>
-    <div id="newslist"></div>
-  </section>
 
-  <!-- CHAT d'équipe uniquement -->
-  <section class="panel" id="panel-chat">
-    <div class="chat-head">
-      <svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-crest-ub"/></svg>
-      <div><div class="ch-k">CHAT D'ÉQUIPE</div><div class="ch-t"><span class="js-cnu">MON CLAN</span></div><div class="ch-s">Ton équipe uniquement</div></div>
-      <button class="changer" id="chatChanger">CHANGER ⌄</button>
-    </div>
-    <button class="season-pass" id="seasonPass">👑 Season Pass · bordure de chat dorée</button>
-    <div class="respect-box">🤝 Merci d'être respectueux les uns envers les autres et de promouvoir un environnement positif et un bon esprit de combat.</div>
-    <div id="chatlog"></div>
-    <form id="chatform">
-      <input id="chatinput" type="text" maxlength="140" placeholder="Message à ton équipe…" autocomplete="off" />
-      <button class="mega" type="button" id="megaBtn" aria-label="Annonces">📣<span class="badge3" id="megaBadge">3</span></button>
-      <button class="send-btn" type="submit">ENVOYER</button>
-    </form>
-  </section>
+
+
 </div>
 
-<nav id="tabbar">
-  <button data-tab="home" class="on"><span class="tab-ico"><svg><use href="#i-home"/></svg></span>Accueil</button>
-  <button data-tab="profile"><span class="tab-ico"><svg><use href="#i-user"/></svg></span>Profil</button>
-  <button data-tab="team"><span class="tab-ico"><svg><use href="#i-crest-ub"/></svg></span>Équipe</button>
+<nav id="tabbar" class="tab5">
+  <button data-tab="shop"><span class="tab-ico"><svg><use href="#i-shop"/></svg></span>Boutique</button>
+  <button data-tab="team"><span class="tab-ico"><svg><use href="#i-crest-ub"/></svg><b class="tab-badge" id="chatBadge" hidden></b></span>Clan</button>
+  <button data-tab="home" class="on tab-main"><span class="tab-ico"><svg><use href="#i-home"/></svg></span>Accueil</button>
   <button data-tab="friends"><span class="tab-ico"><svg><use href="#i-users"/></svg></span>Amis</button>
-  <button data-tab="news"><span class="tab-ico"><svg><use href="#i-bell"/></svg></span>Actualités</button>
-  <button data-tab="chat"><span class="tab-ico"><svg><use href="#i-chat"/></svg></span>Chat</button>
+  <button data-tab="profile"><span class="tab-ico"><svg><use href="#i-user"/></svg></span>Profil</button>
 </nav>
 
+<div id="clanFinder" aria-hidden="true">
+  <div class="cf-panel" role="dialog" aria-label="Rejoindre un clan">
+    <div class="cf-head"><div><div class="cf-k" id="cfHello">BIENVENUE</div><div class="cf-t">REJOINDRE UN CLAN</div></div><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg></div>
+    <div class="cf-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ico-line" cx="11" cy="11" r="6.5"/><path class="ico-line" d="M16 16l4.5 4.5"/></svg><input id="cfQ" placeholder="Rechercher un clan…" autocomplete="off" spellcheck="false" /></div>
+    <div class="cf-filters">
+      <button type="button" class="cf-chip on" data-cf-free>Places libres</button>
+      <button type="button" class="cf-chip" data-cf-nat>Ma nationalité</button>
+    </div>
+    <div class="cf-sort"><span>Trier</span>
+      <button type="button" data-cf-sort="members" class="on">Membres</button><button type="button" data-cf-sort="trophies">Trophées</button><button type="button" data-cf-sort="power">Puissance</button><button type="button" data-cf-sort="level">Niveau</button>
+    </div>
+    <div class="cf-cols"><span></span><span>Clan</span><span title="Membres"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg></span><span title="Trophées"><svg viewBox="0 0 24 24"><use href="#i-trophy"/></svg></span><span title="Puissance"><svg viewBox="0 0 24 24"><use href="#i-bolt"/></svg></span><span></span></div>
+    <div class="cf-list" id="cfList"></div>
+    <div class="cf-create">
+      <button type="button" class="cf-new" id="cfNew"><span class="cn-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-line" d="M12 5v14M5 12h14"/></svg></span><span class="cn-txt"><b>CRÉER MON CLAN</b><small id="cfGold"></small></span><span class="cn-price" id="cfPrice"></span></button>
+    </div>
+    <div class="cf-sheet" id="cfSheet">
+      <div class="cs-head"><button type="button" class="backbtn" id="csBack" aria-label="Retour à la liste des clans">‹</button><div class="cs-t">CRÉER MON CLAN</div></div>
+      <div class="cs-prev" id="csPrev"></div>
+      <label class="sp-field"><span>Nom du clan</span><input id="csName" maxlength="20" placeholder="Ex. Les Loups Noirs" spellcheck="false" /></label>
+      <div class="sp-field"><span>Couleur du blason</span><div class="cs-colors" id="csColors"></div></div>
+      <div class="sp-err" id="csErr" role="alert"></div>
+      <button type="button" class="sp-play cs-buy" id="csBuy"></button>
+      <div class="sp-note">Tu deviens chef du clan · 21 recrues BOT en attendant de vrais joueurs</div>
+    </div>
+  </div>
+</div>
+<div id="newsDrawer" aria-hidden="true">
+  <div class="nd-scrim" data-news-close></div>
+  <aside class="nd-panel" role="dialog" aria-label="Journal de guerre">
+    <div class="nd-head"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"/></svg><div><div class="nd-t">JOURNAL DE GUERRE</div><div class="nd-s">Batailles · ligue · clan · reconstruction</div></div><button class="cmd-x" data-news-close aria-label="Fermer le journal">✕</button></div>
+    <div id="ndReserve"></div>
+    <div id="newslist"></div>
+  </aside>
+</div>
 <div id="overlay"><div id="modal" role="dialog" aria-modal="true"></div></div>
 <div id="toast"></div>
 
@@ -2758,7 +3117,7 @@ function render(){
   updateHomeCountdowns();
   $("v-money").textContent=fmt(S.money);
   $("v-gold").textContent=fmt(S.gold);$("v-energy").textContent=Math.floor(S.energy);
-  if(S.energy>energyMax())S.energy=energyMax();$("v-energymax").textContent="/"+energyMax();var _eb=$("v-enbar");if(_eb)_eb.style.width=Math.max(0,Math.min(100,S.energy/energyMax()*100))+"%";$("v-shields").textContent=S.shields;
+  if(S.energy>energyMax()){S.energyBank=(S.energyBank||0)+Math.floor(S.energy-energyMax());S.energy=energyMax()}updateReserve();$("v-energymax").textContent="/"+energyMax();var _eb=$("v-enbar");if(_eb)_eb.style.width=Math.max(0,Math.min(100,S.energy/energyMax()*100))+"%";$("v-shields").textContent=S.shields;
   $("v-enemy").textContent=enemyName;
   var lvlTag=$("v-level-tag");if(lvlTag)lvlTag.textContent=S.playerLevel;
   /* Ligne jouée en 2 contre 2 : ta ligne 1 (ton commandant + ton coéquipier BOT) ou,
@@ -3166,7 +3525,7 @@ function draw(){
     else if(triple==="energy"){
       /* 3 ÉNERGIE : gain d'énergie */
       var en=Math.round(8*Math.sqrt(mult))+2;
-      S.energy=Math.min(energyMax(),S.energy+en);
+      addEnergy(en);
       $("counter").innerHTML='3x <b class="hotb">ÉNERGIE</b> — +'+en+' ÉNERGIE';
       hint("3 cartes ÉNERGIE identiques : +"+en+" énergie !");
       floatText("+"+en+" énergie","#2fe07a");pop("res-energy");sWin();
@@ -3184,7 +3543,7 @@ function draw(){
       var wasFull=S.shields>=3;
       S.shields=3;
       if(wasFull){
-        S.energy=Math.min(energyMax(),S.energy+mult);
+        addEnergy(mult);
         $("counter").innerHTML='3x <b class="hotb">BOUCLIER</b> — MISE REMBOURSÉE +'+mult+' ÉNERGIE';
         hint("3 cartes BOUCLIER identiques, mais tu as déjà tes 3 boucliers en haut (3/3) : ta mise de "+mult+" énergie t'est redonnée !");
         floatText("Mise remboursée +"+mult+" énergie","#2fe07a");
@@ -3282,7 +3641,7 @@ function openGift(){
       setTimeout(function(){
         if(Math.random()<.75){
           var e=8+Math.floor(Math.random()*10);
-          S.energy=Math.min(energyMax(),S.energy+e);
+          addEnergy(e);
           toast(name+" te renvoie un cadeau : +"+e+" énergie !");
           news(name+" t'a renvoyé un cadeau : +"+e+" énergie.");
           sWin();render();
@@ -3365,6 +3724,9 @@ function showView(v){
 function goLine(){switchTab("home");showView("line")}
 function goMatch(){switchTab("home");renderMatchHead();renderLines();showView("match")}
 function switchTab(tab){
+  if(tab==="news"){openNews();return}
+  closeNews();
+  if(tab==="chat"){tab="team";setTimeout(function(){var b=document.querySelector('#teamTabs [data-ttab="chat"]');if(b)b.click()},0)}
   document.querySelectorAll("#tabbar button").forEach(function(x){
     x.classList.toggle("on",x.dataset.tab===tab||(tab==="champ"&&x.dataset.tab==="home"));
   });
@@ -3374,6 +3736,8 @@ function switchTab(tab){
   if(tab==="profile")renderProfile();
   if(tab==="team"){renderTeamTrophy();renderMembers();renderBuildings();renderTeamHistory();renderTeamRep()}
   if(tab==="friends")renderFriends();
+  if(tab==="shop")renderShop();
+  if(tab==="team")renderClanHead();
   if(tab==="champ")renderChamp();
   if(tab==="news")renderNews();
   animIn($("panel-"+tab));
@@ -3619,9 +3983,9 @@ function claimPassReward(tierIdx,track){
   if(r.type==="energy"&&S.energy>=energyMax()){toast("⚡ Ton énergie est déjà au maximum : récupère cette récompense plus tard, elle reste disponible.");return}
   if(r.type==="money"){S.money+=r.amt;pop("res-money")}
   else if(r.type==="gold"){S.gold+=r.amt;pop("res-gold")}
-  else if(r.type==="energy"){S.energy=Math.min(energyMax(),S.energy+r.amt);pop("res-energy")}
+  else if(r.type==="energy"){addEnergy(r.amt);pop("res-energy")}
   else if(r.type==="shield"){S.shields=Math.min(3,S.shields+r.amt);pop("res-shields")}
-  if(track==="elite"&&tierIdx===6){S.energy=Math.min(energyMax(),S.energy+25);pop("res-energy")}
+  if(track==="elite"&&tierIdx===6){addEnergy(25);pop("res-energy")}
   claimed[tierIdx]=true;
   sWin();if(navigator.vibrate)navigator.vibrate([50,40,90]);
   floatText(r.icon+" "+r.label,"#ffc233");
@@ -3776,7 +4140,7 @@ function renderMembers(){
       news("Cadeau envoyé à "+name+".");
       setTimeout(function(){
         var e=10+Math.floor(Math.random()*12);
-        S.energy=Math.min(energyMax(),S.energy+e);
+        addEnergy(e);
         toast(name+" te renvoie +"+e+" énergie !");
         news(name+" t'a renvoyé un cadeau : +"+e+" énergie.");
         render();
@@ -3842,7 +4206,7 @@ function groupRow(g){
 }
 function openGroupRankings(tab){
   tab=tab==="mondial"?"mondial":"national";
-  var rows=[[1,"🇫🇷",CN(),0,0,0,TEAMS[0].color,TEAMS[0].ini]].map(groupRow).join("")+'<p class="grp-empty">Aucun autre groupe pour le moment : le classement se remplira avec les nouveaux clans.</p>';
+  var rows=[[1,natFlag(),CN(),0,0,0,TEAMS[0].color,TEAMS[0].ini]].map(groupRow).join("")+'<p class="grp-empty">Aucun autre groupe pour le moment : le classement se remplira avec les nouveaux clans.</p>';
   var pinned="";
   openModal('<div class="grp-modal">'+
     '<div class="grp-head"><span style="width:36px"></span><span class="grp-title">CLASSEMENT DES GROUPES</span>'+
@@ -3987,7 +4351,7 @@ function claimEventReward(i){
   if(t.type==="energy"&&S.energy>=energyMax()){toast("⚡ Ton énergie est déjà au maximum : récupère cette récompense plus tard, elle reste disponible jusqu'à la fin de la saison.");return}
   if(t.type==="money"){S.money+=t.amt;pop("res-money")}
   else if(t.type==="gold"){S.gold+=t.amt;pop("res-gold")}
-  else if(t.type==="energy"){S.energy=Math.min(energyMax(),S.energy+t.amt);pop("res-energy")}
+  else if(t.type==="energy"){addEnergy(t.amt);pop("res-energy")}
   ev.claimed[i]=true;
   sWin();if(navigator.vibrate)navigator.vibrate([50,40,90]);
   floatText(t.icon+" "+t.label,"#ffc233");
@@ -4137,7 +4501,7 @@ function cupDraw(){
       B.msg="🚩 3 POSSESSION : +"+fmt(p2)+" points de possession — 🚩 "+fmt(li===0?L.allyPlayed[0]:L.helpPlayed)+" au-dessus de "+PN()+", total de la ligne "+(li+1)+" : "+fmt(lineTotalFor(L,li,"ally"))+" (base ⭐ "+lineBaseFor(L,li,"ally")+" + points joués), possession "+linePossFor(L,li)+"% !";sWin();
     }
     else if(triple==="energy"){
-      S.energy=Math.min(energyMax(),S.energy+10);
+      addEnergy(10);
       B.msg="⚡ 3 ÉNERGIE : +10 énergie !";pop("res-energy");sWin();
     }
     else if(triple==="gift"){
@@ -4147,7 +4511,7 @@ function cupDraw(){
     }
     else if(triple==="shield"){
       if(B.shields>=3){
-        S.energy=Math.min(energyMax(),S.energy+1);
+        addEnergy(1);
         B.msg="🛡️ 3 BOUCLIER, mais tu as déjà tes 3 boucliers : ta mise de 1 énergie t'est redonnée !";
       }else{
         B.shields=3;B.msg="🛡️ 3 BOUCLIER : tes 3 boucliers de coupe sont remis (3/3) !";
@@ -4241,11 +4605,7 @@ function renderHome(){
   else{var cr=CUP_ROUNDS[C.roundIdx];cupSub=cr.name+" · "+(cupLive()?"🔴 EN DIRECT":seasonDay()<cr.day?"jour "+cr.day:"13h30");}
   var car=$("wcCar"),sl=car?car.scrollLeft:0;
   box.innerHTML=
-   '<button class="shop-banner" id="shopBanner" aria-label="Boutique : acheter de l\'or avec ton argent du jeu">'+
-     '<span class="sb-title">BOUTIQUE<br><span>ACHETER DE L\'OR</span></span>'+
-     '<svg class="sb-gold" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gold"/></svg>'+
-     '<span class="sb-bal">'+fmt(S.gold)+' or</span>'+
-     '<span class="sb-btn">ACHETER</span></button>'+
+   offerHTML(false)+
    '<div class="home-tiles">'+
      '<button class="home-tile pass" id="tilePass"><span class="ht-ico"><svg viewBox="0 0 24 24"><use href="#i-medal"/></svg></span><span class="ht-name">PASS</span><span class="ht-sub">'+(S.passPoints||0)+' PTS</span></button>'+
      '<button class="home-tile ranks" id="tileClassements"><span class="podium" aria-hidden="true"><i class="p2">2</i><i class="p1">1</i><i class="p3">3</i></span><span class="ht-name">CLASSEMENT</span></button>'+
@@ -4262,7 +4622,6 @@ function renderHome(){
   var dots=$("wcDots").children;
   function syncDots(){var k=Math.round(car.scrollLeft/Math.max(1,car.clientWidth));for(var d=0;d<dots.length;d++)dots[d].classList.toggle("on",d===k)}
   car.addEventListener("scroll",syncDots,{passive:true});syncDots();
-  $("shopBanner").addEventListener("click",openGoldShop);
   $("tilePass").addEventListener("click",function(){showView("pass")});
   $("tileRebuild").addEventListener("click",function(){showView("rebuild")});
   $("tileClassements").addEventListener("click",function(){openGroupRankings("national")});
@@ -4286,7 +4645,8 @@ var GOLD_PACKS=[
   {gold:80,price:26000,label:"Pack brigade"},
   {gold:200,price:60000,label:"Coffre de guerre"}
 ];
-function openGoldShop(){
+function openGoldShop(){closeModal();switchTab("shop");shopScroll("secGold")}
+function openGoldShopModal(){
   openModal("<h3>🛒 BOUTIQUE — ACHETER DE L'OR</h3>"+
     "<p>Choisis ton pack d'or, payé avec <b>ton argent du jeu</b> (gagné avec 3 cartes ARGENT identiques). Tu as <b>"+fmt(S.money)+" argent</b> et <b>"+fmt(S.gold)+" or</b>. L'or sert aux cadeaux et à la guerre. Le Pass Combat a ses 3 versions : gratuite, 4,99 € et 9,99 €.</p>"+
     GOLD_PACKS.map(function(pk,i){
@@ -4370,8 +4730,8 @@ function renderProfile(){
   box.innerHTML=
    '<div class="profile-hero"><div class="ph-top">'+
      '<button type="button" class="ph-avatar avatar-btn'+(S.avatarPhoto?" has-photo":"")+'" data-avatar-btn aria-label="Changer ton avatar : choisir une photo dans la galerie de ton téléphone" title="Changer ton avatar : photo de la galerie">'+(S.avatarPhoto?'<img class="avatar-photo" src="'+S.avatarPhoto+'" alt="Ton avatar" />':'<svg viewBox="0 0 120 90"><use href="#i-skull"/></svg>')+'</button>'+
-     '<div><div class="ph-name">'+PN()+' 🇫🇷</div><div class="ph-team">'+CN()+' · Ligne 1</div>'+
-     '<div class="ph-meta">🇫🇷 France · Français</div>'+
+     '<div><div class="ph-name">'+PN()+' '+natFlag()+'</div><div class="ph-team">'+CN()+' · Ligne 1</div>'+
+     '<div class="ph-meta">'+natFlag()+' '+natName()+'</div>'+
      '<span class="goldpill">⭐ Niveau '+S.playerLevel+'</span><span class="goldpill">👑 Capitaine</span><br><button type="button" class="avatar-change-btn" data-avatar-btn>📷 Changer ma photo</button></div>'+
    '</div></div>'+
    '<div class="seg" data-seg="prof"><button data-pane="stats">STATS</button><button data-pane="car">CARRIÈRE</button><button data-pane="sai">SAISONS</button></div>'+
@@ -4389,7 +4749,7 @@ function renderProfile(){
    '</div>'+
    '</div><div class="seg-pane" data-pane="car">'+
    '<div class="career">'+
-     '<div class="cb">'+crestSVG(TEAMS[0])+'<div class="cn">🇫🇷 '+CN()+'</div><div class="cd2">Possession '+fmt(S.totalDom)+' · Cadeaux '+S.giftsSent+'<br>🏆 '+st.v+' trophée'+(st.v>1?"s":"")+'</div></div>'+
+     '<div class="cb">'+crestSVG(TEAMS[0])+'<div class="cn">'+natFlag()+' '+CN()+'</div><div class="cd2">Possession '+fmt(S.totalDom)+' · Cadeaux '+S.giftsSent+'<br>🏆 '+st.v+' trophée'+(st.v>1?"s":"")+'</div></div>'+
      '<div class="cb locked">'+crestSVG(TEAMS[0])+'<div class="cn">Votre prochain chapitre</div><div class="cd2">Possession 0 · Cadeaux 0<br>0 trophée</div></div>'+
      '<div class="cb locked">'+crestSVG(TEAMS[0])+'<div class="cn">Votre prochain chapitre</div><div class="cd2">Possession 0 · Cadeaux 0<br>0 trophée</div></div>'+
    '</div>'+
@@ -4501,7 +4861,7 @@ function renderSoutiens(){
 $("soutPlus").addEventListener("click",function(){
   S.soutiens++;renderSoutiens();tone(740,.09,"triangle",.05);
   toast("💪 Soutien envoyé à "+CN()+" ! ("+S.soutiens+")");
-  if(S.soutiens%5===0){S.energy=Math.min(energyMax(),S.energy+3);toast("La brigade te remercie : +3 énergie !");render()}
+  if(S.soutiens%5===0){addEnergy(3);toast("La brigade te remercie : +3 énergie !");render()}
 });
 $("soutEnemy").addEventListener("click",function(){
   toast("Les soutiens adverses sont pour "+(S.champ?oppTeam().name:"l'équipe rivale")+" : "+S.soutiensEnemy+" pour le moment.");
@@ -4516,25 +4876,18 @@ document.querySelectorAll("#teamTabs button").forEach(function(b){
   b.addEventListener("click",function(){
     S.teamTab=b.dataset.ttab;
     document.querySelectorAll("#teamTabs button").forEach(function(x){x.classList.toggle("on",x===b)});
-    ["effectif","base","historique","reputation"].forEach(function(t){
+    ["effectif","chat","base","historique","reputation"].forEach(function(t){
       $("ttab-"+t).classList.toggle("on",t===S.teamTab);
     });
     if(S.teamTab==="base")renderBuildings();
     if(S.teamTab==="effectif")renderMembers();
     if(S.teamTab==="historique")renderTeamHistory();
     if(S.teamTab==="reputation")renderTeamRep();
+    if(S.teamTab==="chat")chatSeen();
     window.scrollTo(0,0);
   });
 });
-/* chat d'équipe : changer, season pass, annonces */
-$("chatChanger").addEventListener("click",function(){
-  toast("Chat d'équipe : "+CN()+" uniquement. Les vrais joueurs remplaceront les bots dans ce chat aussi.");
-});
-$("seasonPass").addEventListener("click",function(){
-  $("chatlog").classList.toggle("gold-border");
-  toast($("chatlog").classList.contains("gold-border")?
-    "👑 Season Pass : bordure de chat dorée activée !":"Bordure de chat dorée désactivée.");
-});
+/* chat du clan : annonces */
 $("megaBtn").addEventListener("click",function(){
   $("megaBadge").style.display="none";
   toast("📣 Annonces : bataille en direct à 18h30 · cartes jouables toute la journée · invite des joueurs dans Amis (+75 énergie).");
@@ -4544,7 +4897,7 @@ $("megaBtn").addEventListener("click",function(){
 var tickCount=0;
 setInterval(function(){
   tickCount++;
-  if(S.energy<energyMax())S.energy=Math.min(energyMax(),S.energy+1);
+  if(S.energy<energyMax())addEnergy(1);
   /* Le chrono du match et la poussée rivale par seconde tournent seulement en
      direct (à partir de 18h30) ; en préparation, les cartes restent jouables
      sans chrono ni poussée rivale. Pause aussi pendant un tirage, ton tir
@@ -4632,7 +4985,7 @@ function applyNames(){
 function setIdentity(p,c){
   S.pname=p;FIGHTERS[0].name=p;
   TEAMS[0].name=c;TEAMS[0].short=c.toUpperCase();TEAMS[0].ini=clanIni(c);
-  try{localStorage.setItem("sw_identity",JSON.stringify({p:p,c:c}))}catch(e){}
+  try{localStorage.setItem("sw_identity",JSON.stringify({p:p,c:c,n:S.nat,col:TEAMS[0].color}))}catch(e){}
   S.news=[];
   news("Ligue Shadow War : 14 équipes, 26 journées. Une bataille en direct chaque jour à 18h30 — tes 3 cartes sont jouables toute la journée.");
   news("Clan « "+c+" » fondé. Tes coéquipiers sont des recrues BOT : elles seront remplacées par de vrais joueurs dès qu'ils rejoindront ton clan.");
@@ -4641,7 +4994,347 @@ function setIdentity(p,c){
   linesCache="";
   try{render()}catch(e){}
   try{renderHome()}catch(e){}
+  S.newsUnread=3;updateBell();
 }
+
+/* ---------- boutique : skins de cartes, or, offre exclusive ---------- */
+var SKINS=[
+  {id:"std",name:"Standard",price:0,rar:"Base"},
+  {id:"rouge",name:"Ombre Rouge",price:60,rar:"Rare"},
+  {id:"camo",name:"Camouflage Nuit",price:60,rar:"Rare"},
+  {id:"neon",name:"Néon Bleu",price:80,rar:"Épique"},
+  {id:"or",name:"Or Impérial",price:120,rar:"Épique"},
+  {id:"phenix",name:"Phénix",price:250,offer:150,rar:"Légendaire"}
+];
+S.skins={std:true};S.skin="std";
+function skinById(id){for(var i=0;i<SKINS.length;i++)if(SKINS[i].id===id)return SKINS[i];return SKINS[0]}
+function skinPrev(id){return '<span class="skin-card"><span class="face back cbs-'+id+'"><svg class="cb-logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg><span class="brand">SHADOW <span>WAR</span></span></span></span>'}
+function applySkin(){document.documentElement.setAttribute("data-cb",S.skin)}
+function offerLeft(){
+  var p=parisParts(new Date());
+  return Math.max(0,parisEpoch(p.year,p.month,p.day+1,0,0)-Date.now());
+}
+function offerHTML(big){
+  if(!SKINS||!S.skins)return "";
+  var sk=skinById("phenix"),own=S.skins.phenix;
+  var btn=own?(S.skin==="phenix"?'<span class="of-own">ÉQUIPÉ</span>':'ÉQUIPER'):'<s>'+sk.price+'</s><b>'+sk.offer+'</b><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gold"/></svg>';
+  return '<div class="offer'+(big?' big':'')+'" data-skin-open="phenix" role="button" tabindex="0" aria-label="Offre exclusive : skin Phénix">'+
+    '<span class="of-rays" aria-hidden="true"></span>'+skinPrev("phenix")+
+    '<span class="of-txt"><span class="of-k"><i>OFFRE EXCLUSIVE</i>'+(own?'':'<em>-40%</em>')+'</span>'+
+    '<span class="of-t">SKIN PHÉNIX</span>'+
+    '<span class="of-s">Dos de carte légendaire · <b data-offer-cd>'+fmtCountdown(offerLeft())+'</b></span></span>'+
+    '<span class="of-btn'+(own?' owned':'')+'">'+btn+'</span></div>';
+}
+function skinPrice(sk){return sk.offer||sk.price}
+function openSkin(id){
+  var sk=skinById(id),own=!!S.skins[id],eq=S.skin===id,price=skinPrice(sk);
+  openModal('<div class="skin-modal"><div class="sm-rar r-'+sk.rar.toLowerCase().replace("é","e").replace("é","e")+'">'+sk.rar.toUpperCase()+'</div>'+
+    '<div class="sm-prev">'+skinPrev(id)+'</div>'+
+    '<h3>'+sk.name.toUpperCase()+'</h3><p class="sub">Dos de carte : visible à chaque tirage, sur tes 3 cartes.</p>'+
+    (eq?'<button class="btn ghost" id="skClose" style="width:100%">✓ DÉJÀ ÉQUIPÉ</button>':
+     own?'<button class="btn" id="skGo" style="width:100%">ÉQUIPER</button>':
+     '<button class="btn gold-btn" id="skGo" style="width:100%">ACHETER · '+price+' OR</button><p class="sub" style="text-align:center;margin-top:8px">Tu as '+fmt(S.gold)+' or</p>')+
+    '</div>');
+  var go=$("skGo"),cl=$("skClose");
+  if(cl)cl.addEventListener("click",closeModal);
+  if(go)go.addEventListener("click",function(){
+    if(!own){
+      if(S.gold<price){closeModal();toast("Pas assez d'or : il te faut "+price+" or (tu en as "+fmt(S.gold)+").");switchTab("shop");return}
+      S.gold-=price;S.skins[id]=true;pop("res-gold");sWin();
+      news("Boutique : skin de carte « "+sk.name+" » acheté pour "+price+" or et équipé.");
+    }
+    S.skin=id;applySkin();closeModal();render();
+    toast("Skin « "+sk.name+" » équipé !");
+    if($("panel-shop").classList.contains("on"))renderShop();
+    if($("panel-home").classList.contains("on"))renderHome();
+  });
+}
+function renderShop(){
+  var box=$("shopBox");if(!box)return;
+  box.innerHTML='<div class="shop-head"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shop"/></svg><div><h2>BOUTIQUE</h2><div class="sh-sub">Skins, or et Pass · paiement avec la monnaie du jeu</div></div></div>'+
+    offerHTML(true)+
+    shopEconomyHTML()+
+    '<div class="shop-sec"><h3>SKINS DE CARTES</h3><span>'+Object.keys(S.skins).length+'/'+SKINS.length+'</span></div>'+
+    '<div class="skin-grid">'+SKINS.filter(function(k){return k.id!=="phenix"}).map(function(k){
+      var own=!!S.skins[k.id],eq=S.skin===k.id;
+      return '<button class="skin-tile'+(eq?' eq':'')+'" data-skin-open="'+k.id+'">'+skinPrev(k.id)+
+        '<span class="st-n">'+k.name+'</span>'+
+        '<span class="st-p">'+(eq?'ÉQUIPÉ':own?'ÉQUIPER':k.price+' <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gold"/></svg>')+'</span></button>';
+    }).join("")+'</div>'+
+    '<button class="shop-pass" id="shopPass"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-medal"/></svg><span><b>COMMANDER PASS</b><small>Gratuit · 4,99 € · 9,99 € — récompenses exclusives</small></span><i>›</i></button>';
+  $("shopPass").addEventListener("click",function(){switchTab("home");showView("pass")});
+  animIn(box);
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("[data-skin-open],[data-news-close],#bellBtn");
+  if(!t)return;
+  if(t.hasAttribute("data-skin-open"))openSkin(t.getAttribute("data-skin-open"));
+  else if(t.hasAttribute("data-news-close"))closeNews();
+  else openNews();
+});
+setInterval(function(){
+  var cd=document.querySelectorAll("[data-offer-cd]");if(!cd.length)return;
+  var v=fmtCountdown(offerLeft());cd.forEach(function(e){e.textContent=v});
+},1000);
+applySkin();
+
+/* ---------- journal de guerre (actualités) ---------- */
+S.newsUnread=0;
+var _newsBase=news;
+news=function(t){_newsBase(t);S.newsUnread++;updateBell()};
+function updateBell(){var b=$("bellBadge");if(!b)return;b.hidden=!S.newsUnread;b.textContent=S.newsUnread>9?"9+":S.newsUnread}
+function openNews(){renderNews();renderNdReserve();var d=$("newsDrawer");d.classList.add("open");d.setAttribute("aria-hidden","false");S.newsUnread=0;updateBell();animIn($("newslist"))}
+function closeNews(){var d=$("newsDrawer");d.classList.remove("open");d.setAttribute("aria-hidden","true")}
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeNews()});
+
+/* ---------- chat du clan : badge non lu ---------- */
+S.chatUnread=0;
+function chatSeen(){S.chatUnread=0;var b=$("chatBadge");if(b)b.hidden=true;var l=$("chatlog");if(l)l.scrollTop=l.scrollHeight}
+
+/* ---------- en-tête du clan ---------- */
+function renderClanHead(){
+  var box=$("clanHead");if(!box)return;
+  var place=S.champ?ubPosition():1,wins=S.champ?S.champ.stats[0].v:0;
+  box.innerHTML='<div class="clan-card">'+
+    '<div class="cc-crest">'+crestSVG(TEAMS[0])+'</div>'+
+    '<div class="cc-id"><div class="cc-k">CLAN · SAISON '+(S.champ?S.champ.season:1)+'</div><div class="cc-n">'+CN()+'</div>'+
+    '<div class="cc-s">Chef : <b>'+PN()+'</b> · Ligue Shadow War</div></div></div>'+
+    '<div class="clan-stats">'+
+      '<div><b>1</b><span>joueur</span></div>'+
+      '<div><b>21</b><span>recrues BOT</span></div>'+
+      '<div><b>'+place+'<sup>'+(place===1?'er':'e')+'</sup></b><span>en ligue</span></div>'+
+      '<div><b>'+wins+'</b><span>trophée'+(wins>1?'s':'')+'</span></div>'+
+    '</div>';
+}
+
+/* ---------- économie : or (euros) · énergie et billets (or) ---------- */
+var GOLD_EUR=[
+  {gold:80,bonus:0,eur:"0,99 €",label:"Poignée d'or"},
+  {gold:500,bonus:50,eur:"4,99 €",label:"Bourse d'or"},
+  {gold:1000,bonus:300,eur:"9,99 €",label:"Coffret d'or",tag:"POPULAIRE"},
+  {gold:2000,bonus:1000,eur:"19,99 €",label:"Coffre d'or"},
+  {gold:5000,bonus:3500,eur:"49,99 €",label:"Trésor de guerre",tag:"MEILLEURE OFFRE"},
+  {gold:10000,bonus:9000,eur:"99,99 €",label:"Réserve royale"}
+];
+var ENERGY_GOLD=[
+  {amt:20,gold:10,label:"Recharge"},
+  {amt:50,gold:22,label:"Plein d'énergie"},
+  {amt:150,gold:60,label:"Caisse d'énergie",tag:"-10%"}
+];
+var BILLS_GOLD=[
+  {amt:5000,gold:12,label:"Liasse"},
+  {amt:25000,gold:55,label:"Mallette"},
+  {amt:80000,gold:160,label:"Coffre-fort",tag:"-15%"}
+];
+S.energyBank=0;S.receipts=[];
+function fmtN(n){return String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ")}
+function icoStack(id,k){var o="";for(var i=0;i<k;i++)o+='<svg viewBox="0 0 24 24"><use href="#'+id+'"/></svg>';return o}
+function addEnergy(n){
+  n=Math.max(0,Math.floor(n));
+  var put=Math.min(Math.max(0,energyMax()-S.energy),n),rest=n-put;
+  S.energy+=put;
+  if(rest>0){
+    S.energyBank=(S.energyBank||0)+rest;updateReserve();
+    if(!addEnergy.t||Date.now()-addEnergy.t>4000){addEnergy.t=Date.now();toast("Énergie pleine : +"+rest+" énergie mise en réserve (touche ⚡ en haut)")}
+  }
+  return put;
+}
+function updateReserve(){
+  var b=$("enBank");if(!b)return;
+  b.hidden=!S.energyBank;b.textContent="+"+(S.energyBank>999?fmt(S.energyBank):S.energyBank);
+}
+function claimReserve(){
+  var room=Math.max(0,energyMax()-Math.floor(S.energy));
+  if(!S.energyBank){toast("Ta réserve d'énergie est vide.");return}
+  if(!room){toast("Ton énergie est déjà pleine : dépense-la puis reviens récupérer ta réserve.");return}
+  var put=Math.min(room,S.energyBank);
+  S.energy+=put;S.energyBank-=put;
+  pop("res-energy");sWin();updateReserve();render();
+  toast("+"+put+" énergie récupérée"+(S.energyBank?" · "+S.energyBank+" restent en réserve":""));
+}
+function reserveCard(){
+  var room=Math.max(0,energyMax()-Math.floor(S.energy));
+  return '<div class="reserve-card"><span class="rc-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg></span>'+
+    '<span class="rc-txt"><b>RÉSERVE D\'ÉNERGIE</b><span>'+(S.energyBank?S.energyBank+' énergie en attente':'Vide · l\'énergie gagnée quand tu es plein arrive ici')+'</span></span>'+
+    '<button class="rc-btn" data-reserve-claim'+(S.energyBank&&room?'':' disabled')+'>'+(S.energyBank&&!room?'PLEIN':'RÉCUPÉRER')+'</button></div>';
+}
+function renderNdReserve(){var b=$("ndReserve");if(b)b.innerHTML=reserveCard()}
+function openReserve(){
+  openModal('<div class="reserve-modal"><div class="rm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg></div>'+
+    '<h3>ÉNERGIE</h3><div class="rm-now"><b>'+Math.floor(S.energy)+'</b>/'+energyMax()+'</div>'+
+    '<p class="sub">+1 énergie par seconde jusqu\'au maximum. L\'énergie gagnée quand tu es déjà plein n\'est pas perdue : elle va dans ta réserve.</p>'+
+    reserveCard()+
+    '<button class="btn" id="rmShop" style="width:100%;margin-top:10px">Acheter de l\'énergie avec de l\'or</button>'+
+    '<button class="btn ghost" id="rmClose" style="width:100%;margin-top:8px">Fermer</button></div>');
+  $("rmClose").addEventListener("click",closeModal);
+  $("rmShop").addEventListener("click",function(){closeModal();switchTab("shop");shopScroll("secEnergy")});
+}
+function shopScroll(id){setTimeout(function(){var el=$(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})},80)}
+function shopEconomyHTML(){
+  function goldItem(list,kind,ico){
+    return list.map(function(it,i){
+      var can=S.gold>=it.gold;
+      return '<button class="rpack '+kind+(can?'':' off')+'" data-gold-buy="'+kind+':'+i+'">'+(it.tag?'<span class="gp-tag">'+it.tag+'</span>':'')+
+        '<span class="rp-ico">'+icoStack(ico,i+1)+'</span>'+
+        '<span class="rp-amt">'+(kind==="en"?"+"+it.amt:fmt(it.amt))+'</span><span class="rp-l">'+it.label+'</span>'+
+        '<span class="rp-price"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gold"/></svg>'+it.gold+'</span></button>';
+    }).join("");
+  }
+  return '<div class="shop-sec" id="secGold"><h3>OR</h3><span class="sec-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>paiement sécurisé</span></div>'+
+    '<div class="gold-grid">'+GOLD_EUR.map(function(g,i){
+      return '<button class="gpack'+(g.tag?' hot':'')+'" data-eur-buy="'+i+'">'+(g.tag?'<span class="gp-tag">'+g.tag+'</span>':'')+
+        '<span class="gp-ico">'+icoStack("i-gold",Math.min(5,i+1))+'</span>'+
+        '<span class="gp-amt">'+fmtN(g.gold+g.bonus)+'</span>'+
+        '<span class="gp-bonus">'+(g.bonus?'dont +'+fmtN(g.bonus)+' bonus':g.label)+'</span>'+
+        '<span class="gp-price">'+g.eur+'</span></button>';
+    }).join("")+'</div>'+
+    '<div class="shop-sec" id="secEnergy"><h3>ÉNERGIE</h3><span>contre de l\'or</span></div>'+
+    reserveCard()+
+    '<div class="rpack-grid">'+goldItem(ENERGY_GOLD,"en","i-bolt")+'</div>'+
+    '<div class="shop-sec" id="secBills"><h3>BILLETS</h3><span>contre de l\'or</span></div>'+
+    '<div class="rpack-grid">'+goldItem(BILLS_GOLD,"bi","i-money")+'</div>';
+}
+function refreshShop(){if($("panel-shop").classList.contains("on")){var y=window.scrollY;renderShop();window.scrollTo(0,y)}}
+function buyWithGold(kind,i){
+  var it=(kind==="en"?ENERGY_GOLD:BILLS_GOLD)[i];
+  var what=kind==="en"?"+"+it.amt+" énergie":fmtN(it.amt)+" billets";
+  if(S.gold<it.gold){toast("Pas assez d'or : il te faut "+it.gold+" or (tu en as "+fmt(S.gold)+").");shopScroll("secGold");return}
+  openModal('<div class="confirm-modal"><div class="cm-ico '+kind+'"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+(kind==="en"?"i-bolt":"i-money")+'"/></svg></div>'+
+    '<h3>'+it.label.toUpperCase()+'</h3><p class="cm-what">'+what+'</p>'+
+    (kind==="en"&&S.energy+it.amt>energyMax()?'<p class="sub">L\'énergie qui dépasse '+energyMax()+' ira dans ta réserve.</p>':'')+
+    '<button class="btn gold-btn" id="cmOk" style="width:100%">ACHETER · '+it.gold+' OR</button>'+
+    '<button class="btn ghost" id="cmNo" style="width:100%;margin-top:8px">Annuler</button></div>');
+  $("cmNo").addEventListener("click",closeModal);
+  $("cmOk").addEventListener("click",function(){
+    if(S.gold<it.gold){closeModal();return}
+    S.gold-=it.gold;pop("res-gold");
+    if(kind==="en"){addEnergy(it.amt);pop("res-energy")}else{S.money+=it.amt;pop("res-money")}
+    sWin();if(navigator.vibrate)navigator.vibrate([40,30,70]);
+    closeModal();render();refreshShop();
+    toast("Achat réussi : "+what+" pour "+it.gold+" or");
+    news("Boutique : "+what+" acheté"+(kind==="en"?"e":"s")+" pour "+it.gold+" or.");
+  });
+}
+function buyGoldEur(i){
+  var g=GOLD_EUR[i],tot=g.gold+g.bonus;
+  openModal('<div class="pay-modal">'+
+    '<div class="pm-head"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"/></svg>PAIEMENT SÉCURISÉ</div>'+
+    '<div class="pm-item"><span class="gp-ico">'+icoStack("i-gold",Math.min(5,i+1))+'</span><span><b>'+fmtN(tot)+' OR</b><small>'+g.label+(g.bonus?' · dont +'+fmtN(g.bonus)+' bonus':'')+'</small></span></div>'+
+    '<div class="pm-total"><span>Total TTC</span><b>'+g.eur+'</b></div>'+
+    '<button class="pm-method mobile" data-pay-go><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg>Paiement mobile</button>'+
+    '<button class="pm-method card" data-pay-go><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-money"/></svg>Carte bancaire</button>'+
+    '<p class="pm-note">Version de démonstration : aucun débit réel. Le vrai paiement s\'activera quand le jeu sera relié à un prestataire de paiement (App Store, Google Play ou Stripe).</p>'+
+    '<button class="btn ghost" id="pmNo" style="width:100%">Annuler</button></div>');
+  $("pmNo").addEventListener("click",closeModal);
+  $("modal").querySelectorAll("[data-pay-go]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var m=$("modal").querySelector(".pay-modal");if(!m||m.classList.contains("busy"))return;
+      m.classList.add("busy");b.innerHTML='<span class="pm-spin"></span>Traitement…';
+      setTimeout(function(){
+        S.gold+=tot;S.receipts.unshift({gold:tot,eur:g.eur,t:Date.now()});
+        pop("res-gold");sWin();if(navigator.vibrate)navigator.vibrate([60,40,120]);
+        render();refreshShop();
+        news("Boutique : "+fmtN(tot)+" or ajoutés ("+g.label+", "+g.eur+").");
+        openModal('<div class="pay-ok"><div class="po-burst">'+icoStack("i-gold",5)+'</div><h3>ACHAT RÉUSSI</h3>'+
+          '<div class="po-amt">+'+fmtN(tot)+' OR</div><p class="sub">Solde : '+fmtN(S.gold)+' or</p>'+
+          '<button class="btn gold-btn" id="poOk" style="width:100%">SUPER !</button></div>');
+        $("poOk").addEventListener("click",closeModal);
+      },1300);
+    });
+  });
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("[data-eur-buy],[data-gold-buy],[data-reserve-claim]");
+  if(!t||t.disabled)return;
+  if(t.hasAttribute("data-eur-buy"))buyGoldEur(parseInt(t.getAttribute("data-eur-buy"),10));
+  else if(t.hasAttribute("data-gold-buy")){var k=t.getAttribute("data-gold-buy").split(":");buyWithGold(k[0],parseInt(k[1],10))}
+  else{claimReserve();renderNdReserve();refreshShop();if($("modal").querySelector(".reserve-modal"))openReserve()}
+});
+
+/* ---------- nationalité + recherche / création de clan ---------- */
+var NATS=[["fr","France"],["be","Belgique"],["ch","Suisse"],["ca","Canada"],["ma","Maroc"],["dz","Algérie"],["tn","Tunisie"],
+  ["sn","Sénégal"],["ci","Côte d'Ivoire"],["cm","Cameroun"],["es","Espagne"],["it","Italie"],["de","Allemagne"],["pt","Portugal"],
+  ["gb","Royaume-Uni"],["us","États-Unis"],["ro","Roumanie"],["pl","Pologne"],["gr","Grèce"],["rs","Serbie"],["tr","Turquie"],["br","Brésil"]];
+var CLAN_COST=30;
+var CLAN_COLORS=["#19b6ff","#ff3d4d","#f4c24f","#38e08c","#b388ff","#ff7a1a","#e6ecf3","#ff4fa3"];
+S.nat="fr";
+function flagOf(c){return String.fromCodePoint(127397+c.toUpperCase().charCodeAt(0),127397+c.toUpperCase().charCodeAt(1))}
+function natFlag(){return flagOf(S.nat||"fr")}
+function natName(){for(var i=0;i<NATS.length;i++)if(NATS[i][0]===S.nat)return NATS[i][1];return "France"}
+/* Annuaire des clans : vide de joueurs pour l'instant. Seules les équipes IA de la ligue existent (complètes). */
+function clanDirectory(){
+  return TEAMS.slice(1).map(function(t){
+    return {name:t.name,ini:t.ini,color:t.color,icon:t.icon,members:22,max:22,trophies:0,power:t.rating*1000,level:1,nat:"",ai:true};
+  });
+}
+var CF={free:true,nat:false,sort:"members",q:"",pseudo:"",color:CLAN_COLORS[0]};
+function renderFinder(){
+  var L=clanDirectory().filter(function(c){
+    if(CF.free&&c.members>=c.max)return false;
+    if(CF.nat&&c.nat!==S.nat)return false;
+    if(CF.q&&c.name.toLowerCase().indexOf(CF.q.toLowerCase())<0)return false;
+    return true;
+  }).sort(function(a,b){return b[CF.sort]-a[CF.sort]||a.name.localeCompare(b.name)});
+  $("cfList").innerHTML=L.length?L.map(function(c,i){
+    var full=c.members>=c.max;
+    return '<div class="cf-row'+(full?' full':'')+'"><span class="cf-crest">'+crestSVG(c)+'</span>'+
+      '<span class="cf-name"><b>'+c.name+'</b><small>'+(c.ai?'Équipe IA · ligue':c.nat?flagOf(c.nat):'')+'</small></span>'+
+      '<span class="cf-num">'+c.members+'<small>/'+c.max+'</small></span>'+
+      '<span class="cf-num">'+c.trophies+'</span>'+
+      '<span class="cf-num">'+fmt(c.power)+'</span>'+
+      '<button type="button" class="cf-join" '+(full?'disabled':'data-cf-join="'+i+'"')+'>'+(full?'COMPLET':'REJOINDRE')+'</button></div>';
+  }).join(""):'<div class="cf-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-crest-ub"/></svg><b>AUCUN CLAN DISPONIBLE</b>'+
+      '<span>'+(CF.free?'Aucun clan n\'a de place libre pour l\'instant : le monde vient d\'ouvrir. Crée le premier clan et invite tes amis !':'Aucun clan ne correspond à ta recherche.')+'</span></div>';
+  $("cfGold").textContent="Tu as "+fmt(S.gold)+" or";
+  $("cfPrice").innerHTML=CLAN_COST+'<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gold"/></svg>';
+  animIn($("cfList"));
+}
+function renderCreate(){
+  var nm=cleanName($("csName").value)||"Mon clan";
+  $("csPrev").innerHTML=crestSVG({name:nm,ini:clanIni(nm),color:CF.color,icon:"i-skull"})+'<div class="cp-n">'+nm.toUpperCase()+'</div><div class="cp-s">'+natFlag()+' Chef : '+CF.pseudo+'</div>';
+  $("csColors").innerHTML=CLAN_COLORS.map(function(c){return '<button type="button" class="cs-col'+(c===CF.color?' on':'')+'" data-cs-col="'+c+'" style="--c:'+c+'" aria-label="Couleur '+c+'"></button>'}).join("");
+  var can=S.gold>=CLAN_COST;
+  $("csBuy").innerHTML=can?'CRÉER · '+CLAN_COST+' <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-gold"/></svg>':'OR INSUFFISANT';
+  $("csBuy").disabled=!can;
+}
+function openFinder(p){
+  CF.pseudo=p;
+  $("cfHello").textContent="BIENVENUE "+p.toUpperCase()+" · "+natName().toUpperCase();
+  var f=$("clanFinder");f.classList.add("open");f.setAttribute("aria-hidden","false");
+  renderFinder();
+}
+function finishJoin(c){
+  var f=$("clanFinder");f.classList.remove("open");f.setAttribute("aria-hidden","true");
+  setIdentity(CF.pseudo,c);
+  var sp=$("splash");if(sp){try{audio()}catch(e){}sp.classList.add("out");setTimeout(function(){sp.remove()},700)}
+}
+document.addEventListener("click",function(e){
+  var t=e.target.closest&&e.target.closest("[data-cf-free],[data-cf-nat],[data-cf-sort],[data-cf-join],#cfNew,#csBack,[data-cs-col],#csBuy,[data-nat]");
+  if(!t)return;
+  if(t.hasAttribute("data-nat")){S.nat=t.getAttribute("data-nat");document.querySelectorAll("[data-nat]").forEach(function(b){b.classList.toggle("on",b===t)});return}
+  if(t.hasAttribute("data-cf-free")){CF.free=!CF.free;t.classList.toggle("on",CF.free);renderFinder();return}
+  if(t.hasAttribute("data-cf-nat")){CF.nat=!CF.nat;t.classList.toggle("on",CF.nat);renderFinder();return}
+  if(t.hasAttribute("data-cf-sort")){CF.sort=t.getAttribute("data-cf-sort");document.querySelectorAll("[data-cf-sort]").forEach(function(b){b.classList.toggle("on",b===t)});renderFinder();return}
+  if(t.hasAttribute("data-cf-join")){var L=clanDirectory();toast("Clan complet.");return}
+  if(t.id==="cfNew"){$("cfSheet").classList.add("open");renderCreate();setTimeout(function(){$("csName").focus()},350);return}
+  if(t.id==="csBack"){$("cfSheet").classList.remove("open");return}
+  if(t.hasAttribute("data-cs-col")){CF.color=t.getAttribute("data-cs-col");renderCreate();return}
+  if(t.id==="csBuy"){
+    var c=cleanName($("csName").value),err=$("csErr");
+    if(c.length<3){err.textContent="Nom du clan : 3 caractères minimum";$("csName").focus();return}
+    if(c.toLowerCase().indexOf("clan ia")===0){err.textContent="Ce nom est réservé, choisis-en un autre.";return}
+    if(S.gold<CLAN_COST){err.textContent="Il te faut "+CLAN_COST+" or pour créer un clan.";return}
+    err.textContent="";S.gold-=CLAN_COST;TEAMS[0].color=CF.color;S.clanColor=CF.color;
+    if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+    finishJoin(c);
+    news("Clan « "+c+" » créé pour "+CLAN_COST+" or. Tu en es le chef.");
+    render();
+  }
+});
+document.addEventListener("input",function(e){
+  if(e.target.id==="cfQ"){CF.q=e.target.value.trim();renderFinder()}
+  if(e.target.id==="csName"){renderCreate()}
+});
 /* ---------- emojis -> icônes dessinées ---------- */
 var EMO_MAP={"⭐": "i-star", "🏆": "i-trophy", "🚩": "i-flagred", "🎖": "i-medal", "🔴": "i-live", "⚡": "i-bolt", "🛡": "i-shield", "💵": "i-money", "🎁": "i-gift", "🪙": "i-coin", "⚔": "i-swords", "📷": "i-camera", "🎯": "i-target", "🔥": "i-fire", "⏳": "i-hourglass", "💰": "i-bag", "🛒": "i-cart", "🏠": "i-house", "✈": "i-plane", "🕡": "i-clock", "🕜": "i-clock", "👑": "i-crown", "✅": "i-check", "🤝": "i-handshake", "📣": "i-mega", "🔒": "i-lock", "🗺": "i-map", "🏁": "i-finish", "📅": "i-calendar", "📋": "i-clip", "⏭": "i-next", "🤖": "i-bot", "📨": "i-mail", "🔗": "i-link", "🎅": "i-santa", "🆘": "i-sos", "💪": "i-muscle", "🇫🇷": "f-fr", "🇷🇴": "f-ro", "🇮🇹": "f-it", "🇩🇪": "f-de", "🇷🇸": "f-rs", "🇪🇸": "f-es", "🇵🇱": "f-pl", "🇵🇹": "f-pt", "🇬🇷": "f-gr"};
 var EMO_RE=new RegExp("(🇫🇷|🇷🇴|🇮🇹|🇩🇪|🇷🇸|🇪🇸|🇵🇱|🇵🇹|🇬🇷|⭐|🏆|🚩|🎖|🔴|⚡|🛡|💵|🎁|🪙|⚔|📷|🎯|🔥|⏳|💰|🛒|🏠|✈|🕡|🕜|👑|✅|🤝|📣|🔒|🗺|🏁|📅|📋|⏭|🤖|📨|🔗|🎅|🆘|💪)\uFE0F?","g"),SVGNS="http://www.w3.org/2000/svg";
@@ -4676,20 +5369,30 @@ new MutationObserver(function(ms){ms.forEach(function(m){
   if(img)sp.style.setProperty("--splash-img","url("+img.src+")");
   setTimeout(function(){sp.classList.add("ready")},1850);
   var saved=null;try{saved=JSON.parse(localStorage.getItem("sw_identity")||"null")}catch(e){}
-  if(saved){$("spPseudo").value=saved.p||"";$("spClan").value=saved.c||""}
+  $("natGrid").innerHTML=NATS.map(function(n){return '<button type="button" class="nat" data-nat="'+n[0]+'" title="'+n[1]+'"><span>'+flagOf(n[0])+'</span><small>'+n[1]+'</small></button>'}).join("");
   applyNames();
+  if(saved&&saved.p&&saved.c){
+    sp.classList.add("returning");
+    S.nat=saved.n||"fr";
+    $("spHello").innerHTML='<span>Bon retour</span><b>'+cleanName(saved.p)+'</b><small>'+flagOf(S.nat)+' '+cleanName(saved.c)+'</small>';
+    $("spGo").addEventListener("click",function(){
+      if(saved.col){TEAMS[0].color=saved.col}
+      setIdentity(cleanName(saved.p),cleanName(saved.c));
+      try{audio()}catch(e){}sp.classList.add("out");setTimeout(function(){sp.remove()},700)});
+  }
   $("spForm").addEventListener("submit",function(e){
     e.preventDefault();
-    var p=cleanName($("spPseudo").value),c=cleanName($("spClan").value),err=$("spErr");
+    var p=cleanName($("spPseudo").value),err=$("spErr");
+    if(!document.querySelector(".nat.on")){err.textContent="Choisis ta nationalité";return}
     if(p.length<3){err.textContent="Pseudo : 3 caractères minimum (lettres, chiffres, espace, - _ .)";$("spPseudo").focus();return}
-    if(c.length<3){err.textContent="Nom du clan : 3 caractères minimum";$("spClan").focus();return}
     err.textContent="";
     if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
-    setIdentity(p,c);
-    try{audio()}catch(e){}sp.classList.add("out");setTimeout(function(){sp.remove()},700)});
+    openFinder(p)});
   ["res-gold","res-money"].forEach(function(id){var el=$(id);
-    el.addEventListener("click",openGoldShop);
-    el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openGoldShop()}});});
+    var go=id==="res-money"?function(){closeModal();switchTab("shop");shopScroll("secBills")}:openGoldShop;
+    el.addEventListener("click",go);
+    el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}});});
+  $("res-energy").addEventListener("click",openReserve);
 })();
 render();
 </script>

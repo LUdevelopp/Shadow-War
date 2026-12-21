@@ -1927,6 +1927,159 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
 #resources.hud2{padding-top:calc(8px + env(safe-area-inset-top,0px))}
 #tabbar{padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
 
+
+/* ===== PASSE 10 : combat de clan ===== */
+#enBank,#ndReserve{display:none!important}
+#view-battle{padding:0 8px 6px}
+.bt-head{display:grid;grid-template-columns:34px 1fr auto 1fr;align-items:center;gap:6px;padding:4px 0 3px}
+.bt-head .backbtn{width:32px;height:32px}
+.bt-head .backbtn{margin:0}
+.bt-team{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.bt-team b{font-family:var(--fd);font-weight:500;font-size:14px;letter-spacing:.04em;line-height:1;color:#cfeaff;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-team.op b{color:#ffb3b8}
+.bt-crest{display:block;width:28px;height:28px}.bt-crest svg{width:100%;height:100%}
+.bt-mid{display:flex;flex-direction:column;align-items:center;line-height:1}
+.bt-state{font-family:var(--fd);font-size:13px;letter-spacing:.08em;padding:2px 8px;border-radius:999px;background:#1b2330;color:var(--dim)}
+.bt-state.live{background:#3a0b10;color:#ff5560;animation:btPulse 1.4s ease-in-out infinite}
+.bt-state.train{background:#0b2a40;color:#8fd9ff}
+@keyframes btPulse{50%{box-shadow:0 0 0 4px rgba(255,85,96,.18)}}
+.bt-clock{font-family:var(--fd);font-weight:600;font-size:21px;letter-spacing:.04em;margin-top:2px;color:#fff}
+.bt-mid small{font-size:10.5px;color:var(--dim);font-weight:700;margin-top:1px;white-space:nowrap}
+.bt-bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:7px;width:100%;padding:4px 8px 3px;border:1px solid var(--line2,#2a3442);border-radius:12px;background:linear-gradient(180deg,#121a25,#0a0f16);color:#fff;font:inherit;cursor:pointer}
+.bt-tot{font-family:var(--fd);font-weight:600;font-size:19px;letter-spacing:.02em;min-width:48px}
+.bt-tot.b{color:#5cc8ff;text-align:left}.bt-tot.r{color:#ff5560;text-align:right}
+.bt-track{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#05070b;box-shadow:inset 0 1px 3px rgba(0,0,0,.8)}
+.bt-track i{display:block;height:100%;transition:width .6s ease}
+.bt-track .fb{background:linear-gradient(180deg,#7fd8ff,#1189d6)}
+.bt-track .fr{background:linear-gradient(180deg,#ff7a83,#c3141f)}
+.bt-barnote{grid-column:1/-1;text-align:center;font-size:11px;font-weight:700;color:var(--dim);margin-top:0;line-height:1.2}
+.bt-field{position:relative;margin-top:5px;border-radius:14px;overflow:hidden;padding:6px 4px;border:1px solid #2a3442;
+  background:linear-gradient(180deg,rgba(60,6,12,.55),rgba(5,7,11,.35) 45%,rgba(5,7,11,.35) 55%,rgba(4,30,58,.6)),var(--bt-bg,#0a0f16) center/cover}
+.bt-field.shake{animation:shake .35s}
+.bt-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px 2px}
+.bu{position:relative;display:flex;flex-direction:column;align-items:center;gap:0;padding:2px 1px 1px;min-width:0;border:1px solid transparent;border-radius:8px;background:rgba(5,9,15,.62);color:#fff;font:inherit;cursor:pointer}
+.bt-grid.e .bu{border-color:rgba(255,85,96,.25)}
+.bt-grid.a .bu{border-color:rgba(92,200,255,.22)}
+.bu-ic{width:17px;height:17px;color:#ff6b74;filter:drop-shadow(0 1px 2px #000)}
+.bt-grid.a .bu-ic{color:#6fd0ff}
+.bu-n{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8.5px;font-weight:700;color:#d7dde6;line-height:1.1}
+.bu-d{font-family:var(--fd);font-size:11.5px;line-height:1;color:#ffb3b8}
+.bt-grid.a .bu-d{color:#9ad9ff}
+.bu-sh{display:flex;gap:1px;height:4px;margin-bottom:1px}
+.bu-sh i,.bt-tpips i{display:block;width:6px;height:4px;border-radius:1px;background:#27303c}
+.bu-sh i.on,.bt-tpips i.on{background:#cfd8e3;box-shadow:0 0 3px rgba(207,216,227,.7)}
+.bu.me{border-color:var(--gold);background:rgba(60,42,6,.7);box-shadow:0 0 10px rgba(244,194,79,.45)}
+.bu.me .bu-ic{color:var(--gold)}.bu.me .bu-n{color:var(--goldtxt,#ffd879)}.bu.me .bu-d{color:#ffe08a}
+.bu.tgt{border-color:#ff3b48;box-shadow:0 0 0 2px rgba(255,59,72,.55),0 0 12px rgba(255,59,72,.6)}
+.bu.tgt::after{content:"";position:absolute;inset:-4px;border:2px dashed rgba(255,90,100,.8);border-radius:11px;animation:btSpin 4s linear infinite;pointer-events:none}
+@keyframes btSpin{to{transform:rotate(360deg)}}
+.bu.hit{animation:btHit .45s}
+.bu.shb{animation:btShb .5s}
+@keyframes btHit{20%{transform:translateX(-2px);background:rgba(255,60,70,.6)}50%{transform:translateX(2px)}}
+@keyframes btShb{30%{background:rgba(200,220,240,.55);transform:scale(1.08)}}
+.bu-float{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-family:var(--fd);font-size:14px;white-space:nowrap;pointer-events:none;z-index:3;
+  color:#fff;text-shadow:0 1px 0 #000,0 0 6px #000;animation:btFloat 1.1s ease-out forwards}
+.bu-float.blue{color:#7fd8ff}.bu-float.red{color:#ff6b74}.bu-float.sh{color:#e6ecf3;font-size:11px}
+@keyframes btFloat{from{opacity:1;transform:translate(-50%,0) scale(1.2)}to{opacity:0;transform:translate(-50%,-26px) scale(1)}}
+.bt-feed{margin:4px 2px;min-height:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;color:#d7dde6;
+  border-top:1px dashed rgba(255,255,255,.14);border-bottom:1px dashed rgba(255,255,255,.14);padding:3px 4px}
+.bt-feed span{animation:lblPop .35s both}
+.bt-feed .bad{color:#ff7a83}.bt-feed .good{color:#8fe3ff}
+.bt-shot{position:absolute;z-index:4;width:16px;height:4px;margin:-2px 0 0 -8px;border-radius:3px;background:linear-gradient(90deg,transparent,#fff7c2,#ffc233);box-shadow:0 0 10px #ffc233;pointer-events:none}
+.bt-boom{position:absolute;z-index:4;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#fff 0,#ffd36b 25%,rgba(255,120,40,.7) 50%,transparent 70%);animation:btBoom .55s ease-out forwards}
+@keyframes btBoom{from{transform:scale(.3);opacity:1}to{transform:scale(1.6);opacity:0}}
+.bt-info{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:4px 2px 0;font-size:12px;font-weight:700;color:var(--dim)}
+.bt-info b{color:#fff;font-family:var(--fd);font-weight:500;font-size:16px;letter-spacing:.02em}
+.bt-info #btMyDmg{color:#ffe08a}
+.bt-tgt{text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt-tgt em{font-style:normal;font-size:10.5px;color:#cfd8e3;margin-left:3px}.bt-tgt em.open{color:#ff7a83}
+.bt-tpips{display:inline-flex;gap:1px;vertical-align:middle}
+.bt-counter{text-align:center;font-size:12.5px;font-weight:700;color:#d7dde6;margin:3px 0 4px;min-height:17px}
+.bt-counter .hot{color:var(--gold)}.bt-counter .hotb{color:#5cc8ff}
+.bt-cards{display:grid;grid-template-columns:repeat(3,minmax(0,min(72px,8.4vh)));justify-content:center;gap:10px;perspective:900px}
+.bt-cards .card{aspect-ratio:4/5}
+.bt-cards .face.back .brand{font-size:13px;line-height:.9}
+.bt-cards .face.back .cb-logo{width:50%}
+.bt-cards .face.result .lbl{font-size:14px}
+.bt-ctrl{display:grid;grid-template-columns:64px 1fr 64px;gap:8px;margin-top:6px}
+.bt-side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:12px;border:1px solid #3c4757;background:linear-gradient(180deg,#1d2633,#0e141c);color:#fff;font:inherit;cursor:pointer;padding:6px 2px}
+.bt-side svg{width:20px;height:20px;color:var(--gold)}.bt-side span,.bt-side small{font-size:11px;font-weight:700;color:var(--dim)}
+#btMult b{font-family:var(--fd);font-size:24px;line-height:1;color:var(--gold)}
+#btAtk{border:0;border-radius:14px;padding:8px 8px 7px;font-family:var(--fd);font-weight:600;font-size:26px;letter-spacing:.06em;line-height:1;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,#ff5a64,#c3141f 60%,#8e0d16);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #5a070d,0 6px 16px rgba(224,30,43,.45);text-shadow:0 2px 0 rgba(0,0,0,.35);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#btAtk small{display:block;font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:.02em;opacity:.85;margin-top:2px}
+#btAtk:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #5a070d}
+#btAtk.auto{background:linear-gradient(180deg,#ffd36b,#e09a12 60%,#a56a00);box-shadow:0 4px 0 #6b4400,0 0 22px rgba(255,194,51,.6);animation:btPulse 1s infinite}
+#btAtk.low{filter:grayscale(.7) brightness(.8)}
+.bt-rules p,.bt-rules li{font-size:14px;line-height:1.35;margin:6px 0;color:#d7dde6}.bt-rules ul{padding-left:18px;margin:4px 0}
+.btr{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btr-h{display:flex;justify-content:space-between;font-family:var(--fd);font-size:15px;letter-spacing:.04em;padding:4px 6px;border-radius:8px;margin-bottom:4px}
+.btr-h.b{background:#0b2a40;color:#8fd9ff}.btr-h.r{background:#3a0b10;color:#ff8a92}
+.btr-row{display:grid;grid-template-columns:16px 1fr auto;gap:4px;font-size:12.5px;font-weight:700;padding:3px 4px;border-bottom:1px solid #1b2330}
+.btr-row.me{color:var(--goldtxt,#ffd879)}
+.btr-p{color:var(--dim)}.btr-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.btr-d.b{color:#8fd9ff}.btr-d.r{color:#ff8a92}
+
+/* ===== PASSE 11 : champ de bataille ===== */
+.bt-field{padding:0;height:clamp(300px,calc(100vh - 470px),470px);background:#0a0f16}
+.bt-map{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain}
+.bt-map::-webkit-scrollbar{display:none}
+.bt-map::before{content:"";display:block;width:800px;height:560px;
+  background:linear-gradient(90deg,rgba(4,30,58,.5),rgba(5,7,11,.15) 40%,rgba(5,7,11,.15) 60%,rgba(60,6,12,.5)),
+  radial-gradient(ellipse at 50% 50%,rgba(255,255,255,.05),transparent 60%),var(--bt-bg,#0a0f16) center/cover}
+.bt-front{position:absolute;left:400px;top:0;width:0;height:560px;border-left:2px dashed rgba(255,255,255,.22)}
+.bt-front span{position:absolute;top:8px;left:-34px;width:68px;text-align:center;font-family:var(--fd);font-size:12px;letter-spacing:.12em;color:rgba(255,255,255,.55)}
+.bt-layer{position:absolute;left:0;top:0;width:800px;height:560px;display:block}
+.bu{position:absolute;display:flex;flex-direction:column;align-items:center;width:96px;padding:0;border:0;background:none;border-radius:0;cursor:pointer;color:#fff;font:inherit}
+.bu-tag{position:relative;z-index:2;display:flex;align-items:center;gap:3px;max-width:96px;padding:2px 4px 2px 2px;border-radius:6px;background:rgba(20,26,34,.86);box-shadow:0 2px 6px rgba(0,0,0,.5);text-align:left}
+.bu-av{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:4px;background:linear-gradient(160deg,#3a4553,#161c24);font-family:var(--fd);font-size:11px;color:#cfd8e3}
+.bu-av svg{width:13px;height:13px;color:var(--gold)}
+.bu-tx{display:flex;flex-direction:column;min-width:0;line-height:1.05}
+.bu-n{max-width:62px;font-size:9.5px;font-weight:700;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bu-row{display:flex;align-items:center;gap:2px}
+.bu-ch{display:block;width:9px;height:7px;background:#3aa8ff;clip-path:polygon(0 0,40% 0,90% 50%,40% 100%,0 100%,50% 50%)}
+.bu.foe .bu-ch{background:#ff4653;transform:scaleX(-1)}
+.bu-d{font-family:var(--fd);font-size:13px;line-height:1;color:#fff}
+.bt-grid.a .bu-d,.bu.ally .bu-d,.bu.foe .bu-d{color:#fff}
+.bu-sh{position:absolute;right:3px;top:-5px;display:flex;gap:1px;height:4px;margin:0}
+.bu.me .bu-tag{background:linear-gradient(180deg,#1f8fe0,#0e5a9a);box-shadow:0 0 0 1px #8fdcff,0 2px 8px rgba(31,143,224,.6)}
+.bu.me .bu-n{color:#fff}.bu.me .bu-d{color:#fff}
+.bu.me .bu-ic{color:inherit}
+.bu.me,.bu.ally,.bu.foe{background:none;border:0;box-shadow:none}
+.bu-veh{position:relative;display:block;width:88px;height:44px;margin-top:1px}
+.bu.air .bu-veh{margin-top:-4px}
+.bu-ic{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));--acc:#3aa8ff;color:inherit;animation:btDrive 3.2s ease-in-out infinite alternate;animation-delay:var(--dl)}
+.bu.foe .bu-ic{--acc:#ff3b48;transform:scaleX(-1);animation-name:btDriveF}
+.bu.air .bu-ic{animation:btHover 1.8s ease-in-out infinite alternate;animation-delay:var(--dl)}
+.bu.foe.air .bu-ic{animation-name:btHoverF}
+@keyframes btDrive{from{transform:translateX(-3px)}to{transform:translateX(4px)}}
+@keyframes btDriveF{from{transform:scaleX(-1) translateX(-3px)}to{transform:scaleX(-1) translateX(4px)}}
+@keyframes btHover{from{transform:translateY(-3px)}to{transform:translateY(3px)}}
+@keyframes btHoverF{from{transform:scaleX(-1) translateY(-3px)}to{transform:scaleX(-1) translateY(3px)}}
+.bu-ic .rotor{transform-box:fill-box;transform-origin:center;animation:btRotor .16s linear infinite}
+@keyframes btRotor{50%{transform:scaleX(.2)}}
+.bu-ring{position:absolute;left:4px;right:4px;bottom:-4px;height:16px;border-radius:50%;opacity:0}
+.bu.me .bu-ring{opacity:1;border:2px solid #3aa8ff;box-shadow:0 0 10px #3aa8ff;border-top-color:transparent}
+.bu.tgt .bu-ring{opacity:1;border:2px solid #ff3b48;box-shadow:0 0 10px #ff3b48;border-top-color:transparent;animation:btRing 1s ease-in-out infinite}
+@keyframes btRing{50%{transform:scale(1.12)}}
+.bu.tgt{border:0;box-shadow:none}
+.bu.tgt::after{content:"CIBLE";position:absolute;inset:auto auto -12px 50%;transform:translateX(-50%);width:auto;height:auto;border:0;border-radius:3px;animation:none;
+  font-family:var(--fd);font-size:10px;letter-spacing:.1em;padding:0 4px;background:#ff3b48;color:#fff}
+.bu.tgt .bu-tag{box-shadow:0 0 0 1px #ff3b48,0 2px 8px rgba(255,59,72,.6)}
+.bu.hit .bu-veh{animation:btHitV .45s}
+.bu.hit{animation:none;background:none}
+.bu.shb{animation:none;background:none}
+.bu.shb .bu-veh::after{content:"";position:absolute;inset:-8px -4px;border-radius:50%;border:2px solid rgba(200,230,255,.9);box-shadow:0 0 14px rgba(160,210,255,.9),inset 0 0 14px rgba(160,210,255,.6);animation:btShield .55s ease-out forwards}
+@keyframes btShield{from{opacity:1;transform:scale(.8)}to{opacity:0;transform:scale(1.2)}}
+@keyframes btHitV{20%{transform:translate(-3px,1px);filter:brightness(1.8) sepia(1) hue-rotate(-30deg) saturate(4)}50%{transform:translate(3px,-1px)}}
+.bu.fire .bu-veh{animation:btRecoil .3s}
+@keyframes btRecoil{30%{transform:translateX(-4px)}}
+.bu-float{top:-14px;font-size:16px}
+.bt-feed{position:absolute;left:6px;right:6px;bottom:6px;z-index:5;margin:0;min-height:22px;border:0;border-radius:8px;background:rgba(5,8,12,.72);pointer-events:none}
+.bt-pan{position:absolute;top:6px;left:6px;right:6px;z-index:5;display:flex;justify-content:space-between;pointer-events:none}
+.bt-pan button{pointer-events:auto;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(5,8,12,.7);color:#d7dde6;font:700 10.5px var(--fb);letter-spacing:.04em;padding:3px 8px;cursor:pointer}
+.bt-pan button:last-child{color:#ff8a92}.bt-pan button:first-child{color:#8fd9ff}
+.bt-shot{z-index:6}.bt-boom{z-index:6;width:54px;height:54px;margin:-27px 0 0 -27px}
 </style>
 </head>
 <body>
@@ -2027,7 +2180,7 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
     <div class="sp-note">Nationalité définitive · seul le Support pourra la changer</div>
   </form>
   <div class="sp-back" id="spBack"><div class="sb-hello" id="spHello"></div><button class="sp-play" id="spGo" type="button">JOUER</button></div>
-  <div class="sp-credit">création camsfury · v26.12.21-17h43</div>
+  <div class="sp-credit">création camsfury · v26.12.21-18h51</div>
 </div>
 <div id="app">
   <header id="resources" class="hud2">
@@ -2057,7 +2210,7 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
       <span class="lb-go">Lignes ›</span>
     </button>
 
-      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.21-17h43</div>
+      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.21-18h51</div>
     </div>
     <div class="view" id="view-rebuild"><div class="subhead"><button class="backbtn" data-view="home" aria-label="Retour à l'accueil">‹</button><div><h2 class="sh-title">Reconstruction</h2><div class="sh-sub">1 étoile payée = +1 niveau ⭐</div></div></div>
       <section id="homeRebuild" aria-label="Reconstruction : gagne tes niveaux">
@@ -2377,7 +2530,7 @@ function schedHTML(info){
   var title='<div class="sched-title"><svg viewBox="0 0 24 24"><use href="#i-swords"/></svg>'+(info.open&&!finished?"🔴 BATAILLE EN DIRECT":"BATAILLE EN DIRECT À 18H30")+'</div>';
   var sub=finished?
     '<div class="sched-sub">Saison terminée · 14 équipes · une seule bataille en direct par jour à 18h30 (heure de Paris)</div>':
-    '<div class="sched-sub">Adversaire du jour : <b>'+opp+'</b> · '+CN()+' vs '+opp+' · <b>22 contre 22, 11 lignes en 2 contre 2</b> · les 14 équipes en direct à la même heure (heure de Paris) · une seule bataille par jour</div>';
+    '<div class="sched-sub">Adversaire du jour : <b>'+opp+'</b> · '+CN()+' vs '+opp+' · <b>22 contre 22, tout le clan sur un seul secteur</b> · les 14 équipes en direct à la même heure (heure de Paris) · une seule bataille par jour</div>';
   var status;
   if(finished)
     status='<div class="sched-status">Saison terminée — lance la nouvelle saison dans Championnat : première bataille en direct '+info.nextLabel+' à 18h30 dans <span class="cd">'+fmtCountdown(info.next-Date.now())+'</span>, et tes cartes seront jouables dès le lancement</div>';
@@ -2407,7 +2560,7 @@ function updateSchedule(){
   }
   if(schedWasOpen===false&&info.open&&S.champ&&!S.champ.finished&&!S.champ.matchOver){
     toast("🔴 18H30, BATAILLE EN DIRECT : "+CN()+" vs "+oppTeam().name+" — 22 contre 22 !");
-    news("18h30, bataille en direct : les 14 équipes entrent en guerre en même temps. "+CN()+" affronte "+oppTeam().name+" en 22 contre 22, 11 lignes en 2 contre 2, chrono lancé.");
+    news("18h30, bataille en direct : les 14 équipes entrent en guerre en même temps. "+CN()+" affronte "+oppTeam().name+" en 22 contre 22, tout le clan sur un seul secteur, chrono lancé.");
     hint(S.blue>=sectorGoal()-1?
       "🔴 EN DIRECT ! Ta possession de préparation te met à un pas de la conquête : un dernier gain de possession en direct et le secteur "+S.sector+" est à toi !":
       "🔴 EN DIRECT ! Chrono lancé : conquiers le secteur "+S.sector+" avant "+oppTeam().name+" !");
@@ -2547,7 +2700,7 @@ function eventTrack(key){
    demi-finales jour 15, finale jour 22 de la saison de 28 jours.
    Les 2 équipes les plus fortes sont exemptes de huitièmes (12 équipes jouent
    6 huitièmes, 6 qualifiés + 2 exemptes = 8 en quarts). Ton match de coupe se
-   joue comme le championnat : 11 lignes en 2 contre 2, 3 cartes, toujours
+   joue comme le championnat : tout le clan sur un seul secteur, 3 cartes, toujours
    3 identiques pour un gain, 1 seul tir par triple ATTAQUE. Avant 13h30 le
    jour du match : préparation, tes cartes comptent, conquête en direct à
    13h30. Récompenses à chaque tour gagné, gros coffre pour le vainqueur. */
@@ -2673,8 +2826,8 @@ function endMatch(outcome,reason){
   var posBefore={};
   standings().forEach(function(row,i){posBefore[row.id]=i+1});
   C.prevPos=posBefore;
-  var goal=sectorGoal();
-  var scoreFor=Math.round(S.blue/goal*3000),scoreAgainst=Math.round(S.red/goal*3000);
+  var _bb=S.bt?S.bt.blue:0,_br=S.bt?S.bt.red:0,_bs=Math.max(1,_bb+_br);
+  var scoreFor=Math.round(_bb/_bs*6000),scoreAgainst=Math.round(_br/_bs*6000);
   if(outcome==="win"&&scoreFor<=scoreAgainst)scoreFor=scoreAgainst+40;
   if(outcome==="loss"&&scoreAgainst<=scoreFor)scoreAgainst=scoreFor+40;
   if(outcome==="draw")scoreAgainst=scoreFor;
@@ -2698,7 +2851,7 @@ function endMatch(outcome,reason){
   var label=outcome==="win"?"Victoire":outcome==="draw"?"Match nul":"Défaite";
   news("Championnat, journée "+C.round+"/26 : "+label+" d'"+CN()+" contre "+TEAMS[opp].name+" ("+scoreFor+"–"+scoreAgainst+"). "+CN()+" est "+place+(place===1?"er":"e")+" avec "+pts+" pts.");
   C.pending={outcome:outcome,reason:reason,opp:opp,home:home,round:C.round,
-    scoreFor:scoreFor,scoreAgainst:scoreAgainst,blue:Math.round(S.blue),red:Math.round(S.red),
+    scoreFor:scoreFor,scoreAgainst:scoreAgainst,blue:Math.round(_bb),red:Math.round(_br),
     place:place,pts:pts,bonus:bonus,final:C.round>=26};
   if(C.round>=26){
     C.finished=true;
@@ -2725,7 +2878,7 @@ function setupNextMatch(){
   resetCounter();
   buildCards();updateVersusCrest();renderChamp();render();
   var info=scheduleInfo();
-  hint("Prochaine bataille en direct "+info.nextLabel+" à 18h30 : journée "+C.round+"/26, "+CN()+" "+(ubHome()?"reçoit":"se déplace chez")+" "+oppTeam().name+" — 22 contre 22, 11 lignes en 2 contre 2, coéquipiers BOT pour le moment, bouton ATTAQUER sur chaque secteur pour aller aider la ligne, chaque adversaire commence avec 3 boucliers. En attendant, tes 3 cartes sont déjà jouables en préparation : argent, énergie, boucliers, cadeaux, possession, attaques !");
+  hint("Prochaine bataille en direct "+info.nextLabel+" à 18h30 : journée "+C.round+"/26, "+CN()+" "+(ubHome()?"reçoit":"se déplace chez")+" "+oppTeam().name+" — 22 contre 22, tout le clan sur un seul secteur, coéquipiers BOT pour le moment, bouton ATTAQUER sur chaque secteur pour aller aider la ligne, chaque adversaire commence avec 3 boucliers. En attendant, tes 3 cartes sont déjà jouables en préparation : argent, énergie, boucliers, cadeaux, possession, attaques !");
 }
 function startNewSeason(){
   var season=S.champ.season+1;
@@ -3146,8 +3299,8 @@ function render(){
     $("prevLineNo").textContent=((ai0+10)%11)+1;$("nextLineNo").textContent=((ai0+1)%11)+1;}
   updateHomeCountdowns();
   $("v-money").textContent=fmt(S.money);
-  $("v-gold").textContent=fmt(S.gold);$("v-energy").textContent=Math.floor(S.energy);
-  if(S.energy>energyMax()){S.energyBank=(S.energyBank||0)+Math.floor(S.energy-energyMax());S.energy=energyMax()}updateReserve();$("v-energymax").textContent="/"+energyMax();var _eb=$("v-enbar");if(_eb)_eb.style.width=Math.max(0,Math.min(100,S.energy/energyMax()*100))+"%";$("v-shields").textContent=S.shields;
+  $("v-gold").textContent=fmt(S.gold);$("v-energy").textContent=S.energy>=10000?fmt(S.energy):fmtN(S.energy);
+  $("v-energymax").textContent=S.energy>energyMax()?"":"/"+energyMax();var _eb=$("v-enbar");if(_eb)_eb.style.width=Math.max(0,Math.min(100,S.energy/energyMax()*100))+"%";$("v-shields").textContent=S.shields;
   $("v-enemy").textContent=enemyName;
   var lvlTag=$("v-level-tag");if(lvlTag)lvlTag.textContent=S.playerLevel;
   /* Ligne jouée en 2 contre 2 : ta ligne 1 (ton commandant + ton coéquipier BOT) ou,
@@ -4056,8 +4209,8 @@ function renderChamp(){
       '<div class="vs">VS</div>'+
       '<div class="side">'+crestSVG(opp)+'<div class="nm">'+opp.name+'</div><div class="meta">'+oppPlace+(oppPlace===1?"er":"e")+' · '+C.stats[oppId()].pts+' pts · force '+opp.rating+'</div></div></div>'+
       '<p class="rule">'+(scheduleInfo().open?
-        'Bataille <b>en direct depuis 18h30</b> (heure de Paris), comme les 14 équipes — une seule par jour. <b>22 contre 22 : 11 lignes en 2 contre 2</b>, ta ligne c\'est '+PN()+' + '+FIGHTERS[1].name+'. Chrono lancé : conquiers le <b>secteur '+S.sector+'</b> avant '+opp.name+' avec tes 3 cartes.':
-        'Bataille <b>en direct '+scheduleInfo().nextLabel+' à 18h30</b> (heure de Paris), comme les 14 équipes — une seule par jour. <b>22 contre 22 : 11 lignes en 2 contre 2</b>, ta ligne c\'est '+PN()+' + '+FIGHTERS[1].name+'. <b>Mais tes 3 cartes sont déjà jouables</b> : argent, énergie, boucliers, cadeaux, possession et attaques comptent dès maintenant en préparation ; la conquête du <b>secteur '+S.sector+'</b> se décide en direct.')+' Victoire <b>3 pts</b>, nul <b>1 pt</b>.</p>'+
+        'Bataille <b>en direct depuis 18h30</b> (heure de Paris), comme les 14 équipes — une seule par jour. <b>22 contre 22 : tout le clan sur un seul secteur</b>, ta ligne c\'est '+PN()+' + '+FIGHTERS[1].name+'. Chrono lancé : conquiers le <b>secteur '+S.sector+'</b> avant '+opp.name+' avec tes 3 cartes.':
+        'Bataille <b>en direct '+scheduleInfo().nextLabel+' à 18h30</b> (heure de Paris), comme les 14 équipes — une seule par jour. <b>22 contre 22 : tout le clan sur un seul secteur</b>, ta ligne c\'est '+PN()+' + '+FIGHTERS[1].name+'. <b>Mais tes 3 cartes sont déjà jouables</b> : argent, énergie, boucliers, cadeaux, possession et attaques comptent dès maintenant en préparation ; la conquête du <b>secteur '+S.sector+'</b> se décide en direct.')+' Victoire <b>3 pts</b>, nul <b>1 pt</b>.</p>'+
       (scheduleInfo().open?
         '<button class="btn red" id="playMatchBtn" style="width:100%;padding:12px">🔴 Bataille en direct — secteur '+S.sector+'</button>':
         '<button class="btn red" id="playMatchBtn" style="width:100%;padding:12px">▶ Jouer mes cartes dès maintenant</button>')+'</div>';
@@ -4428,7 +4581,7 @@ function openCup(){
     (canPlay?'<button class="btn red" id="cupPlay" style="width:100%;padding:13px;margin-bottom:10px">⚔️ '+(S.cupBattle?"REPRENDRE LE MATCH DE COUPE":"JOUER LE MATCH DE COUPE")+" · 13H30</button>":"")+
     '<div class="ev-sec">📋 TABLEAU DE LA COUPE</div>'+bracket+
     '<div class="ev-sec">🎁 RÉCOMPENSES PAR TOUR</div>'+rewards+
-    "<p>Ton match de coupe se joue comme le championnat : <b>11 lignes en 2 contre 2</b>, tes <b>3 cartes</b>, toujours 3 identiques pour un gain, 3 ATTAQUE = 1 seul tir sur l'adversaire de la ligne choisie (et un peu d'argent gagné avec le tir), 3 BOUCLIER avec tes 3 boucliers déjà au maximum = mise redonnée. Premier à 3 000 points de possession : qualifié. L'événement et le Pass comptent aussi pendant la coupe. La coupe ne donne pas de niveau ⭐.</p>"+
+    "<p>Ton match de coupe se joue comme le championnat : <b>tout le clan sur un seul secteur</b>, tes <b>3 cartes</b>, toujours 3 identiques pour un gain, 3 ATTAQUE = 1 seul tir sur l'adversaire de la ligne choisie (et un peu d'argent gagné avec le tir), 3 BOUCLIER avec tes 3 boucliers déjà au maximum = mise redonnée. Premier à 3 000 points de possession : qualifié. L'événement et le Pass comptent aussi pendant la coupe. La coupe ne donne pas de niveau ⭐.</p>"+
     '<button class="btn ghost" id="cupClose" style="width:100%;padding:11px">Fermer</button>');
   $("cupClose").addEventListener("click",closeModal);
   var play=$("cupPlay");
@@ -4646,7 +4799,7 @@ function renderHome(){
    '<div class="wc-dots" id="wcDots">'+slides.map(function(_,i){return '<i'+(i===0?' class="on"':'')+'></i>'}).join("")+'</div>'+
    '<div class="quick-row">'+
      '<button class="quick cup" id="cupCard"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trophy"/></svg><span class="q-t">COUPE</span><span class="q-s">'+cupSub+'</span></button>'+
-     '<button class="quick war" id="homeWar"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-swords"/></svg><span class="q-t">GUERRE <b>22</b>·<i>22</i></span><span class="q-s">11 secteurs</span></button>'+
+     '<button class="quick war" id="homeWar"><svg class="q-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-swords"/></svg><span class="q-t">GUERRE <b>22</b>·<i>22</i></span><span class="q-s">'+btHomeSub()+'</span></button>'+
    '</div>';
   car=$("wcCar");car.scrollLeft=sl;
   var dots=$("wcDots").children;
@@ -4927,12 +5080,12 @@ $("megaBtn").addEventListener("click",function(){
 var tickCount=0;
 setInterval(function(){
   tickCount++;
-  if(S.energy<energyMax())addEnergy(1);
+  S.regenT=(S.regenT||0)+1;if(S.energy>=energyMax())S.regenT=0;else if(S.regenT>=ENERGY_REGEN_S){S.regenT=0;S.energy=Math.min(energyMax(),S.energy+1)}
   /* Le chrono du match et la poussée rivale par seconde tournent seulement en
      direct (à partir de 18h30) ; en préparation, les cartes restent jouables
      sans chrono ni poussée rivale. Pause aussi pendant un tirage, ton tir
      ou un cadeau. */
-  var paused=S.busy||$("overlay").classList.contains("on")||S.champ.matchOver||S.champ.finished||!scheduleInfo().open;
+  var paused=true; /* remplacé par le combat de clan (PASSE 10) */
   if(!paused){
     /* En direct, les 10 autres lignes de combat bougent aussi, toutes les 6 secondes */
     if(tickCount%6===0)advanceLines(.55,null);
@@ -4961,7 +5114,7 @@ renderHome();renderMatchHead();renderSoutiens();renderBuildings();renderPass();
 news("🏆 Coupe Shadow War : élimination directe, matchs à 13h30. Premier tour contre "+TEAMS[cupOppId()].name+".");
 (function(){var ei=eventInfo();news(ei.def.icon+" Événement de saison : "+ei.def.name+", du jour "+ei.start+" au jour "+ei.end+".")})();
 news("Ligue Shadow War : 14 équipes, 26 journées. Une bataille en direct chaque jour à 18h30 — tes 3 cartes sont jouables toute la journée.");
-news("Format 22 contre 22 : 11 lignes en 2 contre 2. Ta ligne : "+PN()+" + "+FIGHTERS[1].name+" face à "+ENEMY_FIGHTERS[0].name+" et "+ENEMY_FIGHTERS[1].name+".");
+news("Format 22 contre 22 : tout le clan sur un seul secteur. Ta ligne : "+PN()+" + "+FIGHTERS[1].name+" face à "+ENEMY_FIGHTERS[0].name+" et "+ENEMY_FIGHTERS[1].name+".");
 news("Bienvenue commandant "+PN()+". Le secteur 1 est sous le feu de "+enemyName+".");
 /* ---------- onglets internes, animations d'entrée, effets ---------- */
 function applySeg(root){
@@ -5231,7 +5384,7 @@ function buyWithGold(kind,i){
   if(S.gold<it.gold){toast("Pas assez d'or : il te faut "+it.gold+" or (tu en as "+fmt(S.gold)+").");shopScroll("secGold");return}
   openModal('<div class="confirm-modal"><div class="cm-ico '+kind+'"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+(kind==="en"?"i-bolt":"i-money")+'"/></svg></div>'+
     '<h3>'+it.label.toUpperCase()+'</h3><p class="cm-what">'+what+'</p>'+
-    (kind==="en"&&S.energy+it.amt>energyMax()?'<p class="sub">L\'énergie qui dépasse '+energyMax()+' ira dans ta réserve.</p>':'')+
+    
     '<button class="btn gold-btn" id="cmOk" style="width:100%">ACHETER · '+it.gold+' OR</button>'+
     '<button class="btn ghost" id="cmNo" style="width:100%;margin-top:8px">Annuler</button></div>');
   $("cmNo").addEventListener("click",closeModal);
@@ -5367,7 +5520,7 @@ document.addEventListener("input",function(e){
 });
 
 /* ---------- mise à jour automatique ---------- */
-var BUILD="20261221174309";
+var BUILD="20261221185116";
 function checkUpdate(){
   if(location.protocol.indexOf("http")!==0||!window.fetch)return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
@@ -5386,6 +5539,380 @@ function checkUpdate(){
 checkUpdate();
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")checkUpdate()});
 setInterval(checkUpdate,300000);
+
+/* =====================================================================
+   COMBAT DE CLAN (PASSE 10)
+   - Les 22 membres du clan et les 22 rivaux sont sur le MÊME secteur.
+   - Barre du haut : total des dégâts de chaque clan, sans limite.
+     Le clan qui a infligé le plus de dégâts à minuit gagne la journée.
+   - Cartes : Attaque, Billets, Énergie, Bouclier. 3 identiques = effet.
+   - Attaque : si la cible a un bouclier, il casse (0 dégât) ;
+     sinon les dégâts comptent. Dans les deux cas tu gagnes des billets.
+   - Dégâts = 10 × niveau ⭐ × multiplicateur.
+   - Bataille en direct de 18h30 à minuit (Paris). Avant : entraînement.
+   ===================================================================== */
+var ENERGY_REGEN_S=120;           /* +1 énergie toutes les 2 minutes, jusqu'à 50 */
+var BT_MULTS=[1,2,5,10,25,50,100];
+var BT_CARDS={
+  attack:{cls:"atk",label:"Attaque",icon:"i-target"},
+  money:{cls:"money",label:"Billets",icon:"i-money"},
+  energy:{cls:"energy",label:"Énergie",icon:"i-bolt"},
+  shield:{cls:"shield",label:"Bouclier",icon:"i-shield"}
+};
+var btMultIdx=0,btBusy=false,btAuto=false,btCardEls=[];
+function addEnergy(n){n=Math.max(0,Math.floor(n));S.energy+=n;return n}
+function updateReserve(){var b=$("enBank");if(b)b.hidden=true}
+function openReserve(){
+  openModal('<div class="reserve-modal"><div class="rm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg></div>'+
+    '<h3>ÉNERGIE</h3><div class="rm-now"><b>'+fmtN(S.energy)+'</b>'+(S.energy<energyMax()?'/'+energyMax():'')+'</div>'+
+    '<p class="sub">Recharge : <b>+1 toutes les 2 minutes</b>, jusqu\'à '+energyMax()+'. Au-delà, <b>aucun plafond</b> : les cadeaux, les cartes Énergie et la boutique peuvent te faire monter aussi haut que tu veux.</p>'+
+    '<p class="sub">Chaque tirage coûte autant d\'énergie que ton multiplicateur (x10 = 10 énergie).</p>'+
+    '<button class="btn" id="rmShop" style="width:100%;margin-top:10px">Acheter de l\'énergie avec de l\'or</button>'+
+    '<button class="btn ghost" id="rmClose" style="width:100%;margin-top:8px">Fermer</button></div>');
+  $("rmClose").addEventListener("click",closeModal);
+  $("rmShop").addEventListener("click",function(){closeModal();switchTab("shop");shopScroll("secEnergy")});
+}
+/* ---------- horaires ---------- */
+function btNowParts(){return parisParts(new Date(Date.now()))}
+function btTodayKey(){var p=btNowParts();return dayKey(p.year,p.month,p.day)}
+function btWindow(){
+  var p=btNowParts(),t=new Date(Date.UTC(p.year,p.month-1,p.day+1));
+  return{start:parisEpoch(p.year,p.month,p.day,18,30),end:parisEpoch(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate(),0,0)};
+}
+function btLive(){
+  var C=S.champ;if(!C||C.finished||C.matchOver)return false;
+  if(S.battleDayPlayed===btTodayKey())return false;
+  return Date.now()>=btWindow().start;
+}
+function btHomeSub(){
+  if(S.champ&&S.champ.finished)return "saison finie";
+  return btLive()?"● EN DIRECT":"1 secteur · 18h30";
+}
+/* ---------- création de la bataille du jour ---------- */
+function btUnit(f,me){
+  return{n:me?PN():f.name,lv:me?S.playerLevel:(f.level||1),ic:f.icon||"i-tank",veh:f.vehicle||"",dmg:0,
+    sh:me?S.shields:1+Math.floor(Math.random()*3),m:me?1:pick([1,1,1,2,2,5,5,10]),me:!!me,hit:0};
+}
+function newBattle(key){
+  var A=FIGHTERS.map(function(f,i){return btUnit(f,i===0)});
+  var E=ENEMY_FIGHTERS.map(function(f){return btUnit(f,false)});
+  return{key:key,ep:.168*Math.min(1.05,oppTeam().rating/(TEAMS[0].rating||89)),blue:0,red:0,A:A,E:E,target:0,feed:[],lastSim:0,wasLive:false,resolved:false};
+}
+function ensureBattle(){
+  var k=btTodayKey();
+  if(S.bt&&S.bt.key!==k){
+    if(S.bt.wasLive&&!S.bt.resolved)btResolve();
+    S.bt=null;
+  }
+  if(!S.bt){S.bt=newBattle(k);if($("btE"))btBuildField()}
+  return S.bt;
+}
+function btResolve(){
+  var B=S.bt;if(!B||B.resolved)return;B.resolved=true;
+  if(!S.champ||S.champ.matchOver||S.champ.finished)return;
+  var o=B.blue>B.red?"win":B.blue<B.red?"loss":"draw";
+  btAuto=false;
+  endMatch(o,o==="win"?"points":o==="loss"?"chrono":"nul");
+}
+/* ---------- IA : rivaux et coéquipiers BOT jouent en direct ---------- */
+function btFeed(txt,cls){
+  var B=S.bt;B.feed.unshift({t:txt,c:cls||""});if(B.feed.length>4)B.feed.length=4;
+  var f=$("btFeed");if(f)f.innerHTML='<span class="'+(cls||"")+'">'+txt+'</span>';
+}
+function btHit(side,i,txt,cls){
+  var g=$(side==="E"?"btE":"btA");if(!g)return;var u=g.children[i];if(!u)return;
+  u.classList.remove("hit","shb");void u.offsetWidth;u.classList.add(cls==="sh"?"shb":"hit");
+  if(txt){var f=document.createElement("span");f.className="bu-float "+(cls||"");f.textContent=txt;u.appendChild(f);setTimeout(function(){f.remove()},1100)}
+}
+function btBotSecond(quiet){
+  var B=S.bt;
+  function act(side,u,idx){
+    if(u.me||Math.random()>(side==="E"?(B.ep||.16):.168))return;
+    var r=Math.random();
+    if(r<.14){
+      var foes=side==="A"?B.E:B.A,ti=Math.floor(Math.random()*foes.length),t=foes[ti];
+      var d=10*u.lv*u.m;
+      if(t.me){
+        if(S.shields>0){S.shields--;t.sh=S.shields;if(!quiet){btFeed(u.n+" a cassé ton bouclier !","bad");btHit("A",0,"BOUCLIER","sh");pop("res-shields")}}
+        else{B.red+=d;u.dmg+=d;if(!quiet){btFeed(u.n+" te touche : −"+fmt(d),"bad");btHit("A",0,"−"+fmt(d),"red");if(navigator.vibrate)navigator.vibrate(30)}}
+        return;
+      }
+      if(t.sh>0){t.sh--;if(!quiet&&Math.random()<.35)btHit(side==="A"?"E":"A",ti,"",'sh')}
+      else{u.dmg+=d;if(side==="A")B.blue+=d;else B.red+=d;
+        if(!quiet&&Math.random()<.3)btHit(side==="A"?"E":"A",ti,"−"+fmt(d),side==="A"?"blue":"red");
+        if(!quiet&&d>=200&&Math.random()<.4)btFeed(u.n+" inflige "+fmt(d)+" à "+t.n,side==="A"?"good":"");}
+    }else if(r<.21){if(u.sh<3)u.sh++}
+  }
+  B.A.forEach(function(u,i){act("A",u,i)});
+  B.E.forEach(function(u,i){act("E",u,i)});
+}
+function btSim(){
+  var B=ensureBattle(),now=Date.now();
+  if(!btLive()){B.lastSim=now;return}
+  if(!B.wasLive){B.wasLive=true;btFeed("La bataille est lancée : tout le clan sur le secteur !","good");tone(330,.2,"sawtooth",.05)}
+  var from=Math.max(B.lastSim||0,btWindow().start),steps=Math.floor((now-from)/1000);
+  if(steps<=0)return;
+  steps=Math.min(steps,25000);
+  for(var k=0;k<steps;k++)btBotSecond(k<steps-2);
+  B.lastSim=from+steps*1000;
+}
+/* ---------- tirage du joueur ---------- */
+function btDrawTypes(){
+  var triples=[["attack",.17],["money",.10],["shield",.07],["energy",.035]];
+  var r=Math.random(),acc=0;
+  for(var i=0;i<triples.length;i++){acc+=triples[i][1];if(r<acc)return[triples[i][0],triples[i][0],triples[i][0]]}
+  var pool=["attack","attack","money","money","shield","energy"];
+  var a=pick(pool),b=pick(pool),c=pick(pool),n=0;
+  while(a===b&&b===c&&n++<20)c=pick(pool);
+  return[a,b,c];
+}
+function btSetCard(i,type,win){
+  var face=btCardEls[i].querySelector(".result"),t=BT_CARDS[type];
+  face.className="face result "+t.cls+(win?" win":" miss");
+  face.innerHTML='<div class="lbl">'+t.label+'</div>';
+}
+function btBuildCards(){
+  var w=$("btCards");w.innerHTML="";btCardEls=[];
+  for(var i=0;i<3;i++){var c=document.createElement("div");c.className="card";
+    c.innerHTML='<div class="inner"><div class="face back"><svg class="cb-logo" viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg><div class="brand">SHADOW <span>WAR</span></div></div><div class="face result"></div></div>';
+    w.appendChild(c);btCardEls.push(c)}
+}
+function btShot(ti,cb){
+  var f=$("btField"),a=$("btA").children[0],b=$("btE").children[ti];
+  if(!f||!a||!b){cb();return}
+  var fr=f.getBoundingClientRect(),ar=a.getBoundingClientRect(),br=b.getBoundingClientRect();
+  var x1=ar.left+ar.width/2-fr.left,y1=ar.top+ar.height/3-fr.top,x2=br.left+br.width/2-fr.left,y2=br.top+br.height/2-fr.top;
+  var p=document.createElement("i");p.className="bt-shot";p.style.left=x1+"px";p.style.top=y1+"px";
+  var ang=Math.atan2(y2-y1,x2-x1)*180/Math.PI;p.style.transform="rotate("+ang+"deg)";
+  f.appendChild(p);void p.offsetWidth;
+  p.style.transition="left .28s cubic-bezier(.4,0,.9,.6),top .28s cubic-bezier(.4,0,.9,.6)";p.style.left=x2+"px";p.style.top=y2+"px";
+  tone(120,.12,"sawtooth",.05);
+  setTimeout(function(){p.remove();var bo=document.createElement("i");bo.className="bt-boom";bo.style.left=x2+"px";bo.style.top=y2+"px";f.appendChild(bo);setTimeout(function(){bo.remove()},600);cb()},290);
+}
+function btDraw(){
+  if(btBusy)return;
+  ensureBattle();
+  if(S.champ&&S.champ.finished){toast("Saison terminée — lance la nouvelle saison dans le Classement.");btStopAuto();return}
+  var mult=BT_MULTS[btMultIdx];
+  if(S.energy<mult){toast("Pas assez d'énergie pour x"+mult+" — baisse le multiplicateur ou recharge.");tone(160,.18,"sawtooth",.05);btStopAuto();return}
+  btBusy=true;S.draws=(S.draws||0)+1;eventTrack("draws");S.passPoints+=10;
+  S.energy-=mult;render();
+  var types=btDrawTypes(),triple=types[0]===types[1]&&types[1]===types[2]?types[0]:null;
+  var pair=!triple&&(types[0]===types[1]||types[0]===types[2])?types[0]:(!triple&&types[1]===types[2]?types[1]:null);
+  btCardEls.forEach(function(c){c.classList.remove("flipped","shuffling");void c.offsetWidth;c.classList.add("shuffling")});
+  tone(220,.1,"sawtooth",.03);
+  types.forEach(function(t,i){setTimeout(function(){btSetCard(i,t,!!triple);btCardEls[i].classList.add("flipped");sFlip();if(navigator.vibrate)navigator.vibrate(14)},140+i*190)});
+  setTimeout(function(){btResult(triple,pair,mult)},760);
+}
+function btResult(triple,pair,mult){
+  var B=S.bt,live=btLive(),done=function(){btBusy=false;render();btRender();if(btAuto)setTimeout(function(){if(btAuto)btDraw()},260)};
+  if(triple){S.passPoints+=20;eventTrack("triples");eventTrack(triple)}
+  if(triple==="attack"){
+    var ti=B.target||0,t=B.E[ti],cash=Math.round(rnd(300,500)*mult);
+    S.money+=cash;pop("res-money");
+    btShot(ti,function(){
+      if(t.sh>0){
+        t.sh--;btHit("E",ti,"BOUCLIER","sh");
+        btFeed("Tu casses un bouclier de "+t.n+" · +"+fmt(cash)+" billets","good");
+        $("btCounter").innerHTML='3x <b class="hot">ATTAQUE</b> — BOUCLIER CASSÉ · +'+fmt(cash)+' BILLETS';
+      }else{
+        var d=10*S.playerLevel*mult;
+        if(live){B.A[0].dmg+=d;B.blue+=d}
+        btHit("E",ti,"−"+fmt(d),"blue");
+        var f=$("btField");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");
+        btFeed((live?"Tu infliges ":"Entraînement : ")+fmt(d)+" à "+t.n+" · +"+fmt(cash)+" billets","good");
+        $("btCounter").innerHTML='3x <b class="hot">ATTAQUE</b> — '+fmt(d)+' DÉGÂTS'+(live?'':' (ENTRAÎNEMENT)')+' · +'+fmt(cash)+' BILLETS';
+      }
+      sWin();if(navigator.vibrate)navigator.vibrate([40,30,70]);done();
+    });
+    return;
+  }
+  if(triple==="money"){
+    var c2=Math.round(rnd(2500,4000)*mult);S.money+=c2;pop("res-money");sWin();
+    $("btCounter").innerHTML='3x <b class="hot">BILLETS</b> — +'+fmt(c2);floatText("+"+fmt(c2)+" billets");
+  }else if(triple==="energy"){
+    var en=Math.max(2,Math.round(mult*1.5));addEnergy(en);pop("res-energy");sWin();
+    $("btCounter").innerHTML='3x <b class="hotb">ÉNERGIE</b> — +'+en+' ÉNERGIE';floatText("+"+en+" énergie","#2fe07a");
+  }else if(triple==="shield"){
+    if(S.shields<3){S.shields++;B.A[0].sh=S.shields;pop("res-shields");btHit("A",0,"+1 BOUCLIER","sh");
+      $("btCounter").innerHTML='3x <b class="hotb">BOUCLIER</b> — '+S.shields+'/3';}
+    else{var c3=Math.round(200*mult);S.money+=c3;pop("res-money");
+      $("btCounter").innerHTML='3x <b class="hotb">BOUCLIER</b> — DÉJÀ 3/3 · +'+fmt(c3)+' BILLETS';}
+    sWin();
+  }else{
+    var small=Math.round((pair?150:60)*mult);S.money+=small;
+    $("btCounter").innerHTML=pair?'<b>2 '+BT_CARDS[pair].label.toUpperCase()+'</b> — +'+fmt(small)+' billets':'<b>PAS DE TRIPLE</b> — +'+fmt(small)+' billets';
+  }
+  done();
+}
+function btStopAuto(){btAuto=false;var b=$("btAtk");if(b)b.classList.remove("auto")}
+/* ---------- écran de bataille ---------- */
+function btUnitHTML(u,side,i){
+  return '<button type="button" class="bu'+(u.me?' me':'')+'" data-side="'+side+'" data-i="'+i+'" aria-label="'+u.n+'">'+
+    '<span class="bu-sh"></span><svg class="bu-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#'+u.ic+'"/></svg>'+
+    '<span class="bu-n">'+u.n+'</span><span class="bu-d">0</span></button>';
+}
+function btBuildField(){
+  var B=S.bt;
+  $("btE").innerHTML=B.E.map(function(u,i){return btUnitHTML(u,"E",i)}).join("");
+  $("btA").innerHTML=B.A.map(function(u,i){return btUnitHTML(u,"A",i)}).join("");
+  btRender();
+}
+function btPips(n){var o="";for(var i=0;i<3;i++)o+='<i class="'+(i<n?'on':'')+'"></i>';return o}
+function btRender(){
+  var B=S.bt;if(!B||!$("btE"))return;
+  var live=btLive(),w=btWindow(),now=Date.now(),C=S.champ;
+  B.A[0].sh=S.shields;B.A[0].lv=S.playerLevel;B.A[0].n=PN();
+  var st=$("btState"),ck=$("btClock");
+  if(live){st.textContent="● EN DIRECT";st.className="bt-state live";ck.textContent=fmtCountdown(w.end-now);$("btClockSub").textContent="avant la fin";}
+  else if(C&&C.finished){st.textContent="SAISON FINIE";st.className="bt-state";ck.textContent="--:--";$("btClockSub").textContent="nouvelle saison au classement";}
+  else if(now>=w.start){st.textContent="TERMINÉE";st.className="bt-state";ck.textContent=fmtCountdown(scheduleInfo().next-now);$("btClockSub").textContent="prochaine bataille";}
+  else{st.textContent="ENTRAÎNEMENT";st.className="bt-state train";ck.textContent=fmtCountdown(w.start-now);$("btClockSub").textContent="direct à 18h30";}
+  $("btMeta").textContent=C?"J"+Math.min(C.round,26)+"/26":"";
+  $("btOpName").textContent=oppTeam().short;$("btOpCrest").innerHTML=crestSVG(oppTeam());
+  $("btBlue").textContent=fmtN(B.blue);$("btRed").textContent=fmtN(B.red);
+  var tot=B.blue+B.red,pb=tot?B.blue/tot*100:50;
+  $("btFillB").style.width=pb+"%";$("btFillR").style.width=(100-pb)+"%";
+  $("btBarNote").textContent=live?(B.blue>B.red?CN()+" mène de "+fmtN(B.blue-B.red):B.red>B.blue?oppTeam().name+" mène de "+fmtN(B.red-B.blue):"égalité"):"les dégâts comptent de 18h30 à minuit";
+  [["A",B.A,$("btA")],["E",B.E,$("btE")]].forEach(function(x){
+    var kids=x[2].children;
+    x[1].forEach(function(u,i){var el=kids[i];if(!el)return;
+      el.querySelector(".bu-sh").innerHTML=btPips(u.sh);
+      el.querySelector(".bu-d").textContent=fmt(u.dmg);
+      el.classList.toggle("tgt",x[0]==="E"&&i===B.target);
+      if(u.me)el.querySelector(".bu-n").textContent=u.n;
+    });
+  });
+  var t=B.E[B.target||0];
+  $("btMyDmg").textContent=fmtN(B.A[0].dmg);
+  $("btTgt").innerHTML=t.n+' <span class="bt-tpips">'+btPips(t.sh)+'</span>'+(t.sh?'<em>bouclier</em>':'<em class="open">à découvert</em>');
+  $("btDmgHit").textContent=fmtN(10*S.playerLevel*BT_MULTS[btMultIdx]);
+  var m=BT_MULTS[btMultIdx];$("btMultTxt").textContent="x"+m;$("btMultCost").textContent=m+" énergie";
+  $("btAtk").classList.toggle("low",S.energy<m);
+}
+function btOpenRules(){
+  openModal('<h3>RÈGLES DU COMBAT</h3><div class="bt-rules">'+
+    '<p><b>Tout le clan</b> se bat sur le même secteur : tes 21 coéquipiers et toi contre les 22 joueurs du clan rival.</p>'+
+    '<p><b>Barre du haut</b> : le total des dégâts infligés par chaque clan. Elle n\'a <b>pas de limite</b>. À <b>minuit</b>, le clan qui a infligé le plus de dégâts gagne la journée de championnat.</p>'+
+    '<p><b>3 cartes identiques</b> déclenchent l\'effet :</p><ul>'+
+    '<li><b>Attaque</b> — tir sur ta cible. Si elle a un bouclier, il casse et <b>aucun dégât</b> ne compte. Sinon tes dégâts s\'ajoutent sous ton nom et dans la barre. Tu gagnes des billets dans les deux cas.</li>'+
+    '<li><b>Billets</b> — gros gain de billets.</li><li><b>Énergie</b> — un peu d\'énergie.</li>'+
+    '<li><b>Bouclier</b> — +1 bouclier (3 maximum). Il bloque une attaque rivale.</li></ul>'+
+    '<p>2 cartes identiques : petit gain de billets.</p>'+
+    '<p><b>Dégâts</b> = 10 × ton niveau ⭐ × multiplicateur. Le multiplicateur multiplie aussi tous les gains, et le tirage coûte autant d\'énergie.</p>'+
+    '<p><b>Horaires</b> : en direct de <b>18h30 à minuit</b> (heure de Paris). Avant 18h30, c\'est l\'entraînement : les gains comptent, les dégâts non.</p>'+
+    '<p>Touche un rival pour le viser. Maintiens <b>ATTAQUER</b> pour le mode auto.</p></div>'+
+    '<button class="btn" id="btRulesOk" style="width:100%;margin-top:10px">Compris</button>');
+  $("btRulesOk").addEventListener("click",closeModal);
+}
+function btOpenRank(){
+  var B=ensureBattle();
+  function list(arr,cls){return arr.map(function(u){return u}).slice().sort(function(a,b){return b.dmg-a.dmg}).slice(0,10).map(function(u,i){
+    return '<div class="btr-row'+(u.me?' me':'')+'"><span class="btr-p">'+(i+1)+'</span><span class="btr-n">'+u.n+'</span><span class="btr-d '+cls+'">'+fmtN(u.dmg)+'</span></div>'}).join("")}
+  openModal('<h3>DÉGÂTS DU JOUR</h3><div class="btr"><div><div class="btr-h b">'+CNU()+'<b>'+fmtN(B.blue)+'</b></div>'+list(B.A,"b")+'</div>'+
+    '<div><div class="btr-h r">'+oppTeam().short+'<b>'+fmtN(B.red)+'</b></div>'+list(B.E,"r")+'</div></div>'+
+    '<button class="btn" id="btRankOk" style="width:100%;margin-top:10px">Fermer</button>');
+  $("btRankOk").addEventListener("click",closeModal);
+}
+(function(){
+  var v=document.createElement("div");v.className="view";v.id="view-battle";
+  v.innerHTML=
+   '<div class="bt-head"><button class="backbtn" id="btBack" aria-label="Retour à l\'accueil">‹</button>'+
+     '<div class="bt-team"><span class="bt-crest"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-crest-ub"/></svg></span><b class="js-cnu">'+CNU()+'</b></div>'+
+     '<div class="bt-mid"><span class="bt-state" id="btState">ENTRAÎNEMENT</span><b class="bt-clock" id="btClock">00:00:00</b><small><span id="btClockSub"></span> · <span id="btMeta"></span></small></div>'+
+     '<div class="bt-team op"><span class="bt-crest" id="btOpCrest"></span><b id="btOpName"></b></div></div>'+
+   '<button type="button" class="bt-bar" id="btBar" aria-label="Voir le classement des dégâts du jour"><span class="bt-tot b" id="btBlue">0</span>'+
+     '<span class="bt-track"><i class="fb" id="btFillB"></i><i class="fr" id="btFillR"></i></span><span class="bt-tot r" id="btRed">0</span>'+
+     '<small class="bt-barnote" id="btBarNote"></small></button>'+
+   '<div class="bt-field" id="btField"><div class="bt-map" id="btMap"><div class="bt-front"><span>SECTEUR</span></div><div class="bt-layer" id="btA"></div><div class="bt-layer" id="btE"></div></div>'+
+     '<div class="bt-feed" id="btFeed"><span>Touche un véhicule rival pour le viser.</span></div>'+
+     '<div class="bt-pan"><button type="button" data-pan="A" aria-label="Voir ton clan">◀ <span class="js-cnu">CLAN</span></button><button type="button" data-pan="E" aria-label="Voir les rivaux">RIVAUX ▶</button></div></div>'+
+   '<div class="bt-info"><span>Tes dégâts <b id="btMyDmg">0</b></span><span class="bt-hitv">1 tir = <b id="btDmgHit">10</b></span><span class="bt-tgt">Cible : <b id="btTgt"></b></span></div>'+
+   '<div class="bt-counter" id="btCounter">3 cartes identiques = effet</div>'+
+   '<div class="bt-cards" id="btCards"></div>'+
+   '<div class="bt-ctrl"><button type="button" id="btRules" class="bt-side"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg><span>Règles</span></button>'+
+     '<button type="button" id="btAtk">ATTAQUER<small>Maintenir = Auto</small></button>'+
+     '<button type="button" id="btMult" class="bt-side"><b id="btMultTxt">x1</b><small id="btMultCost">1 énergie</small></button></div>';
+  $("panel-home").appendChild(v);
+  var img=document.querySelector("#field img");if(img)$("btField").style.setProperty("--bt-bg","url("+img.src+")");
+  btBuildCards();
+  $("btBack").addEventListener("click",function(){btStopAuto();showView("home")});
+  $("btRules").addEventListener("click",btOpenRules);
+  $("btBar").addEventListener("click",btOpenRank);
+  $("btMult").addEventListener("click",function(){if(btBusy&&btAuto)return;btMultIdx=(btMultIdx+1)%BT_MULTS.length;tone(520,.05,"triangle",.04);btRender()});
+  $("btE").addEventListener("click",function(e){var b=e.target.closest(".bu");if(!b)return;S.bt.target=+b.dataset.i;tone(760,.05,"triangle",.04);btRender()});
+  $("btA").addEventListener("click",function(e){var b=e.target.closest(".bu");if(!b)return;var u=S.bt.A[+b.dataset.i];
+    toast(u.n+" · ⭐ "+u.lv+" · "+(u.veh||"véhicule")+" · "+fmtN(u.dmg)+" dégâts"+(u.me?"":" · BOT"))});
+  var atk=$("btAtk"),holdT=null,held=false;
+  atk.addEventListener("pointerdown",function(){held=false;clearTimeout(holdT);holdT=setTimeout(function(){held=true;btAuto=true;atk.classList.add("auto");toast("Mode auto : touche ATTAQUER pour l'arrêter");btDraw()},600)});
+  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){atk.addEventListener(ev,function(){clearTimeout(holdT)})});
+  atk.addEventListener("click",function(){if(held){held=false;return}if(btAuto){btStopAuto();return}try{audio()}catch(e){}btDraw()});
+  ensureBattle();btBuildField();
+  setInterval(function(){btSim();if($("view-battle").classList.contains("on"))btRender()},1000);
+})();
+function showView(v){
+  if(v==="match"||v==="line")v="battle";
+  ["home","match","line","rebuild","pass","battle"].forEach(function(x){var el=$("view-"+x);if(el)el.classList.toggle("on",x===v)});
+  if(v==="rebuild")renderBuildings();if(v==="pass")renderPass();
+  if(v==="battle"){ensureBattle();btSim();btRender()}
+  animIn($("view-"+v));
+  window.scrollTo(0,0);
+}
+function goLine(){switchTab("home");showView("battle")}
+function goMatch(){switchTab("home");showView("battle")}
+
+/* ---------- champ de bataille : véhicules sur le terrain ---------- */
+function btVeh(ic){return {"i-tank":"v-tank","i-apc":"v-apc","i-heli":"v-heli","i-mlrs":"v-mlrs","i-drone":"v-drone","i-cannon":"v-cannon"}[ic]||"v-tank"}
+function btSlots(side){
+  /* 5 rangées, de l'arrière vers la ligne de front ; le joueur au centre du front */
+  var out=[],cols=[4,5,4,5,4];
+  for(var r=0;r<5;r++){for(var c=0;c<cols[r];c++){
+    var x=18+c*76+(cols[r]===4?38:0)+((r*37+c*53)%17)-8,y=12+r*106+((c*29+r*11)%15);
+    out.push({x:x,y:y,front:x})}}
+  out.sort(function(a,b){return Math.abs(a.y-224)-Math.abs(b.y-224)+(b.front-a.front)*.9});
+  out=out.slice(0,22);
+  if(side==="E")out.forEach(function(o){o.x=800-96-o.x});
+  return out;
+}
+function btUnitHTML(u,side,i,pos){
+  var v=btVeh(u.ic),air=v==="v-heli"||v==="v-drone";
+  return '<button type="button" class="bu '+(side==="E"?"foe":"ally")+(u.me?' me':'')+(air?' air':'')+'" data-side="'+side+'" data-i="'+i+'" style="left:'+pos.x+'px;top:'+pos.y+'px;--dl:'+(-(i*0.37)%3).toFixed(2)+'s" aria-label="'+u.n+'">'+
+    '<span class="bu-tag"><span class="bu-av">'+(u.me?'<svg viewBox="0 0 24 24"><use href="#i-star"/></svg>':u.n.replace(/[^A-Z0-9]/gi,"").slice(-2))+'</span>'+
+    '<span class="bu-tx"><span class="bu-n">'+u.n+'</span><span class="bu-row"><i class="bu-ch"></i><span class="bu-d">0</span></span></span><span class="bu-sh"></span></span>'+
+    '<span class="bu-veh"><span class="bu-ring"></span><svg class="bu-ic" viewBox="0 0 100 50" aria-hidden="true"><use href="#'+v+'"/></svg></span></button>';
+}
+function btBuildField(){
+  var B=S.bt,pa=btSlots("A"),pe=btSlots("E");
+  $("btE").innerHTML=B.E.map(function(u,i){return btUnitHTML(u,"E",i,pe[i])}).join("");
+  $("btA").innerHTML=B.A.map(function(u,i){return btUnitHTML(u,"A",i,pa[i])}).join("");
+  btRender();
+  setTimeout(function(){btPan("me",false)},30);
+}
+function btPan(where,smooth){
+  var f=$("btMap");if(!f)return;var x;
+  if(where==="E")x=800;else if(where==="A")x=0;
+  else{var me=$("btA").children[0];x=me?me.offsetLeft-f.clientWidth/2+130:0}
+  var y=0;if(where==="me"){var m=$("btA").children[0];y=m?m.offsetTop-f.clientHeight/2+40:0}
+  f.scrollTo({left:x,top:y,behavior:smooth===false?"auto":"smooth"});
+}
+function btShot(ti,cb){
+  var f=$("btMap"),a=$("btA").children[0],b=$("btE").children[ti];
+  if(!f||!a||!b){cb();return}
+  var av=a.querySelector(".bu-veh"),bv=b.querySelector(".bu-veh");
+  var x1=a.offsetLeft+av.offsetLeft+av.offsetWidth*.9,y1=a.offsetTop+av.offsetTop+av.offsetHeight*.35;
+  var x2=b.offsetLeft+bv.offsetLeft+bv.offsetWidth/2,y2=b.offsetTop+bv.offsetTop+bv.offsetHeight/2;
+  /* la caméra suit le tir */
+  f.scrollTo({left:Math.min(x1,x2)-(f.clientWidth-Math.abs(x2-x1))/2,top:Math.min(y1,y2)-(f.clientHeight-Math.abs(y2-y1))/2,behavior:"smooth"});
+  a.classList.remove("fire");void a.offsetWidth;a.classList.add("fire");
+  var p=document.createElement("i");p.className="bt-shot";p.style.left=x1+"px";p.style.top=y1+"px";
+  p.style.transform="rotate("+(Math.atan2(y2-y1,x2-x1)*180/Math.PI)+"deg)";
+  f.appendChild(p);void p.offsetWidth;
+  var dur=Math.min(.55,.22+Math.hypot(x2-x1,y2-y1)/1400);
+  p.style.transition="left "+dur+"s linear,top "+dur+"s linear";p.style.left=x2+"px";p.style.top=y2+"px";
+  tone(120,.12,"sawtooth",.05);
+  setTimeout(function(){p.remove();var bo=document.createElement("i");bo.className="bt-boom";bo.style.left=x2+"px";bo.style.top=y2+"px";f.appendChild(bo);setTimeout(function(){bo.remove()},650);cb()},dur*1000+20);
+}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-pan]");if(b)btPan(b.dataset.pan)});
 /* ---------- emojis -> icônes dessinées ---------- */
 var EMO_MAP={"⭐": "i-star", "🏆": "i-trophy", "🚩": "i-flagred", "🎖": "i-medal", "🔴": "i-live", "⚡": "i-bolt", "🛡": "i-shield", "💵": "i-money", "🎁": "i-gift", "🪙": "i-coin", "⚔": "i-swords", "📷": "i-camera", "🎯": "i-target", "🔥": "i-fire", "⏳": "i-hourglass", "💰": "i-bag", "🛒": "i-cart", "🏠": "i-house", "✈": "i-plane", "🕡": "i-clock", "🕜": "i-clock", "👑": "i-crown", "✅": "i-check", "🤝": "i-handshake", "📣": "i-mega", "🔒": "i-lock", "🗺": "i-map", "🏁": "i-finish", "📅": "i-calendar", "📋": "i-clip", "⏭": "i-next", "🤖": "i-bot", "📨": "i-mail", "🔗": "i-link", "🎅": "i-santa", "🆘": "i-sos", "💪": "i-muscle", "🇫🇷": "f-fr", "🇷🇴": "f-ro", "🇮🇹": "f-it", "🇩🇪": "f-de", "🇷🇸": "f-rs", "🇪🇸": "f-es", "🇵🇱": "f-pl", "🇵🇹": "f-pt", "🇬🇷": "f-gr"};
 var EMO_RE=new RegExp("(🇫🇷|🇷🇴|🇮🇹|🇩🇪|🇷🇸|🇪🇸|🇵🇱|🇵🇹|🇬🇷|⭐|🏆|🚩|🎖|🔴|⚡|🛡|💵|🎁|🪙|⚔|📷|🎯|🔥|⏳|💰|🛒|🏠|✈|🕡|🕜|👑|✅|🤝|📣|🔒|🗺|🏁|📅|📋|⏭|🤖|📨|🔗|🎅|🆘|💪)\uFE0F?","g"),SVGNS="http://www.w3.org/2000/svg";
@@ -5447,5 +5974,39 @@ new MutationObserver(function(ms){ms.forEach(function(m){
 })();
 render();
 </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="vm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa4ae"/><stop offset=".45" stop-color="#5e6873"/><stop offset="1" stop-color="#2a3038"/></linearGradient>
+<linearGradient id="vd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b747e"/><stop offset="1" stop-color="#1f242a"/></linearGradient>
+<radialGradient id="vw"><stop offset="0" stop-color="#6d747c"/><stop offset=".35" stop-color="#2b3036"/><stop offset="1" stop-color="#0d1013"/></radialGradient>
+<symbol id="v-tank" viewBox="0 0 100 50"><ellipse cx="50" cy="47" rx="44" ry="3.5" fill="#000" opacity=".35"/>
+<rect x="8" y="33" width="80" height="13" rx="6.5" fill="#15191d"/><g fill="url(#vw)"><circle cx="16" cy="39.5" r="5"/><circle cx="28" cy="40" r="5"/><circle cx="40" cy="40" r="5"/><circle cx="52" cy="40" r="5"/><circle cx="64" cy="40" r="5"/><circle cx="76" cy="40" r="5"/><circle cx="83" cy="38" r="3.5"/></g>
+<path d="M5 34l6-10h74l10 10z" fill="url(#vm)"/><path d="M11 24h74l4 4H8z" fill="#fff" opacity=".12"/><rect x="12" y="29" width="70" height="2.5" fill="var(--acc)"/>
+<path d="M30 24l4-9h26l6 9z" fill="url(#vm)"/><rect x="62" y="16.5" width="35" height="3.6" rx="1.6" fill="url(#vd)"/><rect x="93" y="15.8" width="5" height="5" rx="1" fill="#2a3038"/>
+<rect x="38" y="11" width="10" height="5" rx="1.5" fill="#3a424b"/><circle cx="45" cy="20" r="1.6" fill="var(--acc)"/></symbol>
+<symbol id="v-apc" viewBox="0 0 100 50"><ellipse cx="50" cy="47" rx="42" ry="3.5" fill="#000" opacity=".35"/>
+<path d="M8 36V22l8-6h56l14 8 8 10v2z" fill="url(#vm)"/><path d="M16 16h56l14 8H10z" fill="#fff" opacity=".14"/>
+<rect x="10" y="29" width="82" height="3" fill="var(--acc)"/><g fill="#1a2027"><rect x="56" y="19" width="10" height="5" rx="1"/><rect x="70" y="20" width="9" height="5" rx="1"/></g>
+<path d="M34 16l3-6h16l3 6z" fill="url(#vd)"/><rect x="52" y="10.5" width="22" height="2.8" rx="1.2" fill="#2a3038"/>
+<g fill="url(#vw)"><circle cx="20" cy="38" r="7.5"/><circle cx="40" cy="38" r="7.5"/><circle cx="62" cy="38" r="7.5"/><circle cx="82" cy="38" r="7.5"/></g>
+<g fill="#5f6770"><circle cx="20" cy="38" r="2.4"/><circle cx="40" cy="38" r="2.4"/><circle cx="62" cy="38" r="2.4"/><circle cx="82" cy="38" r="2.4"/></g></symbol>
+<symbol id="v-heli" viewBox="0 0 100 50"><ellipse cx="54" cy="48" rx="30" ry="2.5" fill="#000" opacity=".25"/>
+<path d="M4 20l6-6 32 6v6L8 24z" fill="url(#vd)"/><path d="M2 10l6 1 3 11-4 1z" fill="url(#vm)"/>
+<path d="M36 18c10-6 30-7 44-3 9 3 14 9 15 14l-6 4H44c-6 0-10-4-10-8z" fill="url(#vm)"/><path d="M70 17c8 1 14 5 17 10H72z" fill="#9ed4ff" opacity=".55"/>
+<rect x="40" y="27" width="42" height="2.4" fill="var(--acc)"/><path d="M48 33l-6 9h44l-4-9M40 42h52" stroke="#20262c" stroke-width="2.2" fill="none"/>
+<rect x="56" y="11" width="6" height="6" fill="#2a3038"/><g class="rotor"><rect x="14" y="8.5" width="92" height="2.2" rx="1.1" fill="#1a1e22" opacity=".85"/></g>
+<rect x="74" y="31" width="22" height="2.6" rx="1.2" fill="#2a3038"/></symbol>
+<symbol id="v-mlrs" viewBox="0 0 100 50"><ellipse cx="50" cy="47" rx="44" ry="3.5" fill="#000" opacity=".35"/>
+<rect x="6" y="28" width="66" height="8" fill="url(#vd)"/><path d="M72 36V18h14l8 10v8z" fill="url(#vm)"/><path d="M78 20h7l6 8h-13z" fill="#9ed4ff" opacity=".5"/>
+<g transform="rotate(-16 40 26)"><rect x="10" y="12" width="56" height="15" rx="2" fill="url(#vm)"/><g fill="#1a2027"><circle cx="64" cy="16" r="2"/><circle cx="64" cy="22" r="2"/><circle cx="59" cy="16" r="2"/><circle cx="59" cy="22" r="2"/></g><rect x="10" y="24" width="56" height="2.4" fill="var(--acc)"/></g>
+<g fill="url(#vw)"><circle cx="16" cy="39" r="6.5"/><circle cx="31" cy="39" r="6.5"/><circle cx="60" cy="39" r="6.5"/><circle cx="84" cy="39" r="6.5"/></g></symbol>
+<symbol id="v-drone" viewBox="0 0 100 50"><ellipse cx="50" cy="48" rx="22" ry="2" fill="#000" opacity=".2"/>
+<path d="M14 22c10-4 50-6 66-2 8 2 12 4 12 6s-6 4-14 4H20c-6 0-10-2-10-4z" fill="url(#vm)"/><path d="M30 24l26-14h8l-14 14zM34 28l22 12h8L52 28z" fill="url(#vd)"/>
+<path d="M2 16l12 6v6l-10-2z" fill="url(#vd)"/><rect x="18" y="25" width="64" height="2" fill="var(--acc)"/><ellipse cx="82" cy="27" rx="5" ry="3" fill="#1a2027"/>
+<g class="rotor"><rect x="1" y="12" width="12" height="1.6" fill="#1a1e22"/></g></symbol>
+<symbol id="v-cannon" viewBox="0 0 100 50"><ellipse cx="50" cy="47" rx="44" ry="3.5" fill="#000" opacity=".35"/>
+<rect x="8" y="34" width="74" height="12" rx="6" fill="#15191d"/><g fill="url(#vw)"><circle cx="16" cy="40" r="4.6"/><circle cx="28" cy="40" r="4.6"/><circle cx="40" cy="40" r="4.6"/><circle cx="52" cy="40" r="4.6"/><circle cx="64" cy="40" r="4.6"/><circle cx="75" cy="40" r="4.6"/></g>
+<path d="M6 35l4-9h70l8 9z" fill="url(#vm)"/><path d="M14 26V14h40l6 12z" fill="url(#vm)"/><rect x="14" y="27" width="66" height="2.5" fill="var(--acc)"/>
+<g transform="rotate(-14 56 18)"><rect x="52" y="15.5" width="46" height="3.6" rx="1.6" fill="url(#vd)"/><rect x="92" y="14.6" width="7" height="5.4" rx="1" fill="#2a3038"/></g></symbol>
+</defs></svg>
 </body>
 </html>

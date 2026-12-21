@@ -2105,6 +2105,83 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
 .bt-front{border-left:2px dashed rgba(255,255,255,.35);filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
 .bt-front span{top:58px;left:-80px;width:160px;font-size:12px;color:#fff;text-shadow:0 1px 3px #000,0 0 8px rgba(0,0,0,.7)}
 .bt-field[data-biome="snow"] .bu-base{opacity:.8}
+
+/* ===== PASSE 14 : bataille plein écran ===== */
+#view-battle{display:none}
+#view-battle.on{display:block;position:fixed;left:0;right:0;margin:0 auto;max-width:540px;top:var(--bt-top,60px);bottom:var(--bt-bot,76px);padding:0;overflow:hidden;z-index:35;animation:none}
+body.in-battle{overflow:hidden}
+#view-battle .bt-field{position:absolute;inset:0;height:auto;margin:0;border:0;border-radius:0;padding:0;background:#0a0f16}
+#view-battle .bt-map::before{display:none}
+#view-battle .bt-map{position:absolute;inset:0}
+#view-battle .bt-terrain{width:800px;height:1000px;transform-origin:50% 0;transform:perspective(1100px) rotateX(14deg) scale(1.12)}
+#view-battle .bt-front{height:1000px;border-left:0}
+#view-battle .bt-layer{height:1000px}
+#view-battle .bu{transform:scale(var(--sc,1));transform-origin:50% 100%}
+.bt-top{position:absolute;left:0;right:0;top:0;z-index:8;padding:8px 10px 0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,9,14,.82),rgba(6,9,14,.45) 70%,rgba(6,9,14,0))}
+.bt-top>*{pointer-events:auto}
+.bt-head2{display:grid;grid-template-columns:54px 1fr;align-items:center;gap:10px}
+.bt-back{width:52px;height:52px;border-radius:8px;border:0;cursor:pointer;display:grid;place-items:center;
+  background:linear-gradient(180deg,#2ea0ff,#0b67c9);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 0 #063a75,0 4px 10px rgba(0,0,0,.5)}
+.bt-back svg{width:30px;height:30px}
+.bt-box{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;background:rgba(32,40,54,.92);border:1px solid rgba(255,255,255,.08);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.bt-box .bt-crest{position:relative;width:50px;height:50px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
+.bt-box .bt-crest svg{width:100%;height:100%}
+.bt-on{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:0 5px;border-radius:999px;background:#0d1117;font:700 10px var(--fb);font-style:normal;color:#fff}
+.bt-on b{width:7px;height:7px;border-radius:50%;background:#3ee06d;box-shadow:0 0 5px #3ee06d}
+.bt-box .bt-mid{display:flex;flex-direction:column;align-items:center;line-height:1}
+.bt-box #btState{font:700 11px var(--fb);letter-spacing:.04em;color:#e6ecf3;background:none;padding:0;animation:none}
+.bt-box #btState.live{color:#ff5560}
+.bt-clk{display:flex;align-items:center;gap:5px;font-family:var(--fd);font-weight:600;font-size:30px;color:#fff;line-height:1;margin-top:1px}
+.bt-clk svg{width:22px;height:22px}
+.bt-sub{font-size:10px;color:var(--dim);font-weight:700;min-height:0}
+.bt-sub:empty{display:none}
+.bt-bar2{position:relative;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;width:100%;margin-top:8px;padding:0 0 0;border:0;background:none;color:#fff;font:inherit;cursor:pointer}
+.bt-bar2 .bt-tot{display:flex;align-items:center;gap:3px;font-family:var(--fd);font-weight:600;font-size:22px;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.8);min-width:0;color:#fff}
+.bt-bar2 .bt-tot.r{justify-content:flex-end;color:#fff}
+.bt-bar2 .chev{display:block;width:20px;height:13px;background:#2f9bff;clip-path:polygon(0 0,25% 0,55% 50%,25% 100%,0 100%,30% 50%,45% 0,70% 0,100% 50%,70% 100%,45% 100%,75% 50%)}
+.bt-bar2 .chev.r{background:#ff3b48;transform:scaleX(-1)}
+.bt-sec{display:flex;flex-direction:column;align-items:center;font:700 11px var(--fb);letter-spacing:.04em;color:#fff;text-shadow:0 1px 3px #000;padding-bottom:2px;white-space:nowrap}
+.bt-sec i{width:0;height:0;border:5px solid transparent;border-top:6px solid #fff;border-bottom:0;margin-top:2px}
+.bt-bar2 .bt-track{grid-column:1/-1;display:flex;height:9px;margin-top:2px;border-radius:2px;overflow:hidden;background:#0b0f15;box-shadow:0 1px 4px rgba(0,0,0,.6)}
+.bt-bar2 .bt-track .fb{background:linear-gradient(180deg,#3aa8ff,#1567c4)}
+.bt-bar2 .bt-track .fr{background:linear-gradient(180deg,#ff3b48,#c3141f)}
+#view-battle .bt-feed{position:relative;left:auto;right:auto;bottom:auto;margin:6px auto 0;width:max-content;max-width:100%;min-height:0;padding:3px 10px;border-radius:999px;background:rgba(6,9,14,.6);font-size:11.5px}
+#view-battle .bt-pan{position:absolute;top:auto;left:10px;right:10px;bottom:-30px;justify-content:space-between}
+#view-battle .bt-pan button{font-size:10px;padding:3px 8px}
+.bt-bottom{position:absolute;left:0;right:0;bottom:0;z-index:8;padding:30px 12px 30px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(6,9,14,0),rgba(6,9,14,.55) 30%,rgba(6,9,14,.88))}
+.bt-bottom>*{pointer-events:auto}
+.bt-gain{display:flex;align-items:center;justify-content:center;gap:8px;width:62%;max-width:240px;height:42px;margin:0 auto 20px;border-radius:8px;background:rgba(30,38,52,.92);box-shadow:0 3px 10px rgba(0,0,0,.45);
+  font-family:var(--fd);color:#fff;visibility:hidden;position:relative}
+.bt-gain.on{visibility:visible}
+.bt-gain b{font-size:34px;font-weight:600;line-height:1}
+.bt-gain svg{width:28px;height:28px;color:#8fd46a}
+.bt-gain.energy svg{color:#3ee06d}.bt-gain.shield svg{color:#d6dee8}.bt-gain.atk svg{color:#5cc8ff}
+.bt-gain small{position:absolute;left:0;right:0;top:100%;margin-top:2px;text-align:center;font:700 11px var(--fb);color:#d7dde6;text-shadow:0 1px 3px #000}
+.bt-gain.pop{animation:btGainPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes btGainPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+#view-battle .bt-cards{grid-template-columns:repeat(3,1fr);gap:8px;max-width:420px;margin:12px auto 0}
+#view-battle .bt-cards .card{aspect-ratio:5/7;transition:transform .35s cubic-bezier(.3,1.3,.5,1)}
+#view-battle .bt-cards .face.back .brand{font-size:clamp(16px,5vw,22px)}
+#view-battle .bt-cards .face.back .cb-logo{width:52%}
+#view-battle .bt-cards .face.result .lbl{font-size:13px}
+#view-battle .bt-cards.stack .card:nth-child(1){transform:translateX(62%) scale(.94);z-index:1}
+#view-battle .bt-cards.stack .card:nth-child(2){transform:translateX(18%) scale(.97);z-index:2}
+#view-battle .bt-cards.stack .card:nth-child(3){transform:translateX(-26%) scale(1.06);z-index:3}
+#view-battle .bt-ctrl{grid-template-columns:64px 1fr 92px;align-items:center;gap:14px;margin-top:10px}
+.bt-luck{width:60px;height:60px;border-radius:10px;border:0;cursor:pointer;display:grid;place-items:center;
+  background:linear-gradient(160deg,#7fbf8e,#3f7d55);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 0 #23462f,0 4px 10px rgba(0,0,0,.45)}
+.bt-luck svg{width:34px;height:34px;color:#e9fff0}
+#view-battle #btAtk{height:64px;border-radius:12px;padding:6px 8px 4px;font-family:var(--fb);font-weight:800;font-size:32px;letter-spacing:0;text-transform:none;
+  background:linear-gradient(180deg,#38b0ff,#1279e0 55%,#0b5cb8);border:3px solid #cfd8e3;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 4px 0 #063a75,0 6px 14px rgba(0,0,0,.5);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#view-battle #btAtk small{font-size:13px;font-weight:700;margin-top:0;opacity:.95}
+#view-battle #btAtk.auto{background:linear-gradient(180deg,#ffd36b,#e09a12 60%,#a56a00)}
+.bt-multb{height:46px;border-radius:8px;border:2px solid #cfd8e3;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:2px;
+  background:linear-gradient(180deg,#1b2230,#0b0f16);box-shadow:0 3px 0 #000,0 4px 10px rgba(0,0,0,.5)}
+.bt-multb b{font-family:var(--fd);font-weight:600;font-size:26px;color:#fff;text-transform:uppercase;line-height:1}
+.bt-multb svg{width:18px;height:18px;color:#3ee06d}
 </style>
 </head>
 <body>
@@ -2205,7 +2282,7 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
     <div class="sp-note">Nationalité définitive · seul le Support pourra la changer</div>
   </form>
   <div class="sp-back" id="spBack"><div class="sb-hello" id="spHello"></div><button class="sp-play" id="spGo" type="button">JOUER</button></div>
-  <div class="sp-credit">création camsfury · v26.12.21-19h09</div>
+  <div class="sp-credit">création camsfury · v26.12.21-19h17</div>
 </div>
 <div id="app">
   <header id="resources" class="hud2">
@@ -2235,7 +2312,7 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
       <span class="lb-go">Lignes ›</span>
     </button>
 
-      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.21-19h09</div>
+      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.21-19h17</div>
     </div>
     <div class="view" id="view-rebuild"><div class="subhead"><button class="backbtn" data-view="home" aria-label="Retour à l'accueil">‹</button><div><h2 class="sh-title">Reconstruction</h2><div class="sh-sub">1 étoile payée = +1 niveau ⭐</div></div></div>
       <section id="homeRebuild" aria-label="Reconstruction : gagne tes niveaux">
@@ -5545,7 +5622,7 @@ document.addEventListener("input",function(e){
 });
 
 /* ---------- mise à jour automatique ---------- */
-var BUILD="20261221190916";
+var BUILD="20261221191713";
 function checkUpdate(){
   if(location.protocol.indexOf("http")!==0||!window.fetch)return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
@@ -5724,7 +5801,7 @@ function btDraw(){
   S.energy-=mult;render();
   var types=btDrawTypes(),triple=types[0]===types[1]&&types[1]===types[2]?types[0]:null;
   var pair=!triple&&(types[0]===types[1]||types[0]===types[2])?types[0]:(!triple&&types[1]===types[2]?types[1]:null);
-  btCardEls.forEach(function(c){c.classList.remove("flipped","shuffling");void c.offsetWidth;c.classList.add("shuffling")});
+  $("btCards").classList.remove("stack");btCardEls.forEach(function(c){c.classList.remove("flipped","shuffling");void c.offsetWidth;c.classList.add("shuffling")});
   tone(220,.1,"sawtooth",.03);
   types.forEach(function(t,i){setTimeout(function(){btSetCard(i,t,!!triple);btCardEls[i].classList.add("flipped");sFlip();if(navigator.vibrate)navigator.vibrate(14)},140+i*190)});
   setTimeout(function(){btResult(triple,pair,mult)},760);
@@ -5789,10 +5866,10 @@ function btRender(){
   var live=btLive(),w=btWindow(),now=Date.now(),C=S.champ;
   B.A[0].sh=S.shields;B.A[0].lv=S.playerLevel;B.A[0].n=PN();
   var st=$("btState"),ck=$("btClock");
-  if(live){st.textContent="● EN DIRECT";st.className="bt-state live";ck.textContent=fmtCountdown(w.end-now);$("btClockSub").textContent="avant la fin";}
+  if(live){st.textContent="EN DIRECT";st.className="bt-state live";ck.textContent=fmtCountdown(w.end-now);$("btClockSub").textContent="";}
   else if(C&&C.finished){st.textContent="SAISON FINIE";st.className="bt-state";ck.textContent="--:--";$("btClockSub").textContent="nouvelle saison au classement";}
-  else if(now>=w.start){st.textContent="TERMINÉE";st.className="bt-state";ck.textContent=fmtCountdown(scheduleInfo().next-now);$("btClockSub").textContent="prochaine bataille";}
-  else{st.textContent="ENTRAÎNEMENT";st.className="bt-state train";ck.textContent=fmtCountdown(w.start-now);$("btClockSub").textContent="direct à 18h30";}
+  else if(now>=w.start){st.textContent="DEMAIN";st.className="bt-state";ck.textContent="18:30";$("btClockSub").textContent="";}
+  else{st.textContent="AUJOURD'HUI";st.className="bt-state train";ck.textContent="18:30";$("btClockSub").textContent="entraînement";}
   $("btMeta").textContent=C?"J"+Math.min(C.round,26)+"/26":"";
   $("btOpName").textContent=oppTeam().short;$("btOpCrest").innerHTML=crestSVG(oppTeam());
   $("btBlue").textContent=fmtN(B.blue);$("btRed").textContent=fmtN(B.red);
@@ -5842,22 +5919,23 @@ function btOpenRank(){
 (function(){
   var v=document.createElement("div");v.className="view";v.id="view-battle";
   v.innerHTML=
-   '<div class="bt-head"><button class="backbtn" id="btBack" aria-label="Retour à l\'accueil">‹</button>'+
-     '<div class="bt-team"><span class="bt-crest"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-crest-ub"/></svg></span><b class="js-cnu">'+CNU()+'</b></div>'+
-     '<div class="bt-mid"><span class="bt-state" id="btState">ENTRAÎNEMENT</span><b class="bt-clock" id="btClock">00:00:00</b><small><span id="btClockSub"></span> · <span id="btMeta"></span></small></div>'+
-     '<div class="bt-team op"><span class="bt-crest" id="btOpCrest"></span><b id="btOpName"></b></div></div>'+
-   '<button type="button" class="bt-bar" id="btBar" aria-label="Voir le classement des dégâts du jour"><span class="bt-tot b" id="btBlue">0</span>'+
-     '<span class="bt-track"><i class="fb" id="btFillB"></i><i class="fr" id="btFillR"></i></span><span class="bt-tot r" id="btRed">0</span>'+
-     '<small class="bt-barnote" id="btBarNote"></small></button>'+
-   '<div class="bt-field" id="btField"><div class="bt-map" id="btMap"><canvas class="bt-terrain" id="btTerrain" width="800" height="560" aria-hidden="true"></canvas><div class="bt-front"><span id="btSector">SECTEUR</span></div><div class="bt-layer" id="btA"></div><div class="bt-layer" id="btE"></div></div>'+
+   '<div class="bt-field" id="btField"><div class="bt-map" id="btMap"><canvas class="bt-terrain" id="btTerrain" width="800" height="1000" aria-hidden="true"></canvas><div class="bt-front"></div><div class="bt-layer" id="btA"></div><div class="bt-layer" id="btE"></div></div></div>'+
+   '<div class="bt-top">'+
+     '<div class="bt-head2"><button type="button" class="bt-back" id="btBack" aria-label="Retour à l\'accueil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5L3 11l7 6v-4c5 0 8 1.5 10 5-1-6-4-9.5-10-10z" fill="#fff"/></svg></button>'+
+       '<div class="bt-box"><span class="bt-crest me"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-crest-ub"/></svg><i class="bt-on"><b></b>1</i></span>'+
+       '<div class="bt-mid"><small id="btState">AUJOURD\'HUI</small><b class="bt-clk"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M12 7v5l3 2" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg><span id="btClock">18:30</span></b><small class="bt-sub"><span id="btClockSub"></span> <span id="btMeta"></span></small></div>'+
+       '<span class="bt-crest" id="btOpCrest"></span></div></div>'+
+     '<button type="button" class="bt-bar2" id="btBar" aria-label="Classement des dégâts du jour">'+
+       '<span class="bt-tot b"><i class="chev"></i><span id="btBlue">0</span></span><span class="bt-sec"><span id="btSector">SECTEUR</span><i></i></span><span class="bt-tot r"><span id="btRed">0</span><i class="chev r"></i></span>'+
+       '<span class="bt-track"><i class="fb" id="btFillB"></i><i class="fr" id="btFillR"></i></span></button>'+
      '<div class="bt-feed" id="btFeed"><span>Touche un véhicule rival pour le viser.</span></div>'+
-     '<div class="bt-pan"><button type="button" data-pan="A" aria-label="Voir ton clan">◀ <span class="js-cnu">CLAN</span></button><button type="button" data-pan="E" aria-label="Voir les rivaux">RIVAUX ▶</button></div></div>'+
-   '<div class="bt-info"><span>Tes dégâts <b id="btMyDmg">0</b></span><span class="bt-hitv">1 tir = <b id="btDmgHit">10</b></span><span class="bt-tgt">Cible : <b id="btTgt"></b></span></div>'+
-   '<div class="bt-counter" id="btCounter">3 cartes identiques = effet</div>'+
-   '<div class="bt-cards" id="btCards"></div>'+
-   '<div class="bt-ctrl"><button type="button" id="btRules" class="bt-side"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg><span>Règles</span></button>'+
-     '<button type="button" id="btAtk">ATTAQUER<small>Maintenir = Auto</small></button>'+
-     '<button type="button" id="btMult" class="bt-side"><b id="btMultTxt">x1</b><small id="btMultCost">1 énergie</small></button></div>';
+     '<div class="bt-pan"><button type="button" data-pan="A" aria-label="Voir ton clan">◀ CLAN</button><button type="button" data-pan="me" aria-label="Revenir sur toi">MOI</button><button type="button" data-pan="E" aria-label="Voir les rivaux">RIVAUX ▶</button></div>'+
+   '</div>'+
+   '<div class="bt-bottom"><div class="bt-gain" id="btCounter"></div><div class="bt-cards" id="btCards"></div>'+
+     '<div class="bt-ctrl"><button type="button" id="btRules" class="bt-luck" aria-label="Règles du combat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg></button>'+
+     '<button type="button" id="btAtk">Attaquer<small>Maintenir pour Auto</small></button>'+
+     '<button type="button" id="btMult" class="bt-multb" aria-label="Multiplicateur"><b id="btMultTxt">x1</b><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg><small id="btMultCost" hidden></small></button></div></div>'+
+   '<div hidden><span id="btOpName"></span><span id="btBarNote"></span><span id="btMyDmg"></span><span id="btTgt"></span><span id="btDmgHit"></span></div>';
   $("panel-home").appendChild(v);
   var img=document.querySelector("#field img");if(img)$("btField").style.setProperty("--bt-bg","url("+img.src+")");
   btBuildCards();
@@ -5892,9 +5970,9 @@ function btSlots(side){
   /* 5 rangées, de l'arrière vers la ligne de front ; le joueur au centre du front */
   var out=[],cols=[4,5,4,5,4];
   for(var r=0;r<5;r++){for(var c=0;c<cols[r];c++){
-    var x=18+c*76+(cols[r]===4?38:0)+((r*37+c*53)%17)-8,y=12+r*106+((c*29+r*11)%15);
+    var x=18+c*76+(cols[r]===4?38:0)+((r*37+c*53)%17)-8,y=150+r*104+((c*29+r*11)%15);
     out.push({x:x,y:y,front:x})}}
-  out.sort(function(a,b){return Math.abs(a.y-224)-Math.abs(b.y-224)+(b.front-a.front)*.9});
+  out.sort(function(a,b){return Math.abs(a.y-358)-Math.abs(b.y-358)+(b.front-a.front)*.9});
   out=out.slice(0,22);
   if(side==="E")out.forEach(function(o){o.x=800-96-o.x});
   return out;
@@ -5917,7 +5995,7 @@ function btPan(where,smooth){
   var f=$("btMap");if(!f)return;var x;
   if(where==="E")x=800;else if(where==="A")x=0;
   else{var me=$("btA").children[0];x=me?me.offsetLeft-f.clientWidth/2+130:0}
-  var y=0;if(where==="me"){var m=$("btA").children[0];y=m?m.offsetTop-f.clientHeight/2+40:0}
+  var y=0;if(where==="me"){var m=$("btA").children[0];y=m?m.offsetTop-Math.max(150,f.clientHeight*.3):0}else{y=f.scrollTop}
   f.scrollTo({left:x,top:y,behavior:smooth===false?"auto":"smooth"});
 }
 function btShot(ti,cb){
@@ -5982,7 +6060,7 @@ function btDrawTerrain(fs){
   var cv=$("btTerrain");if(!cv||!S.bt)return;
   var B=S.bt,seed=fs!=null?fs:btHash(B.key+"|"+(S.champ?S.champ.round:0)+"|"+oppTeam().name);
   var bios=btBiomes(),bio=bios[seed%bios.length];B.biome=bio.name;
-  var W=800,H=560,dpr=Math.min(2,window.devicePixelRatio||1);
+  var W=800,H=1000,dpr=Math.min(2,window.devicePixelRatio||1);
   cv.width=W*dpr;cv.height=H*dpr;
   var ctx=cv.getContext("2d"),N=btNoise(seed),N2=btNoise(seed^0x9e3779b9),rand=btRng(seed^0x51ed27);
   /* 1. carte de hauteurs (demi-résolution) + ombrage directionnel = relief */
@@ -6077,6 +6155,60 @@ function btBuildField(){
   btRender();
   setTimeout(function(){btPan("me",false)},30);
 }
+
+/* ---------- PASSE 14 : bulle de gain, cartes empilées, plein écran ---------- */
+function btGain(val,icon,sub,cls){
+  var g=$("btCounter");if(!g)return;
+  g.className="bt-gain on "+(cls||"");
+  g.innerHTML='<b>'+val+'</b>'+(icon?'<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#'+icon+'"/></svg>':'')+(sub?'<small>'+sub+'</small>':'');
+  void g.offsetWidth;g.classList.add("pop");
+}
+function btResult(triple,pair,mult){
+  var B=S.bt,live=btLive(),done=function(){btBusy=false;render();btRender();if(btAuto)setTimeout(function(){if(btAuto)btDraw()},260)};
+  if(triple){S.passPoints+=20;eventTrack("triples");eventTrack(triple);setTimeout(function(){$("btCards").classList.add("stack")},120)}
+  if(triple==="attack"){
+    var ti=B.target||0,t=B.E[ti],cash=Math.round(rnd(300,500)*mult);
+    S.money+=cash;pop("res-money");
+    btShot(ti,function(){
+      if(t.sh>0){if(live)t.sh--;btHit("E",ti,"BOUCLIER","sh");
+        btFeed("Tu casses un bouclier de "+t.n,"good");btGain("+"+fmt(cash),"i-money","bouclier de "+t.n+" cassé","atk");}
+      else{var d=10*S.playerLevel*mult;
+        if(live){B.A[0].dmg+=d;B.blue+=d}
+        btHit("E",ti,"−"+fmt(d),"blue");
+        var f=$("btField");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");
+        btFeed((live?"Tu infliges ":"Entraînement : ")+fmt(d)+" à "+t.n,"good");
+        btGain(fmt(d),"i-target",(live?"dégâts":"entraînement")+" · +"+fmt(cash)+" billets","atk");}
+      sWin();if(navigator.vibrate)navigator.vibrate([40,30,70]);done();
+    });
+    return;
+  }
+  if(triple==="money"){var c2=Math.round(rnd(2500,4000)*mult);S.money+=c2;pop("res-money");sWin();btGain("+"+fmt(c2),"i-money","","money")}
+  else if(triple==="energy"){var en=Math.max(2,Math.round(mult*1.5));addEnergy(en);pop("res-energy");sWin();btGain("+"+en,"i-bolt","","energy")}
+  else if(triple==="shield"){
+    if(S.shields<3){S.shields++;B.A[0].sh=S.shields;pop("res-shields");btHit("A",0,"+1 BOUCLIER","sh");btGain(S.shields+"/3","i-shield","","shield")}
+    else{var c3=Math.round(200*mult);S.money+=c3;pop("res-money");btGain("+"+fmt(c3),"i-money","boucliers déjà au max","shield")}
+    sWin();
+  }else{var small=Math.round((pair?150:60)*mult);S.money+=small;pop("res-money");btGain("+"+fmt(small),"i-money","","small")}
+  done();
+}
+function btLayout(){
+  var r=$("resources"),t=$("tabbar"),de=document.documentElement;
+  if(r)de.style.setProperty("--bt-top",Math.max(0,r.getBoundingClientRect().bottom)+"px");
+  if(t)de.style.setProperty("--bt-bot",Math.max(0,window.innerHeight-t.getBoundingClientRect().top)+"px");
+}
+window.addEventListener("resize",btLayout);
+(function(){
+  /* profondeur : les véhicules du fond sont plus petits */
+  var obs=new MutationObserver(function(){["btA","btE"].forEach(function(id){var L=$(id);if(!L)return;
+    for(var i=0;i<L.children.length;i++){var u=L.children[i];var y=parseFloat(u.style.top)||0;u.style.setProperty("--sc",(.8+.32*Math.min(1,Math.max(0,(y-150)/430))).toFixed(3))}})});
+  ["btA","btE"].forEach(function(id){if($(id))obs.observe($(id),{childList:true})});
+  ["btA","btE"].forEach(function(id){var L=$(id);if(L)for(var i=0;i<L.children.length;i++){var u=L.children[i],y=parseFloat(u.style.top)||0;u.style.setProperty("--sc",(.8+.32*Math.min(1,Math.max(0,(y-150)/430))).toFixed(3))}});
+  document.body.appendChild($("view-battle"));
+  var _st=switchTab;
+  switchTab=function(tab){var vb=$("view-battle");if(vb&&vb.classList.contains("on")){btStopAuto();vb.classList.remove("on");document.body.classList.remove("in-battle");if(tab==="home"){_st(tab);showView("home");return}}_st(tab)};
+  var _sv=showView;
+  showView=function(v){_sv(v);document.body.classList.toggle("in-battle",v==="battle"||v==="match"||v==="line");if(v==="battle"||v==="match"||v==="line"){btLayout();setTimeout(function(){btLayout();btPan("me",false)},60)}};
+})();
 /* ---------- emojis -> icônes dessinées ---------- */
 var EMO_MAP={"⭐": "i-star", "🏆": "i-trophy", "🚩": "i-flagred", "🎖": "i-medal", "🔴": "i-live", "⚡": "i-bolt", "🛡": "i-shield", "💵": "i-money", "🎁": "i-gift", "🪙": "i-coin", "⚔": "i-swords", "📷": "i-camera", "🎯": "i-target", "🔥": "i-fire", "⏳": "i-hourglass", "💰": "i-bag", "🛒": "i-cart", "🏠": "i-house", "✈": "i-plane", "🕡": "i-clock", "🕜": "i-clock", "👑": "i-crown", "✅": "i-check", "🤝": "i-handshake", "📣": "i-mega", "🔒": "i-lock", "🗺": "i-map", "🏁": "i-finish", "📅": "i-calendar", "📋": "i-clip", "⏭": "i-next", "🤖": "i-bot", "📨": "i-mail", "🔗": "i-link", "🎅": "i-santa", "🆘": "i-sos", "💪": "i-muscle", "🇫🇷": "f-fr", "🇷🇴": "f-ro", "🇮🇹": "f-it", "🇩🇪": "f-de", "🇷🇸": "f-rs", "🇪🇸": "f-es", "🇵🇱": "f-pl", "🇵🇹": "f-pt", "🇬🇷": "f-gr"};
 var EMO_RE=new RegExp("(🇫🇷|🇷🇴|🇮🇹|🇩🇪|🇷🇸|🇪🇸|🇵🇱|🇵🇹|🇬🇷|⭐|🏆|🚩|🎖|🔴|⚡|🛡|💵|🎁|🪙|⚔|📷|🎯|🔥|⏳|💰|🛒|🏠|✈|🕡|🕜|👑|✅|🤝|📣|🔒|🗺|🏁|📅|📋|⏭|🤖|📨|🔗|🎅|🆘|💪)\uFE0F?","g"),SVGNS="http://www.w3.org/2000/svg";

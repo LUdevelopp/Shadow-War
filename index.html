@@ -1923,6 +1923,9 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
 #updBar b{display:block;font-family:var(--fd);font-weight:600;font-size:19px;letter-spacing:.06em;color:var(--goldtxt);line-height:1}
 #updBar button{flex:none;padding:8px 12px 6px;border-radius:11px;border:1px solid #ffeab0;background:var(--btn-gold);color:#2a1a02;font-family:var(--fd);font-weight:600;font-size:17px;cursor:pointer}
 @keyframes updIn{from{transform:translateY(-30px);opacity:0}}
+/* iPhone en plein écran (écran d'accueil) : le HUD passe sous la barre d'état */
+#resources.hud2{padding-top:calc(8px + env(safe-area-inset-top,0px))}
+#tabbar{padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
 
 </style>
 </head>
@@ -4253,7 +4256,7 @@ function openGroupRankings(tab){
   });
 }
 function compassSVG(){
-  return '<svg class="wc-compass" viewBox="0 0 48 48" aria-hidden="true"><path fill="#19b6ff" d="M24 2l4.5 17.5L46 24l-17.5 4.5L24 46l-4.5-17.5L2 24l17.5-4.5z"/><circle cx="24" cy="24" r="4" fill="#dff3ff"/><text x="24" y="44" text-anchor="middle" font-size="9" font-weight="bold" fill="#fff">SE</text></svg>';
+  return '<svg class="wc-compass" viewBox="0 0 48 48" aria-hidden="true"><path fill="#19b6ff" d="M24 2l4.5 17.5L46 24l-17.5 4.5L24 46l-4.5-17.5L2 24l17.5-4.5z"/><circle cx="24" cy="24" r="4" fill="#dff3ff"/></svg>';
 }
 function warCardHTML(label,opp,centerHTML,countHTML,offset){
   return '<button class="war-card" data-warcard="'+offset+'" aria-label="'+label+' : '+CN()+' contre '+opp.name+'">'+
@@ -5364,7 +5367,7 @@ document.addEventListener("input",function(e){
 });
 
 /* ---------- mise à jour automatique ---------- */
-var BUILD="20261221173754";
+var BUILD="20261221174040";
 function checkUpdate(){
   if(location.protocol.indexOf("http")!==0||!window.fetch)return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){

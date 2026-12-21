@@ -2182,6 +2182,33 @@ body.in-battle{overflow:hidden}
   background:linear-gradient(180deg,#1b2230,#0b0f16);box-shadow:0 3px 0 #000,0 4px 10px rgba(0,0,0,.5)}
 .bt-multb b{font-family:var(--fd);font-weight:600;font-size:26px;color:#fff;text-transform:uppercase;line-height:1}
 .bt-multb svg{width:18px;height:18px;color:#3ee06d}
+
+/* ===== PASSE 15 : cartes à la hauteur de l'écran ===== */
+#view-battle .bt-cards{max-width:min(420px,calc(3 * (var(--bt-vh,800px) * .2) * 5 / 7 + 16px))}
+.bt-top{background:linear-gradient(180deg,rgba(6,9,14,.95),rgba(6,9,14,.88) 75%,rgba(6,9,14,0))}
+#view-battle .bt-ctrl{margin-top:8px}
+#view-battle #btAtk{height:58px;font-size:29px}
+.bt-luck{width:54px;height:54px}
+.bt-gain{height:38px;margin-bottom:18px}.bt-gain b{font-size:30px}
+.bt-bottom{padding-top:16px}
+.bt-gainrow{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:6px;max-width:420px;margin:0 auto}
+.bt-gainrow .bt-gain{width:auto;max-width:none;margin:0}
+.bt-gainrow{margin-bottom:18px}
+.bt-pbtn{width:40px;height:38px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(20,26,36,.85);color:#8fd9ff;font-size:16px;cursor:pointer}
+.bt-pbtn.r{color:#ff8a92}
+
+/* ===== PASSE 16 ===== */
+#newsDrawer{overflow:hidden}
+html,body{overflow-x:clip}
+/* Safari iPhone : jamais l'ancienne face visible quand la carte est retournée côté dos */
+.card:not(.flipped) .face.result{visibility:hidden}
+/* pile des 3 cartes identiques : déplacement sans transform (pas de bug 3D Safari) */
+#view-battle .bt-cards .card{transition:left .35s cubic-bezier(.3,1.3,.5,1);left:0}
+#view-battle .bt-cards.stack .card:nth-child(1){transform:none;left:calc(100% + 8px - 30px);z-index:1}
+#view-battle .bt-cards.stack .card:nth-child(2){transform:none;left:0;z-index:2}
+#view-battle .bt-cards.stack .card:nth-child(3){transform:none;left:calc(-100% - 8px + 30px);z-index:3}
+#view-battle .bt-cards{max-width:min(400px,calc(3 * (var(--bt-vh,800px) * .27) * 5 / 7 + 16px))}
+.reserve-card{display:none!important}
 </style>
 </head>
 <body>
@@ -2282,7 +2309,7 @@ body.in-battle{overflow:hidden}
     <div class="sp-note">Nationalité définitive · seul le Support pourra la changer</div>
   </form>
   <div class="sp-back" id="spBack"><div class="sb-hello" id="spHello"></div><button class="sp-play" id="spGo" type="button">JOUER</button></div>
-  <div class="sp-credit">création camsfury · v26.12.21-19h17</div>
+  <div class="sp-credit">création camsfury · v26.12.21-19h30</div>
 </div>
 <div id="app">
   <header id="resources" class="hud2">
@@ -2312,7 +2339,7 @@ body.in-battle{overflow:hidden}
       <span class="lb-go">Lignes ›</span>
     </button>
 
-      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.21-19h17</div>
+      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.21-19h30</div>
     </div>
     <div class="view" id="view-rebuild"><div class="subhead"><button class="backbtn" data-view="home" aria-label="Retour à l'accueil">‹</button><div><h2 class="sh-title">Reconstruction</h2><div class="sh-sub">1 étoile payée = +1 niveau ⭐</div></div></div>
       <section id="homeRebuild" aria-label="Reconstruction : gagne tes niveaux">
@@ -4413,7 +4440,7 @@ function renderMembers(){
     var total=Math.round(m.power/1000),saison=Math.max(0,Math.round(total*(S.champ?Math.max(1,S.champ.round)/26:0.1)));
     return '<div class="eff-row'+(m.me?" me":"")+'"><span class="eff-pos">'+(i+1)+'</span>'+
       '<span class="eff-name">'+(m.me&&S.avatarPhoto?'<span class="f-num has-photo"><img src="'+S.avatarPhoto+'" alt="Avatar de '+PN()+'" /></span>':'<span class="f-num">'+(m.num||"")+'</span>')+'<span class="nm">'+m.name+(m.me?" (vous)":' <span class="bot-badge">BOT</span>')+
-      '<small>'+(m.me?"● En ligne · Capitaine":"○ Ligne "+line+" · "+m.vehicle)+'</small></span></span>'+
+      '<small>'+(m.me?"● En ligne · Capitaine":"○ BOT · "+m.vehicle)+'</small></span></span>'+
       '<span class="eff-lvl">⭐ '+lvl+'</span><span class="eff-poss">⚔️ '+total+'</span><span class="eff-poss">⚔️ '+saison+'</span>'+
       (m.me?'<span></span>':'<button class="gift-mini sendGift" data-name="'+m.name+'" aria-label="Envoyer un cadeau à '+m.name+' (2 or)" title="Cadeau · 2 or">🎁</button>')+'</div>';
   }).join("");
@@ -5015,17 +5042,17 @@ function renderProfile(){
   box.innerHTML=
    '<div class="profile-hero"><div class="ph-top">'+
      '<button type="button" class="ph-avatar avatar-btn'+(S.avatarPhoto?" has-photo":"")+'" data-avatar-btn aria-label="Changer ton avatar : choisir une photo dans la galerie de ton téléphone" title="Changer ton avatar : photo de la galerie">'+(S.avatarPhoto?'<img class="avatar-photo" src="'+S.avatarPhoto+'" alt="Ton avatar" />':'<svg viewBox="0 0 120 90"><use href="#i-skull"/></svg>')+'</button>'+
-     '<div><div class="ph-name">'+PN()+' '+natFlag()+'</div><div class="ph-team">'+CN()+' · Ligne 1</div>'+
+     '<div><div class="ph-name">'+PN()+' '+natFlag()+'</div><div class="ph-team">'+CN()+'</div>'+
      '<div class="ph-meta">'+natFlag()+' '+natName()+'</div>'+
      '<span class="goldpill">⭐ Niveau '+S.playerLevel+'</span><span class="goldpill">👑 Capitaine</span><br><button type="button" class="avatar-change-btn" data-avatar-btn>📷 Changer ma photo</button></div>'+
    '</div></div>'+
    '<div class="seg" data-seg="prof"><button data-pane="stats">STATS</button><button data-pane="car">CARRIÈRE</button><button data-pane="sai">SAISONS</button></div>'+
    '<div class="seg-pane" data-pane="stats"><div class="statgrid">'+
-     stat("i-flag",fmt(S.totalDom),"Possession de saison")+
-     stat("i-bolt",fmt(S.totalDom),"Possession totale")+
+     stat("i-target",fmt(S.bt?S.bt.A[0].dmg:0),"Dégâts du jour")+
+     stat("i-swords",fmt(S.totalDmg||0),"Dégâts totaux")+
      stat("i-medal",st.v,"Batailles gagnées")+
      stat("i-target",taux,"Taux de victoire")+
-     stat("i-swords",S.hits,"Tirs touchés")+
+     stat("i-flag",S.hits||0,"Tirs réussis")+
      stat("i-gift",S.giftsSent,"Cadeaux envoyés")+
    '</div>'+
    '<div class="medalgrid">'+
@@ -5336,7 +5363,7 @@ function openSkin(id){
 }
 function renderShop(){
   var box=$("shopBox");if(!box)return;
-  box.innerHTML='<div class="shop-head"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shop"/></svg><div><h2>BOUTIQUE</h2><div class="sh-sub">Skins, or et Pass · paiement avec la monnaie du jeu</div></div></div>'+
+  box.innerHTML='<div class="shop-head"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shop"/></svg><div><h2>BOUTIQUE</h2><div class="sh-sub">Skins, or et énergie · offres du jour</div></div></div>'+
     offerHTML(true)+
     shopEconomyHTML()+
     '<div class="shop-sec"><h3>SKINS DE CARTES</h3><span>'+Object.keys(S.skins).length+'/'+SKINS.length+'</span></div>'+
@@ -5622,7 +5649,7 @@ document.addEventListener("input",function(e){
 });
 
 /* ---------- mise à jour automatique ---------- */
-var BUILD="20261221191713";
+var BUILD="20261221193038";
 function checkUpdate(){
   if(location.protocol.indexOf("http")!==0||!window.fetch)return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
@@ -5801,7 +5828,7 @@ function btDraw(){
   S.energy-=mult;render();
   var types=btDrawTypes(),triple=types[0]===types[1]&&types[1]===types[2]?types[0]:null;
   var pair=!triple&&(types[0]===types[1]||types[0]===types[2])?types[0]:(!triple&&types[1]===types[2]?types[1]:null);
-  $("btCards").classList.remove("stack");btCardEls.forEach(function(c){c.classList.remove("flipped","shuffling");void c.offsetWidth;c.classList.add("shuffling")});
+  $("btCards").classList.remove("stack");var _g=$("btCounter");if(_g)_g.classList.remove("on","pop");btCardEls.forEach(function(c){c.classList.remove("flipped","shuffling");void c.offsetWidth;c.classList.add("shuffling")});
   tone(220,.1,"sawtooth",.03);
   types.forEach(function(t,i){setTimeout(function(){btSetCard(i,t,!!triple);btCardEls[i].classList.add("flipped");sFlip();if(navigator.vibrate)navigator.vibrate(14)},140+i*190)});
   setTimeout(function(){btResult(triple,pair,mult)},760);
@@ -5929,9 +5956,9 @@ function btOpenRank(){
        '<span class="bt-tot b"><i class="chev"></i><span id="btBlue">0</span></span><span class="bt-sec"><span id="btSector">SECTEUR</span><i></i></span><span class="bt-tot r"><span id="btRed">0</span><i class="chev r"></i></span>'+
        '<span class="bt-track"><i class="fb" id="btFillB"></i><i class="fr" id="btFillR"></i></span></button>'+
      '<div class="bt-feed" id="btFeed"><span>Touche un véhicule rival pour le viser.</span></div>'+
-     '<div class="bt-pan"><button type="button" data-pan="A" aria-label="Voir ton clan">◀ CLAN</button><button type="button" data-pan="me" aria-label="Revenir sur toi">MOI</button><button type="button" data-pan="E" aria-label="Voir les rivaux">RIVAUX ▶</button></div>'+
+     
    '</div>'+
-   '<div class="bt-bottom"><div class="bt-gain" id="btCounter"></div><div class="bt-cards" id="btCards"></div>'+
+   '<div class="bt-bottom"><div class="bt-gainrow"><button type="button" class="bt-pbtn" data-pan="me" aria-label="Voir ton clan">◀</button><div class="bt-gain" id="btCounter"></div><button type="button" class="bt-pbtn r" data-pan="E" aria-label="Voir les rivaux">▶</button></div><div class="bt-cards" id="btCards"></div>'+
      '<div class="bt-ctrl"><button type="button" id="btRules" class="bt-luck" aria-label="Règles du combat"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-target"/></svg></button>'+
      '<button type="button" id="btAtk">Attaquer<small>Maintenir pour Auto</small></button>'+
      '<button type="button" id="btMult" class="bt-multb" aria-label="Multiplicateur"><b id="btMultTxt">x1</b><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg><small id="btMultCost" hidden></small></button></div></div>'+
@@ -5995,7 +6022,7 @@ function btPan(where,smooth){
   var f=$("btMap");if(!f)return;var x;
   if(where==="E")x=800;else if(where==="A")x=0;
   else{var me=$("btA").children[0];x=me?me.offsetLeft-f.clientWidth/2+130:0}
-  var y=0;if(where==="me"){var m=$("btA").children[0];y=m?m.offsetTop-Math.max(150,f.clientHeight*.3):0}else{y=f.scrollTop}
+  var y=0;if(where==="me"){var m=$("btA").children[0],V=btVis();y=m?m.offsetTop+55-(V.t+V.b)/2:0}else{y=f.scrollTop}
   f.scrollTo({left:x,top:y,behavior:smooth===false?"auto":"smooth"});
 }
 function btShot(ti,cb){
@@ -6005,7 +6032,7 @@ function btShot(ti,cb){
   var x1=a.offsetLeft+av.offsetLeft+av.offsetWidth*.9,y1=a.offsetTop+av.offsetTop+av.offsetHeight*.35;
   var x2=b.offsetLeft+bv.offsetLeft+bv.offsetWidth/2,y2=b.offsetTop+bv.offsetTop+bv.offsetHeight/2;
   /* la caméra suit le tir */
-  f.scrollTo({left:Math.min(x1,x2)-(f.clientWidth-Math.abs(x2-x1))/2,top:Math.min(y1,y2)-(f.clientHeight-Math.abs(y2-y1))/2,behavior:"smooth"});
+  var V=btVis();f.scrollTo({left:(x1+x2)/2-f.clientWidth/2,top:(y1+y2)/2-(V.t+V.b)/2,behavior:"smooth"});
   a.classList.remove("fire");void a.offsetWidth;a.classList.add("fire");
   var p=document.createElement("i");p.className="bt-shot";p.style.left=x1+"px";p.style.top=y1+"px";
   p.style.transform="rotate("+(Math.atan2(y2-y1,x2-x1)*180/Math.PI)+"deg)";
@@ -6173,7 +6200,7 @@ function btResult(triple,pair,mult){
       if(t.sh>0){if(live)t.sh--;btHit("E",ti,"BOUCLIER","sh");
         btFeed("Tu casses un bouclier de "+t.n,"good");btGain("+"+fmt(cash),"i-money","bouclier de "+t.n+" cassé","atk");}
       else{var d=10*S.playerLevel*mult;
-        if(live){B.A[0].dmg+=d;B.blue+=d}
+        if(live){B.A[0].dmg+=d;B.blue+=d;S.totalDmg=(S.totalDmg||0)+d;S.hits=(S.hits||0)+1}
         btHit("E",ti,"−"+fmt(d),"blue");
         var f=$("btField");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");
         btFeed((live?"Tu infliges ":"Entraînement : ")+fmt(d)+" à "+t.n,"good");
@@ -6195,6 +6222,7 @@ function btLayout(){
   var r=$("resources"),t=$("tabbar"),de=document.documentElement;
   if(r)de.style.setProperty("--bt-top",Math.max(0,r.getBoundingClientRect().bottom)+"px");
   if(t)de.style.setProperty("--bt-bot",Math.max(0,window.innerHeight-t.getBoundingClientRect().top)+"px");
+  if(r&&t)de.style.setProperty("--bt-vh",Math.max(300,t.getBoundingClientRect().top-r.getBoundingClientRect().bottom)+"px");
 }
 window.addEventListener("resize",btLayout);
 (function(){
@@ -6209,6 +6237,14 @@ window.addEventListener("resize",btLayout);
   var _sv=showView;
   showView=function(v){_sv(v);document.body.classList.toggle("in-battle",v==="battle"||v==="match"||v==="line");if(v==="battle"||v==="match"||v==="line"){btLayout();setTimeout(function(){btLayout();btPan("me",false)},60)}};
 })();
+
+/* zone de terrain réellement visible entre l'en-tête et la bulle de gain */
+function btVis(){
+  var f=$("btMap"),vb=$("view-battle");if(!f||!vb)return{t:0,b:300};
+  var fr=f.getBoundingClientRect(),bar=vb.querySelector(".bt-bar2"),g=vb.querySelector(".bt-gain");
+  var t=bar?bar.getBoundingClientRect().bottom-fr.top+34:150,b=g?g.getBoundingClientRect().top-fr.top:f.clientHeight-300;
+  return{t:Math.max(0,t),b:Math.max(t+80,b)};
+}
 /* ---------- emojis -> icônes dessinées ---------- */
 var EMO_MAP={"⭐": "i-star", "🏆": "i-trophy", "🚩": "i-flagred", "🎖": "i-medal", "🔴": "i-live", "⚡": "i-bolt", "🛡": "i-shield", "💵": "i-money", "🎁": "i-gift", "🪙": "i-coin", "⚔": "i-swords", "📷": "i-camera", "🎯": "i-target", "🔥": "i-fire", "⏳": "i-hourglass", "💰": "i-bag", "🛒": "i-cart", "🏠": "i-house", "✈": "i-plane", "🕡": "i-clock", "🕜": "i-clock", "👑": "i-crown", "✅": "i-check", "🤝": "i-handshake", "📣": "i-mega", "🔒": "i-lock", "🗺": "i-map", "🏁": "i-finish", "📅": "i-calendar", "📋": "i-clip", "⏭": "i-next", "🤖": "i-bot", "📨": "i-mail", "🔗": "i-link", "🎅": "i-santa", "🆘": "i-sos", "💪": "i-muscle", "🇫🇷": "f-fr", "🇷🇴": "f-ro", "🇮🇹": "f-it", "🇩🇪": "f-de", "🇷🇸": "f-rs", "🇪🇸": "f-es", "🇵🇱": "f-pl", "🇵🇹": "f-pt", "🇬🇷": "f-gr"};
 var EMO_RE=new RegExp("(🇫🇷|🇷🇴|🇮🇹|🇩🇪|🇷🇸|🇪🇸|🇵🇱|🇵🇹|🇬🇷|⭐|🏆|🚩|🎖|🔴|⚡|🛡|💵|🎁|🪙|⚔|📷|🎯|🔥|⏳|💰|🛒|🏠|✈|🕡|🕜|👑|✅|🤝|📣|🔒|🗺|🏁|📅|📋|⏭|🤖|📨|🔗|🎅|🆘|💪)\uFE0F?","g"),SVGNS="http://www.w3.org/2000/svg";

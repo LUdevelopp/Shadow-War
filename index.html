@@ -2758,7 +2758,7 @@ function render(){
   updateHomeCountdowns();
   $("v-money").textContent=fmt(S.money);
   $("v-gold").textContent=fmt(S.gold);$("v-energy").textContent=Math.floor(S.energy);
-  $("v-energymax").textContent="/"+energyMax();var _eb=$("v-enbar");if(_eb)_eb.style.width=Math.max(0,Math.min(100,S.energy/energyMax()*100))+"%";$("v-shields").textContent=S.shields;
+  if(S.energy>energyMax())S.energy=energyMax();$("v-energymax").textContent="/"+energyMax();var _eb=$("v-enbar");if(_eb)_eb.style.width=Math.max(0,Math.min(100,S.energy/energyMax()*100))+"%";$("v-shields").textContent=S.shields;
   $("v-enemy").textContent=enemyName;
   var lvlTag=$("v-level-tag");if(lvlTag)lvlTag.textContent=S.playerLevel;
   /* Ligne jouée en 2 contre 2 : ta ligne 1 (ton commandant + ton coéquipier BOT) ou,
@@ -3166,7 +3166,7 @@ function draw(){
     else if(triple==="energy"){
       /* 3 ÉNERGIE : gain d'énergie */
       var en=Math.round(8*Math.sqrt(mult))+2;
-      S.energy=Math.min(energyMax()*2,S.energy+en);
+      S.energy=Math.min(energyMax(),S.energy+en);
       $("counter").innerHTML='3x <b class="hotb">ÉNERGIE</b> — +'+en+' ÉNERGIE';
       hint("3 cartes ÉNERGIE identiques : +"+en+" énergie !");
       floatText("+"+en+" énergie","#2fe07a");pop("res-energy");sWin();
@@ -3184,7 +3184,7 @@ function draw(){
       var wasFull=S.shields>=3;
       S.shields=3;
       if(wasFull){
-        S.energy=Math.min(energyMax()*2,S.energy+mult);
+        S.energy=Math.min(energyMax(),S.energy+mult);
         $("counter").innerHTML='3x <b class="hotb">BOUCLIER</b> — MISE REMBOURSÉE +'+mult+' ÉNERGIE';
         hint("3 cartes BOUCLIER identiques, mais tu as déjà tes 3 boucliers en haut (3/3) : ta mise de "+mult+" énergie t'est redonnée !");
         floatText("Mise remboursée +"+mult+" énergie","#2fe07a");
@@ -3282,7 +3282,7 @@ function openGift(){
       setTimeout(function(){
         if(Math.random()<.75){
           var e=8+Math.floor(Math.random()*10);
-          S.energy=Math.min(energyMax()*2,S.energy+e);
+          S.energy=Math.min(energyMax(),S.energy+e);
           toast(name+" te renvoie un cadeau : +"+e+" énergie !");
           news(name+" t'a renvoyé un cadeau : +"+e+" énergie.");
           sWin();render();
@@ -3616,12 +3616,12 @@ function claimPassReward(tierIdx,track){
   if(S.passPoints<tier.pts){toast("Palier "+(tierIdx+1)+" pas encore débloqué : "+S.passPoints+"/"+tier.pts+" points Pass.");return}
   if(S.passVersion<passTrackVersion(track)){unlockPassVersion(passTrackVersion(track));return}
   if(r.type==="shield"&&S.shields>=3){toast("🛡️ Tes boucliers sont déjà au maximum (3/3) : récupère cette récompense plus tard, elle reste disponible.");return}
-  if(r.type==="energy"&&S.energy>=energyMax()*2){toast("⚡ Ton énergie est déjà au maximum : récupère cette récompense plus tard, elle reste disponible.");return}
+  if(r.type==="energy"&&S.energy>=energyMax()){toast("⚡ Ton énergie est déjà au maximum : récupère cette récompense plus tard, elle reste disponible.");return}
   if(r.type==="money"){S.money+=r.amt;pop("res-money")}
   else if(r.type==="gold"){S.gold+=r.amt;pop("res-gold")}
-  else if(r.type==="energy"){S.energy=Math.min(energyMax()*2,S.energy+r.amt);pop("res-energy")}
+  else if(r.type==="energy"){S.energy=Math.min(energyMax(),S.energy+r.amt);pop("res-energy")}
   else if(r.type==="shield"){S.shields=Math.min(3,S.shields+r.amt);pop("res-shields")}
-  if(track==="elite"&&tierIdx===6){S.energy=Math.min(energyMax()*2,S.energy+25);pop("res-energy")}
+  if(track==="elite"&&tierIdx===6){S.energy=Math.min(energyMax(),S.energy+25);pop("res-energy")}
   claimed[tierIdx]=true;
   sWin();if(navigator.vibrate)navigator.vibrate([50,40,90]);
   floatText(r.icon+" "+r.label,"#ffc233");
@@ -3776,7 +3776,7 @@ function renderMembers(){
       news("Cadeau envoyé à "+name+".");
       setTimeout(function(){
         var e=10+Math.floor(Math.random()*12);
-        S.energy=Math.min(energyMax()*2,S.energy+e);
+        S.energy=Math.min(energyMax(),S.energy+e);
         toast(name+" te renvoie +"+e+" énergie !");
         news(name+" t'a renvoyé un cadeau : +"+e+" énergie.");
         render();
@@ -3984,10 +3984,10 @@ function openEvents(){
 function claimEventReward(i){
   var ev=S.event,t=EVENT_TIERS[i];if(!t||ev.claimed[i])return;
   if(ev.points<t.pts){toast("Palier "+(i+1)+" pas encore débloqué : "+ev.points+"/"+t.pts+" points d'événement.");return}
-  if(t.type==="energy"&&S.energy>=energyMax()*2){toast("⚡ Ton énergie est déjà au maximum : récupère cette récompense plus tard, elle reste disponible jusqu'à la fin de la saison.");return}
+  if(t.type==="energy"&&S.energy>=energyMax()){toast("⚡ Ton énergie est déjà au maximum : récupère cette récompense plus tard, elle reste disponible jusqu'à la fin de la saison.");return}
   if(t.type==="money"){S.money+=t.amt;pop("res-money")}
   else if(t.type==="gold"){S.gold+=t.amt;pop("res-gold")}
-  else if(t.type==="energy"){S.energy=Math.min(energyMax()*2,S.energy+t.amt);pop("res-energy")}
+  else if(t.type==="energy"){S.energy=Math.min(energyMax(),S.energy+t.amt);pop("res-energy")}
   ev.claimed[i]=true;
   sWin();if(navigator.vibrate)navigator.vibrate([50,40,90]);
   floatText(t.icon+" "+t.label,"#ffc233");
@@ -4137,7 +4137,7 @@ function cupDraw(){
       B.msg="🚩 3 POSSESSION : +"+fmt(p2)+" points de possession — 🚩 "+fmt(li===0?L.allyPlayed[0]:L.helpPlayed)+" au-dessus de "+PN()+", total de la ligne "+(li+1)+" : "+fmt(lineTotalFor(L,li,"ally"))+" (base ⭐ "+lineBaseFor(L,li,"ally")+" + points joués), possession "+linePossFor(L,li)+"% !";sWin();
     }
     else if(triple==="energy"){
-      S.energy=Math.min(energyMax()*2,S.energy+10);
+      S.energy=Math.min(energyMax(),S.energy+10);
       B.msg="⚡ 3 ÉNERGIE : +10 énergie !";pop("res-energy");sWin();
     }
     else if(triple==="gift"){
@@ -4147,7 +4147,7 @@ function cupDraw(){
     }
     else if(triple==="shield"){
       if(B.shields>=3){
-        S.energy=Math.min(energyMax()*2,S.energy+1);
+        S.energy=Math.min(energyMax(),S.energy+1);
         B.msg="🛡️ 3 BOUCLIER, mais tu as déjà tes 3 boucliers : ta mise de 1 énergie t'est redonnée !";
       }else{
         B.shields=3;B.msg="🛡️ 3 BOUCLIER : tes 3 boucliers de coupe sont remis (3/3) !";
@@ -4501,7 +4501,7 @@ function renderSoutiens(){
 $("soutPlus").addEventListener("click",function(){
   S.soutiens++;renderSoutiens();tone(740,.09,"triangle",.05);
   toast("💪 Soutien envoyé à "+CN()+" ! ("+S.soutiens+")");
-  if(S.soutiens%5===0){S.energy=Math.min(energyMax()*2,S.energy+3);toast("La brigade te remercie : +3 énergie !");render()}
+  if(S.soutiens%5===0){S.energy=Math.min(energyMax(),S.energy+3);toast("La brigade te remercie : +3 énergie !");render()}
 });
 $("soutEnemy").addEventListener("click",function(){
   toast("Les soutiens adverses sont pour "+(S.champ?oppTeam().name:"l'équipe rivale")+" : "+S.soutiensEnemy+" pour le moment.");

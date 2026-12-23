@@ -2209,6 +2209,54 @@ html,body{overflow-x:clip}
 #view-battle .bt-cards.stack .card:nth-child(3){transform:none;left:calc(-100% - 8px + 30px);z-index:3}
 #view-battle .bt-cards{max-width:min(400px,calc(3 * (var(--bt-vh,800px) * .27) * 5 / 7 + 16px))}
 .reserve-card{display:none!important}
+
+/* ===== PASSE 17 : récompenses 7 jours ===== */
+#daily{position:fixed;inset:0;z-index:110;display:flex;justify-content:center;align-items:center;visibility:hidden;opacity:0;transition:opacity .28s,visibility 0s .28s;
+  padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));
+  background:radial-gradient(90% 45% at 50% 0%,rgba(244,194,79,.16),transparent 70%),rgba(3,5,9,.9);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#daily.on{visibility:visible;opacity:1;transition:opacity .28s}
+.dy-panel{width:100%;max-width:440px;height:100%;max-height:730px;display:flex;flex-direction:column;gap:12px}
+.dy-head{text-align:center;flex:none}
+.dy-title{font-family:var(--fd);font-weight:700;font-size:clamp(36px,11.5vw,50px);line-height:.95;letter-spacing:.03em;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 26px rgba(244,194,79,.35)}
+.dy-sub{font-family:var(--fb);font-weight:600;font-size:15px;color:#aab6c6;margin-top:2px}
+.dy-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:9px}
+.dy-card{position:relative;min-height:0;display:flex;flex-direction:column;align-items:center;border-radius:13px;overflow:hidden;
+  background:linear-gradient(180deg,#1d2733,#10161e);border:1px solid #2c3947;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 6px 14px rgba(0,0,0,.4)}
+.dy-day{flex:none;align-self:stretch;text-align:center;font-family:var(--fd);font-weight:600;font-size:19px;line-height:1;letter-spacing:.05em;padding:6px 0 3px;color:#c4cfdc;background:rgba(0,0,0,.28)}
+.dy-art{flex:1;min-height:0;width:100%;padding:6px 6px 2px;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}
+.dy-amt{flex:none;display:flex;flex-direction:column;align-items:center;padding-bottom:7px;font-family:var(--fd);line-height:1}
+.dy-amt b{font-weight:700;font-size:26px;line-height:.95;color:#fff}
+.dy-amt small{font-family:var(--fb);font-weight:700;font-size:11px;letter-spacing:.08em;color:#9fb0c3}
+.dy-amt.energy b{color:#5df0a4}.dy-amt.money b{color:#a8edbf}.dy-amt.gold b{color:#ffd566}
+.dy-card.big{grid-column:1/-1;border-color:#8d6a22;background:radial-gradient(70% 120% at 50% 0%,rgba(244,194,79,.24),transparent 70%),linear-gradient(180deg,#2b2413,#14110a)}
+.dy-card.big .dy-day{color:#ffd566}
+.dy-trio{flex:1;min-height:0;align-self:stretch;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.dy-trio>span{display:flex;flex-direction:column;align-items:center;min-height:0;min-width:0}
+.dy-card.now{border-color:#7dffbb;background:linear-gradient(180deg,#22a35f,#0d5532);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 2px rgba(93,240,164,.35),0 0 24px rgba(56,224,140,.4)}
+.dy-card.now .dy-day{color:#fff;background:rgba(0,0,0,.2)}
+.dy-card.now .dy-amt b{color:#fff}.dy-card.now .dy-amt small{color:#d6ffe7}
+.dy-card.done{border-color:#26313d;box-shadow:none}
+.dy-card.done>:not(.dy-ok){opacity:.32}
+.dy-ok{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#38e08c,#128a4d);border:2px solid #0a1410;box-shadow:0 0 0 2px #5df0a4,0 6px 14px rgba(0,0,0,.5)}
+.dy-ok svg{width:28px;height:28px}
+.dy-go{flex:none;height:58px;border:0;border-radius:14px;font-family:var(--fd);font-weight:700;font-size:29px;letter-spacing:.05em;line-height:1;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.45);
+  background:linear-gradient(180deg,#35cf80,#118248);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -4px 0 rgba(0,0,0,.22),0 8px 22px rgba(20,150,84,.4)}
+.dy-go:active{transform:translateY(2px)}
+.dy-go:disabled{background:linear-gradient(180deg,#2b3643,#1a222c);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);color:#c4cfdc}
+#daily.on .dy-title{animation:dyDrop .45s cubic-bezier(.2,1.3,.4,1) both}
+#daily.on .dy-card{animation:dyIn .4s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:calc(.06s + var(--i)*.045s)}
+#daily.on .dy-card.now{animation:dyIn .4s cubic-bezier(.2,1.2,.4,1) backwards,dyPulse 1.6s ease-in-out .7s infinite;animation-delay:calc(.06s + var(--i)*.045s),.7s}
+#daily.on .dy-card.done{animation-delay:0s}
+#daily.on .dy-card.just{animation:dyJust .5s cubic-bezier(.2,1.4,.4,1)}
+#daily.on .dy-card.just>:not(.dy-ok){opacity:.6}
+#daily.on .dy-card.just .dy-ok{animation:dyStamp .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes dyDrop{from{opacity:0;transform:translateY(-18px) scale(.92)}}
+@keyframes dyIn{from{opacity:0;transform:translateY(16px) scale(.92)}}
+@keyframes dyPulse{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 4px rgba(93,240,164,.45),0 0 36px rgba(56,224,140,.65)}}
+@keyframes dyJust{40%{transform:scale(1.06)}}
+@keyframes dyStamp{from{opacity:0;transform:scale(2.4)}}
+@media (max-height:620px){.dy-panel{gap:8px}.dy-grid{gap:7px}.dy-title{font-size:34px}.dy-sub{font-size:13px}.dy-go{height:50px;font-size:25px}.dy-day{font-size:16px;padding:4px 0 2px}.dy-amt b{font-size:22px}.dy-amt{padding-bottom:4px}.dy-ok{width:34px;height:34px;margin:-22px 0 0 -17px}.dy-ok svg{width:21px;height:21px}}
+@media (prefers-reduced-motion:reduce){#daily *{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2309,7 +2357,7 @@ html,body{overflow-x:clip}
     <div class="sp-note">Nationalité définitive · seul le Support pourra la changer</div>
   </form>
   <div class="sp-back" id="spBack"><div class="sb-hello" id="spHello"></div><button class="sp-play" id="spGo" type="button">JOUER</button></div>
-  <div class="sp-credit">création camsfury · v26.12.21-19h30</div>
+  <div class="sp-credit">création camsfury · v26.12.23-15h46</div>
 </div>
 <div id="app">
   <header id="resources" class="hud2">
@@ -2339,7 +2387,7 @@ html,body{overflow-x:clip}
       <span class="lb-go">Lignes ›</span>
     </button>
 
-      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.21-19h30</div>
+      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.23-15h46</div>
     </div>
     <div class="view" id="view-rebuild"><div class="subhead"><button class="backbtn" data-view="home" aria-label="Retour à l'accueil">‹</button><div><h2 class="sh-title">Reconstruction</h2><div class="sh-sub">1 étoile payée = +1 niveau ⭐</div></div></div>
       <section id="homeRebuild" aria-label="Reconstruction : gagne tes niveaux">
@@ -2546,6 +2594,44 @@ html,body{overflow-x:clip}
     </div>
   </div>
 </div>
+<div id="daily" aria-hidden="true">
+  <div class="dy-panel" role="dialog" aria-modal="true" aria-labelledby="dyTitle">
+    <div class="dy-head"><div class="dy-title" id="dyTitle">BON RETOUR !</div><div class="dy-sub" id="dySub"></div></div>
+    <div class="dy-grid" id="dyGrid"></div>
+    <button type="button" class="dy-go" id="dyGo">COLLECTER</button>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="dg-can" x1="0" x2="1"><stop offset="0" stop-color="#0d5a34"/><stop offset=".22" stop-color="#3fe08c"/><stop offset=".45" stop-color="#1fae63"/><stop offset="1" stop-color="#073d22"/></linearGradient>
+<linearGradient id="dg-met" x1="0" x2="1"><stop offset="0" stop-color="#4a5561"/><stop offset=".28" stop-color="#eef3f8"/><stop offset=".55" stop-color="#8b97a5"/><stop offset="1" stop-color="#2c343d"/></linearGradient>
+<linearGradient id="dg-top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9f0c9"/><stop offset="1" stop-color="#5cb980"/></linearGradient>
+<linearGradient id="dg-gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3bd"/><stop offset="1" stop-color="#ffcf4d"/></linearGradient>
+<linearGradient id="dg-gf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc93f"/><stop offset="1" stop-color="#c97a05"/></linearGradient>
+<linearGradient id="dg-case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5562"/><stop offset="1" stop-color="#1b2129"/></linearGradient>
+<symbol id="d-can" viewBox="0 0 36 60"><ellipse cx="18" cy="55" rx="16" ry="4" fill="#000" opacity=".45"/>
+<path d="M4 12v40c0 2.6 6.3 4.6 14 4.6S32 54.6 32 52V12z" fill="url(#dg-can)"/>
+<path d="M4 47v5c0 2.6 6.3 4.6 14 4.6S32 54.6 32 52v-5c0 2.6-6.3 4.6-14 4.6S4 49.600 4 47z" fill="url(#dg-met)"/>
+<path d="M4 11v5c0 2.600 6.300 4.600 14 4.600S32 18.600 32 16v-5z" fill="url(#dg-met)"/>
+<ellipse cx="18" cy="11" rx="14" ry="4.600" fill="#cfd8e1"/><ellipse cx="18" cy="11" rx="10.500" ry="3.200" fill="#5d6874"/>
+<path d="M14 5.500h8v5c0 1-1.800 1.800-4 1.800s-4-.8-4-1.800z" fill="url(#dg-met)"/><ellipse cx="18" cy="5.500" rx="4" ry="1.500" fill="#f4f8fb"/>
+<path d="M20.500 23L10.500 36.500h6L14.500 47 25 32.500h-6.200z" fill="#fff" stroke="#07351d" stroke-width="1.400" stroke-linejoin="round"/>
+<path d="M7.500 20.500v27" stroke="#fff" stroke-width="1.600" opacity=".35" stroke-linecap="round"/></symbol>
+<symbol id="d-bill" viewBox="0 0 64 40"><path d="M6 18l30-12 22 10-30 13z" fill="url(#dg-top)"/>
+<path d="M6 18l22 11v9L6 27z" fill="#2c7a4c"/><path d="M28 29l30-13v9L28 38z" fill="#3f9c65"/>
+<path d="M6 20.300l22 11 30-13M6 22.600l22 11 30-13M6 24.900l22 11 30-13" fill="none" stroke="#12482a" stroke-width=".7" opacity=".7"/>
+<path d="M11.500 18l24-9.600 16.500 7.600-24 10.300z" fill="none" stroke="#1f6a40" stroke-width="1" opacity=".75"/>
+<path d="M17.400 13.400l7.200-2.900 22 10.300-7.200 3.100z" fill="#f4e7bd"/><path d="M39.400 23.900l7.200-3.100v9l-7.200 3.100z" fill="#cdb878"/>
+<ellipse cx="32" cy="17.300" rx="4.200" ry="2.300" fill="#c59a2f"/></symbol>
+<symbol id="d-ing" viewBox="0 0 50 24"><path d="M2 22L7 8h22l5 14z" fill="url(#dg-gf)"/><path d="M7 8l9-6h22l-9 6z" fill="url(#dg-gt)"/><path d="M29 8l9-6 7 13-11 7z" fill="#a86203"/>
+<path d="M11 11.500h14.500l2.500 7H8.500z" fill="none" stroke="#fff0ad" stroke-width=".9" opacity=".8"/></symbol>
+<symbol id="d-case" viewBox="0 0 72 58"><ellipse cx="36" cy="54" rx="34" ry="3.500" fill="#000" opacity=".45"/>
+<path d="M12 3h48l5 24H7z" fill="url(#dg-case)" stroke="#0a0d11" stroke-width="1"/><path d="M15.500 6.500h41l3.600 17.500H11.900z" fill="#10151b"/><path d="M15.500 6.500h41l.8 3.800H14.700z" fill="#fff" opacity=".08"/>
+<path d="M7 27h58l4 20H3z" fill="#0d1217"/>
+<g stroke="#14502e" stroke-width=".8"><path d="M10 25h15l-.6 9H8.500zM28 25h16v9H27.600zM47 25h15l1.500 9H47.600z" fill="url(#dg-top)"/><path d="M8 34.500h16.200l-.6 10H6zM27.400 34.500h17.200v10H27zM47.800 34.500H64l2 10H48.400z" fill="#6cc78f"/></g>
+<g fill="#f4e7bd"><path d="M15.500 25h4l-.8 19.500h-4.600zM34 25h4l.3 19.500h-4.600zM52.500 25h4l1.600 19.500h-4.600z"/></g>
+<path d="M2.500 44.500h67l-1.500 9H4z" fill="url(#dg-case)" stroke="#0a0d11" stroke-width="1"/><path d="M2.700 45h66.600" stroke="#fff" stroke-width=".9" opacity=".25"/>
+<g fill="url(#dg-gf)"><rect x="14" y="43.500" width="7" height="6" rx="1.200"/><rect x="51" y="43.500" width="7" height="6" rx="1.200"/></g><rect x="30" y="47" width="12" height="4" rx="2" fill="none" stroke="#9aa6b3" stroke-width="1.500"/></symbol>
+</defs></svg>
 <div id="newsDrawer" aria-hidden="true">
   <div class="nd-scrim" data-news-close></div>
   <aside class="nd-panel" role="dialog" aria-label="Journal de guerre">
@@ -5209,7 +5295,7 @@ $("megaBtn").addEventListener("click",function(){
 var tickCount=0;
 setInterval(function(){
   tickCount++;
-  S.regenT=(S.regenT||0)+1;if(S.energy>=energyMax())S.regenT=0;else if(S.regenT>=ENERGY_REGEN_S){S.regenT=0;S.energy=Math.min(energyMax(),S.energy+1)}
+  regenTick();
   /* Le chrono du match et la poussée rivale par seconde tournent seulement en
      direct (à partir de 18h30) ; en préparation, les cartes restent jouables
      sans chrono ni poussée rivale. Pause aussi pendant un tirage, ton tir
@@ -5619,6 +5705,7 @@ function finishJoin(c){
   var f=$("clanFinder");f.classList.remove("open");f.setAttribute("aria-hidden","true");
   setIdentity(CF.pseudo,c);
   var sp=$("splash");if(sp){try{audio()}catch(e){}sp.classList.add("out");setTimeout(function(){sp.remove()},700)}
+  gameEntered(true);
 }
 document.addEventListener("click",function(e){
   var t=e.target.closest&&e.target.closest("[data-cf-free],[data-cf-nat],[data-cf-sort],[data-cf-join],#cfNew,#csBack,[data-cs-col],#csBuy,[data-nat]");
@@ -5649,7 +5736,7 @@ document.addEventListener("input",function(e){
 });
 
 /* ---------- mise à jour automatique ---------- */
-var BUILD="20261221193038";
+var BUILD="20261223154633";
 function checkUpdate(){
   if(location.protocol.indexOf("http")!==0||!window.fetch)return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
@@ -5777,7 +5864,7 @@ function btBotSecond(quiet){
 }
 function btSim(){
   var B=ensureBattle(),now=Date.now();
-  if(!btLive()){B.lastSim=now;return}
+  if(!btLive()){B.lastSim=0;return}
   if(!B.wasLive){B.wasLive=true;btFeed("La bataille est lancée : tout le clan sur le secteur !","good");tone(330,.2,"sawtooth",.05)}
   var from=Math.max(B.lastSim||0,btWindow().start),steps=Math.floor((now-from)/1000);
   if(steps<=0)return;
@@ -6245,6 +6332,132 @@ function btVis(){
   var t=bar?bar.getBoundingClientRect().bottom-fr.top+34:150,b=g?g.getBoundingClientRect().top-fr.top:f.clientHeight-300;
   return{t:Math.max(0,t),b:Math.max(t+80,b)};
 }
+
+/* =====================================================================
+   PASSE 17 : progression sauvegardée sur l'appareil + récompenses 7 jours
+   ===================================================================== */
+function regenTick(){
+  var now=Date.now(),dt=(now-(S.regenAt||now))/1000;S.regenAt=now;
+  if(S.energy>=energyMax()||dt<0){if(dt>=0)S.regenT=0;return}
+  S.regenT=(S.regenT||0)+dt;
+  var n=Math.floor(S.regenT/ENERGY_REGEN_S);
+  if(n>0){S.regenT-=n*ENERGY_REGEN_S;S.energy=Math.min(energyMax(),S.energy+n);if(S.energy>=energyMax())S.regenT=0}
+}
+function saveKeys(){return ["playerLevel","money","gold","energy","regenT","regenAt","shields","buildings","rebuildCycle",
+  "passPoints","passPremium","passVersion","passClaimedFree","passClaimedPremium","passClaimedElite","passExclusiveClaimed",
+  "soutiens","soutiensEnemy","hits","draws","giftsSent","totalDom","totalDmg","skins","skin","receipts","clanColor",
+  "champ","cup","event","lastEventIdx","battleDayPlayed","bt","news","newsUnread","avatarPhoto","daily"]}
+function saveGame(){
+  if(!S.entered)return;
+  var o={};saveKeys().forEach(function(k){if(S[k]!==undefined)o[k]=S[k]});
+  try{localStorage.setItem("sw_save",JSON.stringify({v:1,s:o}))}
+  catch(e){try{delete o.avatarPhoto;localStorage.setItem("sw_save",JSON.stringify({v:1,s:o}))}catch(e2){}}
+}
+function loadGame(){
+  var d=null;try{d=JSON.parse(localStorage.getItem("sw_save")||"null")}catch(e){}
+  if(!d||d.v!==1||!d.s||typeof d.s.money!=="number"||!d.s.champ||!d.s.champ.fixtures)return false;
+  saveKeys().forEach(function(k){if(d.s[k]!==undefined)S[k]=d.s[k]});
+  if(typeof S.avatarPhoto==="string"&&S.avatarPhoto.indexOf("data:")!==0)S.avatarPhoto=null;
+  S.cupBattle=null;enemyName=oppTeam().short;resetLines();
+  regenTick();btCatchUp();
+  /* résultat de bataille pas encore vu : il s'affiche après les récompenses */
+  if(S.champ.pending&&S.champ.matchOver&&eventQueue.indexOf("champResult")<0)eventQueue.push("champResult");
+  applySkin();applyAvatar();buildCards();updateVersusCrest();
+  renderChamp();renderBuildings();renderPass();renderNews();updateBell();
+  if($("btE")){ensureBattle();btBuildField();btRender()}
+  render();try{renderHome()}catch(e){}
+  return true;
+}
+/* Jeu fermé pendant une bataille : les BOT des deux clans la terminent jusqu'à minuit. */
+function btCatchUp(){
+  var B=S.bt;if(!B||B.resolved||B.key===btTodayKey()||S.champ.matchOver||S.champ.finished)return;
+  var k=B.key.split("-").map(Number),t=new Date(Date.UTC(k[0],k[1]-1,k[2]+1));
+  var from=Math.max(B.lastSim||0,parisEpoch(k[0],k[1],k[2],18,30)),end=parisEpoch(t.getUTCFullYear(),t.getUTCMonth()+1,t.getUTCDate(),0,0);
+  for(var i=Math.min(25000,Math.floor((end-from)/1000));i>0;i--)btBotSecond(true);
+  B.wasLive=true;btResolve();
+  S.battleDayPlayed=B.key; /* la bataille d'aujourd'hui reste jouable */
+}
+function gameEntered(isNew){
+  if(!isNew)loadGame();
+  S.entered=true;S.regenAt=S.regenAt||Date.now();
+  saveGame();
+  setTimeout(function(){openDaily(isNew)},750);
+}
+setInterval(saveGame,4000);
+window.addEventListener("pagehide",saveGame);
+document.addEventListener("visibilitychange",function(){
+  if(document.visibilityState==="hidden")saveGame();
+  else if(S.entered){regenTick();render()}
+});
+
+/* nouvel adversaire = nouvelle bataille */
+var _p17next=setupNextMatch,_p17season=startNewSeason;
+setupNextMatch=function(){_p17next();S.bt=null;ensureBattle()};
+startNewSeason=function(){_p17season();S.bt=null;ensureBattle()};
+
+/* ---------- calendrier des 7 jours ---------- */
+var DAILY=[{energy:20},{money:1500},{energy:30},{money:2500},{energy:40},{money:4000},{gold:5,money:6000,energy:50}];
+var dyBusy=false;
+function dailyState(){if(!S.daily)S.daily={i:0,last:""};return S.daily}
+function dailyReady(){return dailyState().last!==btTodayKey()}
+function dyUse(id,x,y,w,h){return '<use href="#'+id+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>'}
+function dyArt(day){
+  var b="";
+  if(day===0)b=dyUse("d-can",35,4,30,50);
+  else if(day===2)b=dyUse("d-can",22,2,29,48)+dyUse("d-can",48,8,29,48);
+  else if(day===4)b=dyUse("d-can",35,0,28,46)+dyUse("d-can",13,8,29,48)+dyUse("d-can",57,8,29,48);
+  else if(day===1)b=dyUse("d-bill",18,11,64,40);
+  else if(day===3)b=dyUse("d-bill",18,19,64,40)+dyUse("d-bill",20,9.5,64,40)+dyUse("d-bill",17,0,64,40);
+  else if(day===5)b=dyUse("d-case",14,1,72,58);
+  else if(day==="gold")b=dyUse("d-ing",4,32,50,24)+dyUse("d-ing",44,32,50,24)+dyUse("d-ing",24,14,50,24);
+  return '<svg class="dy-art" viewBox="'+(day==="gold"?"0 6 100 54":"10 -1 80 60")+'" aria-hidden="true">'+b+'</svg>';
+}
+function dyLabel(k){return k==="energy"?"ÉNERGIE":k==="money"?"BILLETS":"OR"}
+function dyAmt(k,n){return '<span class="dy-amt '+k+'"><b>+'+fmtN(n)+'</b><small>'+dyLabel(k)+'</small></span>'}
+function renderDaily(){
+  var D=dailyState(),done='<span class="dy-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.700 4.700L19 7.500" fill="none" stroke="currentColor" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+  $("dyGrid").innerHTML=DAILY.map(function(r,i){
+    var st=i<D.i?"done":i===D.i?"now":"next",body;
+    if(i<6){var k=r.energy?"energy":"money";body=dyArt(i)+dyAmt(k,r[k])}
+    else body='<span class="dy-trio"><span>'+dyArt("gold")+dyAmt("gold",r.gold)+'</span><span>'+dyArt(5)+dyAmt("money",r.money)+'</span><span>'+dyArt(4)+dyAmt("energy",r.energy)+'</span></span>';
+    return '<div class="dy-card '+st+(i===6?" big":"")+'" data-dy="'+i+'" style="--i:'+i+'"><span class="dy-day">JOUR '+(i+1)+'</span>'+body+(st==="done"?done:"")+'</div>';
+  }).join("");
+}
+function openDaily(isNew){
+  if(!S.entered||!dailyReady()||$("daily").classList.contains("on"))return;
+  renderDaily();dyBusy=false;
+  $("dyTitle").textContent=isNew?"BIENVENUE !":"BON RETOUR !";
+  $("dySub").textContent="Une récompense chaque jour, "+PN();
+  $("dyGo").textContent="COLLECTER";$("dyGo").disabled=false;
+  $("daily").classList.add("on");$("daily").setAttribute("aria-hidden","false");
+}
+function claimDaily(){
+  if(dyBusy||!dailyReady())return;dyBusy=true;
+  var D=dailyState(),i=D.i,r=DAILY[i],txt=[];
+  D.last=btTodayKey();D.i=i+1;
+  if(r.gold){S.gold+=r.gold;txt.push("+"+r.gold+" or")}
+  if(r.money){S.money+=r.money;txt.push("+"+fmtN(r.money)+" billets")}
+  if(r.energy){addEnergy(r.energy);txt.push("+"+r.energy+" énergie")}
+  news("Récompense du jour "+(i+1)+" collectée : "+txt.join(", ")+".");
+  renderDaily();
+  var c=document.querySelector('[data-dy="'+i+'"]');if(c)c.classList.add("just");
+  if(D.i>=7)D.i=0; /* après le jour 7, un nouveau calendrier commence */
+  $("dyGo").textContent="À DEMAIN !";$("dyGo").disabled=true;
+  render();saveGame();sWin();if(navigator.vibrate)navigator.vibrate(30);
+  setTimeout(function(){
+    $("daily").classList.remove("on");$("daily").setAttribute("aria-hidden","true");dyBusy=false;
+    if(r.gold)pop("res-gold");if(r.money)pop("res-money");if(r.energy)pop("res-energy");
+    toast("Jour "+(i+1)+" : "+txt.join(" · "));
+    if(!S.busy&&!$("overlay").classList.contains("on"))runEvents();
+  },1250);
+}
+$("dyGo").addEventListener("click",claimDaily);
+/* jeu resté ouvert pendant la nuit : le calendrier s'ouvre dès qu'on ne combat pas */
+setInterval(function(){
+  if(!S.entered||document.visibilityState==="hidden"||!dailyReady()||$("splash")||S.busy||$("overlay").classList.contains("on"))return;
+  var vb=$("view-battle");if(vb&&vb.classList.contains("on"))return;
+  openDaily(false);
+},3000);
 /* ---------- emojis -> icônes dessinées ---------- */
 var EMO_MAP={"⭐": "i-star", "🏆": "i-trophy", "🚩": "i-flagred", "🎖": "i-medal", "🔴": "i-live", "⚡": "i-bolt", "🛡": "i-shield", "💵": "i-money", "🎁": "i-gift", "🪙": "i-coin", "⚔": "i-swords", "📷": "i-camera", "🎯": "i-target", "🔥": "i-fire", "⏳": "i-hourglass", "💰": "i-bag", "🛒": "i-cart", "🏠": "i-house", "✈": "i-plane", "🕡": "i-clock", "🕜": "i-clock", "👑": "i-crown", "✅": "i-check", "🤝": "i-handshake", "📣": "i-mega", "🔒": "i-lock", "🗺": "i-map", "🏁": "i-finish", "📅": "i-calendar", "📋": "i-clip", "⏭": "i-next", "🤖": "i-bot", "📨": "i-mail", "🔗": "i-link", "🎅": "i-santa", "🆘": "i-sos", "💪": "i-muscle", "🇫🇷": "f-fr", "🇷🇴": "f-ro", "🇮🇹": "f-it", "🇩🇪": "f-de", "🇷🇸": "f-rs", "🇪🇸": "f-es", "🇵🇱": "f-pl", "🇵🇹": "f-pt", "🇬🇷": "f-gr"};
 var EMO_RE=new RegExp("(🇫🇷|🇷🇴|🇮🇹|🇩🇪|🇷🇸|🇪🇸|🇵🇱|🇵🇹|🇬🇷|⭐|🏆|🚩|🎖|🔴|⚡|🛡|💵|🎁|🪙|⚔|📷|🎯|🔥|⏳|💰|🛒|🏠|✈|🕡|🕜|👑|✅|🤝|📣|🔒|🗺|🏁|📅|📋|⏭|🤖|📨|🔗|🎅|🆘|💪)\uFE0F?","g"),SVGNS="http://www.w3.org/2000/svg";
@@ -6288,6 +6501,7 @@ new MutationObserver(function(ms){ms.forEach(function(m){
     $("spGo").addEventListener("click",function(){
       if(saved.col){TEAMS[0].color=saved.col}
       setIdentity(cleanName(saved.p),cleanName(saved.c));
+      gameEntered(false);
       try{audio()}catch(e){}sp.classList.add("out");setTimeout(function(){sp.remove()},700)});
   }
   $("spForm").addEventListener("submit",function(e){

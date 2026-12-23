@@ -2661,7 +2661,7 @@ body.in-battle #resources{z-index:36}
     <div class="sp-note">Nationalité définitive · seul le Support pourra la changer</div>
   </form>
   <div class="sp-back" id="spBack"><div class="sb-hello" id="spHello"></div><button class="sp-play" id="spGo" type="button">JOUER</button></div>
-  <div class="sp-credit">création camsfury · v26.12.23-19h51</div>
+  <div class="sp-credit">création camsfury · v26.12.23-20h04</div>
 </div>
 <div id="app">
   <header id="resources" class="hud2">
@@ -2691,7 +2691,7 @@ body.in-battle #resources{z-index:36}
       <span class="lb-go">Lignes ›</span>
     </button>
 
-      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.23-19h51</div>
+      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.23-20h04</div>
     </div>
     <div class="view" id="view-rebuild" hidden></div>
     <div class="view" id="view-pass"><div class="subhead"><button class="backbtn" data-view="home" aria-label="Retour à l'accueil">‹</button><div><h2 class="sh-title">Commander Pass</h2><div class="sh-sub">Gratuit · 4,99 € · 9,99 €</div></div></div>
@@ -9871,7 +9871,7 @@ document.addEventListener("input",function(e){
 });
 
 /* ---------- mise à jour automatique ---------- */
-var BUILD="20261223195158";
+var BUILD="20261223200458";
 function checkUpdate(){
   if(location.protocol.indexOf("http")!==0||!window.fetch)return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
@@ -11343,7 +11343,8 @@ function psFly(){
 }
 /* ---------- RECONSTRUIRE : une ville vue du ciel, 3 bâtiments en ruine, travaux en temps réel ----------
    1 étoile payée = 1 niveau. 3 bâtiments à 3 étoiles = nouvelle ville, sans fin. */
-function buildingCost(b,stars){return Math.round(b.base*(1+.2*stars)*(1+.35*(S.rebuildCycle||0))/50)*50}
+/* 1re ville : 50, 70, 95 ; puis de plus en plus cher à chaque étoile et à chaque ville */
+function buildingCost(b,stars){var n=9*(S.rebuildCycle||0)+3*stars+Math.max(0,BUILDINGS.indexOf(b)),c=50+15*n+4*n*n,r=c<1000?5:c<10000?50:100;return Math.round(c/r)*r}
 function cityStars(){return BUILDINGS.map(function(b){return Math.max(0,Math.min(3,S.buildings[b.id]||0))})}
 /* ville finie : on passe à la suivante */
 function cityNorm(){if(CV.queue&&CV.queue.length)return false;if(!cityStars().every(function(n){return n>=3}))return false;

@@ -5,9 +5,14 @@
   "durable_objects": { "bindings": [{ "name": "WORLD", "class_name": "World" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["World"] }],
   "vars": {
-    "GAME": "https://ludevelopp.github.io/Shadow-War/",
+    "GAME": "https://shadow-war.com/",
+    "OLD": "https://ludevelopp.github.io/Shadow-War/",
     "SELF": "https://shadow-war.lumio-tv-66.workers.dev"
   },
+  "routes": [
+    { "pattern": "shadow-war.com", "custom_domain": true },
+    { "pattern": "www.shadow-war.com", "custom_domain": true }
+  ],
   // Connexion Google / Apple : à enregistrer comme secrets, jamais ici.
   // GOOGLE_ID, GOOGLE_SECRET, APPLE_ID, APPLE_TEAM, APPLE_KID, APPLE_KEY
   "keep_vars": true

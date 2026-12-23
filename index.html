@@ -4,6 +4,31 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
+<script>
+/* nouvelle adresse : la partie suit le joueur */
+(function(){
+  var N="https://shadow-war.com",O="https://ludevelopp.github.io",L=location,h=L.hash,g=function(k){return localStorage.getItem(k)};
+  try{
+    if(L.origin===O){
+      window.SW_OLD=1;if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)return;
+      fetch(N+"/config",{cache:"no-store"}).then(function(r){if(!r.ok)return;
+        try{if(typeof saveGame==="function")saveGame()}catch(e){}
+        var d={},t="";["sw_net","sw_identity","sw_save","sw_login","sw_ami"].forEach(function(k){var v=g(k);if(v)d[k]=v});
+        if(h.indexOf("#login=")===0)t=h;
+        else if(d.sw_net||d.sw_identity){t="#sw="+encodeURIComponent(JSON.stringify(d));
+          if(t.length>4e5){var s=JSON.parse(d.sw_save);delete s.s.avatarPhoto;d.sw_save=JSON.stringify(s);t="#sw="+encodeURIComponent(JSON.stringify(d))}}
+        L.replace(N+"/"+L.search+t)}).catch(function(){});
+    }else if(L.origin===N&&h.indexOf("#sw=")===0){
+      var d=JSON.parse(decodeURIComponent(h.slice(4))),n=JSON.parse(d.sw_net||"{}")||{};
+      if(!g("sw_net")&&!g("sw_identity")){
+        if(document.referrer.indexOf(O+"/")===0)["sw_net","sw_identity","sw_save","sw_login","sw_ami"].forEach(function(k){if(typeof d[k]==="string")localStorage.setItem(k,d[k])});
+        else if(/^[\w-]{20,200}$/.test(n.token))localStorage.setItem("sw_net",JSON.stringify({token:n.token,rev:0,reg:1}));
+      }
+    }
+  }catch(e){}
+  if(h.indexOf("#sw=")===0)history.replaceState(null,"",L.pathname+L.search);
+})();
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
@@ -2605,6 +2630,7 @@ body.in-battle #resources{z-index:36}
 .ck-r.me{border-color:rgba(244,194,79,.7);background:linear-gradient(90deg,rgba(244,194,79,.3),rgba(120,85,15,.2))}.ck-c svg{width:32px;height:32px;display:block}.ck-n{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ck-h span:nth-child(3){text-align:left}
 .subtabs.grp2{grid-template-columns:1fr 1fr;margin-top:10px}
 .subtabs button{white-space:nowrap}
+.nw{white-space:nowrap}
 </style>
 
 </head>
@@ -2708,7 +2734,7 @@ body.in-battle #resources{z-index:36}
     <div class="sp-note">Nationalité définitive · seul le Support pourra la changer</div>
   </form>
   <div class="sp-back" id="spBack"><div class="sb-hello" id="spHello"></div><button class="sp-play" id="spGo" type="button">JOUER</button></div>
-  <div class="sp-credit">création camsfury · v26.12.23-20h49</div>
+  <div class="sp-credit">création camsfury · v26.12.23-22h00</div>
 </div>
 <div id="app">
   <header id="resources" class="hud2">
@@ -2738,7 +2764,7 @@ body.in-battle #resources{z-index:36}
       <span class="lb-go">Lignes ›</span>
     </button>
 
-      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.23-20h49</div>
+      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.23-22h00</div>
     </div>
     <div class="view" id="view-rebuild" hidden></div>
     <div class="view" id="view-pass"><div class="subhead"><button class="backbtn" data-view="home" aria-label="Retour à l'accueil">‹</button><div><h2 class="sh-title">Commander Pass</h2><div class="sh-sub">Gratuit · 4,99 € · 9,99 €</div></div></div>
@@ -9918,7 +9944,7 @@ document.addEventListener("input",function(e){
 });
 
 /* ---------- mise à jour automatique ---------- */
-var BUILD="20261223204949";
+var BUILD="20261223220011";
 function checkUpdate(){
   if(location.protocol.indexOf("http")!==0||!window.fetch)return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
@@ -11599,7 +11625,7 @@ function cityFrame(now){
    Compte, amis, clans, chat, championnat et bataille partagés par tous les joueurs.
    Sans réseau, le jeu continue avec les recrues BOT et se remet à jour à la reconnexion.
    ===================================================================== */
-var NET_URL=window.SW_NET||(location.hostname==="ludevelopp.github.io"?"wss://shadow-war.lumio-tv-66.workers.dev":"");
+var NET_URL=window.SW_NET||{"shadow-war.com":"wss://shadow-war.com","ludevelopp.github.io":"wss://shadow-war.lumio-tv-66.workers.dev"}[location.hostname]||"";
 var NET=(function(){var d={};try{d=JSON.parse(localStorage.getItem("sw_net")||"{}")||{}}catch(e){}
   return{token:d.token||"",rev:d.rev||0,reg:d.reg||0,dv:d.dv||Math.random().toString(36).slice(2,10),on:false,me:null,clan:null,fr:{f:[],i:[],o:[]},clans:null,find:null,cfg:{},pend:[],seq:Date.now(),wait:{},tries:0,cold:!d.token}})();
 var FORIG=FIGHTERS.map(function(f){return{name:f.name,level:f.level}});
@@ -11613,7 +11639,7 @@ function netOpen(){
   if(!NET_URL||NET.dup||NET.ws&&NET.ws.readyState<2)return;clearTimeout(NET.rt);
   var ws;try{ws=new WebSocket(NET_URL+"/ws")}catch(e){return}NET.ws=ws;NET.last=Date.now();
   ws.onopen=function(){if(NET.ws!==ws)return;NET.open=true;netHello()};
-  ws.onmessage=function(e){if(NET.ws!==ws)return;NET.last=Date.now();if(e.data==="pong")return;var m;try{m=JSON.parse(e.data)}catch(x){return}try{(NETM[m.t]||function(){})(m)}catch(x){console.error(x)}};
+  ws.onmessage=function(e){if(NET.ws!==ws)return;NET.last=Date.now();if(e.data==="pong")return;var m;try{m=JSON.parse(e.data)}catch(x){return}if(m.f)NET.f=m.f;try{(NETM[m.t]||function(){})(m)}catch(x){console.error(x)}};
   ws.onclose=ws.onerror=function(){if(NET.ws!==ws)return;NET.ws=null;NET.open=false;var was=NET.on;NET.on=false;if(was)netUI();if(!NET.dup&&!NET.stop&&!document.hidden){NET.tries++;NET.rt=setTimeout(netOpen,Math.min(30000,1500*Math.pow(1.7,Math.min(NET.tries,8))))}};
 }
 function netHello(){
@@ -11687,7 +11713,7 @@ var NETM={
     else if(m.bad&&$("nsCode"))$("nsErr").textContent="Code incorrect";else{localStorage.removeItem("sw_login");NET.fin=null;netSheet();toast(m.m||"Connexion expirée, réessaie.")}},
   tok:function(m){localStorage.removeItem("sw_login");netAdopt(m.token)},
   redeem:function(){var e=$("nsErr");if(e)e.textContent="Code inconnu ou expiré"},
-  xfer:function(m){netSheet('<h3>CHANGER DE TÉLÉPHONE</h3><p>Sur l\'autre téléphone, touche <b>J\'ai déjà un compte</b> et entre ce code.</p><div class="ns-code">'+m.c.slice(0,4)+" "+m.c.slice(4)+'</div><p class="ns-s">Valable 10 minutes, une seule fois.</p><button class="btn" data-ns-x>Fermer</button>')},
+  xfer:function(m){netSheet('<h3>'+(window.SW_OLD?"NOUVELLE ADRESSE":"CHANGER DE TÉLÉPHONE")+'</h3><p>'+(window.SW_OLD?"Ouvre <b class=nw>shadow-war.com</b> dans Safari, ajoute-le à l\'écran d\'accueil":"Sur l\'autre téléphone")+', touche <b>J\'ai déjà un compte</b> et entre ce code.</p><div class="ns-code">'+m.c.slice(0,4)+" "+m.c.slice(4)+'</div><p class="ns-s">Valable 10 minutes, une seule fois.</p><button class="btn" data-ns-x>Fermer</button>')},
   gone:function(){NET.stop=true;S.entered=false;["sw_net","sw_save","sw_identity","sw_login"].forEach(function(k){localStorage.removeItem(k)});location.replace(location.pathname)},
   dup:function(){NET.dup=true;NET.on=false;netUI();netSheet('<h3>COMPTE OUVERT AILLEURS</h3><p>Ton compte vient d\'être ouvert sur un autre appareil.</p><button class="btn" id="nsHere">Jouer ici</button>');$("nsHere").onclick=function(){location.reload()}},
   bt:netBt,tk:netTk
@@ -11779,7 +11805,7 @@ document.addEventListener("submit",function(e){if(e.target.id!=="chatform"||!NET
 /* ---------- amis ---------- */
 function netShare(){
   if(!NET.me)return toast("Pas de connexion au serveur.");
-  var u="https://ludevelopp.github.io/Shadow-War/?ami="+NET.me.code,tx="Rejoins-moi sur Shadow War ! Mon code d'ami : "+NET.me.code;
+  var u="https://shadow-war.com/?ami="+NET.me.code,tx="Rejoins-moi sur Shadow War ! Mon code d'ami : "+NET.me.code;
   if(navigator.share)navigator.share({title:"Shadow War",text:tx,url:u}).catch(function(){});
   else if(navigator.clipboard)navigator.clipboard.writeText(tx+" "+u).then(function(){toast("Invitation copiée")},function(){toast("Ton code : "+NET.me.code)});
   else toast("Ton code : "+NET.me.code);
@@ -11848,6 +11874,13 @@ function netFinish(){if(!NET.fin||!NET.fin.c)return;var f=function(){netSend({t:
   var f=$("spForm");if(f&&!netIdent()){var b=document.createElement("div");b.className="sp-acc";b.innerHTML='<button type="button" class="sp-have" id="spHave">J\'ai déjà un compte</button>';f.appendChild(b);
     fetch(NET_URL.replace(/^ws/,"http")+"/config").then(function(r){return r.json()}).then(function(c){if(!NET.on)NET.cfg=c;b.insertAdjacentHTML("afterbegin",netProv())}).catch(function(){})}
 })();
+/* ancienne application de l'écran d'accueil : une proposition par jour */
+if(window.SW_OLD){var mvT=setInterval(function(){
+  if(!S.entered||!NET.on||!NET.clan||$("clanFinder").classList.contains("open")||$("splash")||$("daily")||$("overlay").classList.contains("on")||$("netSheet")&&$("netSheet").classList.contains("on"))return;
+  if(!(navigator.standalone||matchMedia("(display-mode: standalone)").matches))return;clearInterval(mvT);
+  var d=new Date().toDateString();try{if(localStorage.getItem("sw_mv")===d)return;localStorage.setItem("sw_mv",d)}catch(e){return}
+  netSheet('<h3>NOUVELLE ADRESSE</h3><p>Shadow War est maintenant sur <b class=nw>shadow-war.com</b>. Ta partie te suit avec un code.</p><button class="btn" id="mvGo">Avoir mon code</button><button class="btn ghost" data-ns-x>Plus tard</button>');
+  $("mvGo").onclick=function(){if(!netSend({t:"xfer"}))toast("Pas de connexion au serveur.")}},2500)}
 /* ---------- classement des clans ---------- */
 var _p24rank=openGroupRankings;openGroupRankings=function(tab){
   if(!NET.on)return _p24rank(tab);tab=tab==="mondial"?"mondial":"national";
@@ -11941,7 +11974,7 @@ function netPush(o){o.q=++NET.seq;o.b=NET.b.id;o.w=NET.ws;NET.pend.push(o);netHi
 function netFlush(){clearTimeout(NET.qt);NET.qt=0;var q=NET.q;NET.q=null;if(q)netPush(q)}
 var _p24score=btScore;btScore=function(n){
   _p24score(n);if(!netOnB())return;var B=S.bt,L=curLine(),l=NET.b.zo[L],ti=netC2S("E",NET.ti===undefined||NET.ti>>1!==L?2*L:NET.ti);if(L)B.my[L]=(B.my[L]||0)+n;
-  if(NET.q&&(NET.q.l!==l||NET.q.ti!==ti))netFlush();if(NET.q)NET.q.d+=n;else NET.q={l:l,ti:ti,d:n};if(!NET.qt)NET.qt=setTimeout(netFlush,600)};
+  if(NET.q&&(NET.q.l!==l||NET.q.ti!==ti))netFlush();if(NET.q)NET.q.d+=n;else NET.q={l:l,ti:ti,d:n};if(!NET.qt)NET.qt=setTimeout(netFlush,NET.f||600)};
 function netShield(ti){if(netOnB())netPush({l:NET.b.zo[ti>>1],ti:netC2S("E",ti),k:1})}
 function netGive(i,k,m){if(netOnB())netSend({t:"help",i:netC2S("A",i),k:k==="pts"?"pts":k,m:m})}
 secTot=function(B,i){return[B.A[2*i].dmg+B.A[2*i+1].dmg+((B.help||{})[i]||0),B.E[2*i].dmg+B.E[2*i+1].dmg+((B.eh||{})[i]||0)]};

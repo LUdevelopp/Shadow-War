@@ -1,0 +1,14 @@
+{
+  "name": "shadow-war",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "durable_objects": { "bindings": [{ "name": "WORLD", "class_name": "World" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["World"] }],
+  "vars": {
+    "GAME": "https://ludevelopp.github.io/Shadow-War/",
+    "SELF": "https://shadow-war.lumio-tv-66.workers.dev"
+  },
+  // Connexion Google / Apple : à enregistrer comme secrets, jamais ici.
+  // GOOGLE_ID, GOOGLE_SECRET, APPLE_ID, APPLE_TEAM, APPLE_KID, APPLE_KEY
+  "keep_vars": true
+}

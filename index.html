@@ -2556,6 +2556,55 @@ body.in-battle #resources{z-index:36}
 .can .ht-alert{display:block}
 .home-tile.rebuild .ht-name{font-size:14px!important;letter-spacing:.01em!important}
 @media (max-width:360px){.home-tile.rebuild .ht-name{font-size:12px!important}}
+/* ===== PASSE 24 : en ligne ===== */
+#netSheet{position:fixed;inset:0;z-index:260;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,5,9,.82)}
+#netSheet.on{display:flex}
+.ns-b{width:100%;max-width:360px;max-height:86vh;overflow:auto;padding:22px 18px 18px;border-radius:18px;border:1px solid rgba(244,194,79,.4);background:linear-gradient(180deg,#172231,#0a1018);box-shadow:0 30px 80px rgba(0,0,0,.7);text-align:center;display:flex;flex-direction:column;gap:10px}
+.ns-b h3{margin:0;font-family:var(--fd);font-weight:600;font-size:29px;line-height:1;letter-spacing:.04em;color:#fff}
+.ns-b p{margin:0;font-size:15.5px;line-height:1.4;color:#c5d1e0}.ns-b p.ns-s{font-size:13.5px;color:var(--dim)}
+.ns-b .btn{width:100%;min-height:48px}
+.ns-code{font-family:var(--fd);font-weight:600;font-size:46px;line-height:1;letter-spacing:.1em;color:var(--goldtxt);padding:14px 0 8px;border-radius:12px;background:rgba(4,7,11,.7);border:1px solid var(--line2);user-select:text;-webkit-user-select:text}
+.ns-in,.fr-q{width:100%;box-sizing:border-box;height:50px;border-radius:12px;border:1px solid rgba(244,194,79,.35);background:rgba(4,7,11,.78);color:#fff;font-family:var(--fd);font-size:25px;padding:5px 14px 0;outline:none}
+.ns-in{text-align:center;letter-spacing:.12em}.ns-in:focus,.fr-q:focus{border-color:var(--gold)}
+.ns-in::placeholder,.fr-q::placeholder{color:#5b6779}
+.ns-err{min-height:18px;color:#ff8089;font-weight:700;font-size:14px}
+.np{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;border-radius:12px;font-family:var(--fb);font-weight:700;font-size:16px;border:1px solid #dadce0;background:#fff;color:#1f1f1f}
+.np svg{width:20px;height:20px;flex:none}.np.a{background:#000;color:#fff;border-color:#55606e}.np:disabled{opacity:.7}
+.sp-acc{display:flex;flex-direction:column;gap:9px;align-items:stretch}.sp-have{background:none;border:none;color:#cfe0f3;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px;min-height:40px}
+#cfX{position:absolute;right:12px;top:12px;z-index:3;width:40px;height:40px;border-radius:12px;border:1px solid var(--line2);background:rgba(4,7,12,.85);color:#fff;font-size:17px}#cfX[hidden]{display:none}
+/* amis */
+.fr-code{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:12px;border-radius:14px;border:1px solid rgba(244,194,79,.35);background:var(--surface);box-shadow:var(--surface-hi)}
+.fr-code>div{flex:1;min-width:0}.fr-code small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.16em;color:var(--dim)}
+.fr-code b{font-family:var(--fd);font-weight:600;font-size:34px;line-height:1;letter-spacing:.12em;color:var(--goldtxt);user-select:text;-webkit-user-select:text}
+.fr-n{display:inline-block;min-width:18px;margin-left:5px;padding:2px 4px 0;border-radius:9px;background:var(--red);color:#fff;font:700 13px/16px var(--fb);letter-spacing:0;font-style:normal}
+.fr-q{margin-bottom:12px}.fr-h{font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--dim);margin:0 2px 8px}
+.row.fr{gap:11px}.row.fr .btn{min-height:42px;padding-left:13px;padding-right:13px;flex:none}
+.fr-av{position:relative;flex:none;width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-weight:600;font-size:21px;padding-top:2px;color:#dbe7f5;background:linear-gradient(180deg,#2b3a4e,#121b27);border:1px solid var(--line2);box-sizing:border-box}
+.fr-av::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:50%;background:#64707f;border:2px solid #0c131c}.fr-av.on::after{background:var(--green)}
+.row.fr .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row.fr .d{display:flex;align-items:center;gap:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row.fr .d svg{width:14px;height:14px;flex:none}.row.fr .d em{font-style:normal;color:#7ff0b4;margin-left:3px}
+.nf svg{width:18px;height:18px;vertical-align:-3px}
+.fr-gift{flex:none;width:52px;height:46px;border-radius:12px;border:1px solid rgba(244,194,79,.45);background:rgba(244,194,79,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}.fr-gift svg{width:21px;height:21px}.fr-gift small{font-size:10.5px;font-weight:700;color:var(--goldtxt)}
+.fr-no{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid var(--line2);background:rgba(4,7,12,.7);color:#ff8089;font-size:16px}
+.fr-ok{flex:none;font-size:12.5px;font-weight:700;letter-spacing:.08em;color:#7ff0b4}
+.empty-box .eb-ico svg{width:46px;height:46px;color:var(--gold)}
+#tabbar button{position:relative}.fr-dot{position:absolute;top:4px;left:calc(50% + 8px);min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--red);color:#fff;font:700 11.5px/17px var(--fb);font-style:normal;text-align:center}.fr-dot[hidden]{display:none}
+/* membres, chat, compte */
+#ttab-effectif .eff-head,#ttab-effectif .eff-row{grid-template-columns:34px minmax(0,1fr) 42px 58px 40px}
+.eff-row.bot{opacity:.62}.eff-row .nm small.on{color:#7ff0b4}.nm-c{width:14px;height:14px;vertical-align:-1px;margin-right:3px}
+.gift-mini svg{width:20px;height:20px}
+.mb-foot{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.mb-foot .btn{min-height:48px}
+.msg b i{font-style:normal;font-weight:600;color:var(--dim);margin-left:7px;font-size:12px}.msg{overflow-wrap:anywhere}
+.msg.sys{align-self:center;max-width:94%;background:none;border:none;box-shadow:none;color:var(--dim);font-size:13.5px;text-align:center;padding:2px 8px}
+#netAcc{margin-top:16px;padding:16px 14px;border-radius:16px;border:1px solid var(--line2);background:var(--surface);display:flex;flex-direction:column;gap:10px}
+#netAcc h3{margin:0;font-family:var(--fd);font-weight:600;font-size:26px;line-height:1;letter-spacing:.04em}
+.na-l{display:flex;justify-content:space-between;align-items:center;font-size:15.5px;font-weight:600;color:var(--dim)}.na-l b{color:#fff;letter-spacing:.06em}.na-l b.on{color:#7ff0b4;letter-spacing:0}.na-l b.off{color:#ffb36b;letter-spacing:0}
+#netAcc .btn{width:100%;min-height:46px}.na-del{background:none;border:none;color:#ff8089;font-weight:700;font-size:14px}
+/* classement des clans */
+.ck-h,.ck-r{display:grid;grid-template-columns:22px 34px minmax(0,1fr) 46px 48px 52px;gap:5px;align-items:center;text-align:center}
+.ck-h{font-size:10.5px;font-weight:700;color:var(--dim);padding:8px 8px 6px;letter-spacing:.02em}.ck-r{padding:7px 8px;margin-bottom:6px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:15px}
+.ck-r.me{border-color:rgba(244,194,79,.7);background:linear-gradient(90deg,rgba(244,194,79,.3),rgba(120,85,15,.2))}.ck-c svg{width:32px;height:32px;display:block}.ck-n{text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ck-h span:nth-child(3){text-align:left}
+.subtabs.grp2{grid-template-columns:1fr 1fr;margin-top:10px}
+.subtabs button{white-space:nowrap}
 </style>
 
 </head>
@@ -2659,7 +2708,7 @@ body.in-battle #resources{z-index:36}
     <div class="sp-note">Nationalité définitive · seul le Support pourra la changer</div>
   </form>
   <div class="sp-back" id="spBack"><div class="sb-hello" id="spHello"></div><button class="sp-play" id="spGo" type="button">JOUER</button></div>
-  <div class="sp-credit">création camsfury · v26.12.23-20h25</div>
+  <div class="sp-credit">création camsfury · v26.12.23-20h49</div>
 </div>
 <div id="app">
   <header id="resources" class="hud2">
@@ -2689,7 +2738,7 @@ body.in-battle #resources{z-index:36}
       <span class="lb-go">Lignes ›</span>
     </button>
 
-      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.23-20h25</div>
+      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.23-20h49</div>
     </div>
     <div class="view" id="view-rebuild" hidden></div>
     <div class="view" id="view-pass"><div class="subhead"><button class="backbtn" data-view="home" aria-label="Retour à l'accueil">‹</button><div><h2 class="sh-title">Commander Pass</h2><div class="sh-sub">Gratuit · 4,99 € · 9,99 €</div></div></div>
@@ -2799,7 +2848,7 @@ body.in-battle #resources{z-index:36}
     </div>
     <div class="view on" id="ttab-effectif">
       <p class="sub">22 places · 1 joueur + 21 recrues BOT · 🎁 cadeau = 2 or</p>
-      <div class="eff-head"><span>#</span><span>Joueur</span><span>Niv.</span><span>Total</span><span>Saison</span><span></span></div>
+      <div class="eff-head"><span>#</span><span>Joueur</span><span>Niv.</span><span>Points</span><span></span></div>
       <div id="members"></div>
     </div>
     <div class="view" id="ttab-chat">
@@ -2858,7 +2907,7 @@ body.in-battle #resources{z-index:36}
 </nav>
 
 <div id="clanFinder" aria-hidden="true">
-  <div class="cf-panel" role="dialog" aria-label="Rejoindre un clan">
+  <div class="cf-panel" role="dialog" aria-label="Rejoindre un clan"><button type="button" id="cfX" hidden aria-label="Fermer">✕</button>
     <div class="cf-head"><div><div class="cf-k" id="cfHello">BIENVENUE</div><div class="cf-t">REJOINDRE UN CLAN</div></div><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg></div>
     <div class="cf-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ico-line" cx="11" cy="11" r="6.5"/><path class="ico-line" d="M16 16l4.5 4.5"/></svg><input id="cfQ" placeholder="Rechercher un clan…" autocomplete="off" spellcheck="false" /></div>
     <div class="cf-filters">
@@ -8628,7 +8677,7 @@ function openChampResult(){
     '<p style="margin-bottom:6px"><b>Les 6 autres matchs de la journée</b> — le classement a bougé :</p>'+
     '<div class="result-list">'+others.map(function(r){return fixtureRow(r,false)}).join("")+"</div>";
   if(p.final){
-    html+="<p><b>Champion de la saison "+C.season+" : "+p.champion+"</b><br>"+CN()+" termine <b>"+p.place+(p.place===1?"er":"e")+" sur 14</b>. Récompense reçue : <b>+"+fmt(p.reward.money)+" argent · +"+p.reward.gold+" or</b>.<br>Bataille du jour terminée : la première bataille en direct de la nouvelle saison aura lieu <b>demain à 18h30</b> ; lance-la pour jouer tes cartes dès maintenant en préparation.</p>"+
+    html+="<p><b>Champion de la saison "+(p.season||C.season)+" : "+p.champion+"</b><br>"+CN()+" termine <b>"+p.place+(p.place===1?"er":"e")+" sur 14</b>. Récompense reçue : <b>+"+fmt(p.reward.money)+" argent · +"+p.reward.gold+" or</b>.<br>Bataille du jour terminée : la première bataille en direct de la nouvelle saison aura lieu <b>demain à 18h30</b> ; lance-la pour jouer tes cartes dès maintenant en préparation.</p>"+
       '<div class="modal-btns"><button class="btn red" id="champNewSeason">Nouvelle saison</button>'+
       '<button class="btn ghost" id="champFinalTable">Classement final</button></div>';
   }else{
@@ -9262,7 +9311,7 @@ function renderProfile(){
      '<button type="button" class="ph-avatar avatar-btn'+(S.avatarPhoto?" has-photo":"")+'" data-avatar-btn aria-label="Changer ton avatar : choisir une photo dans la galerie de ton téléphone" title="Changer ton avatar : photo de la galerie">'+(S.avatarPhoto?'<img class="avatar-photo" src="'+S.avatarPhoto+'" alt="Ton avatar" />':'<svg viewBox="0 0 120 90"><use href="#i-skull"/></svg>')+'</button>'+
      '<div><div class="ph-name">'+PN()+' '+natFlag()+'</div><div class="ph-team">'+CN()+'</div>'+
      '<div class="ph-meta">'+natFlag()+' '+natName()+'</div>'+
-     '<span class="goldpill">⭐ Niveau '+S.playerLevel+'</span><span class="goldpill">👑 Capitaine</span><br><button type="button" class="avatar-change-btn" data-avatar-btn>📷 Changer ma photo</button></div>'+
+     '<span class="goldpill">⭐ Niveau '+S.playerLevel+'</span><span class="goldpill">'+(netChief()===PN()?"👑 Chef de clan":"Membre du clan")+'</span><br><button type="button" class="avatar-change-btn" data-avatar-btn>📷 Changer ma photo</button></div>'+
    '</div></div>'+
    '<div class="seg" data-seg="prof"><button data-pane="stats">STATS</button><button data-pane="car">CARRIÈRE</button><button data-pane="sai">SAISONS</button></div>'+
    '<div class="seg-pane" data-pane="stats"><div class="statgrid">'+
@@ -9322,7 +9371,7 @@ function renderTeamRep(){
      '<div class="statbox"><svg viewBox="0 0 24 24"><use href="#i-trophy"/></svg><div class="sv">'+pts+'</div><div class="sl">Points de ligue</div></div>'+
      '<div class="statbox"><svg viewBox="0 0 24 24"><use href="#i-users"/></svg><div class="sv">22</div><div class="sl">Commandants</div></div>'+
    '</div>'+
-   '<div class="bot-notice"><span class="bn-title">🤖 COÉQUIPIERS BOT POUR LE MOMENT</span>Tes 21 coéquipiers sont des <b>bots</b> : ils seront <b>automatiquement remplacés</b> dès que de <b>vrais joueurs</b> rejoindront '+CN()+'. Invite des joueurs depuis l\'onglet <b>Amis</b> : +75 d\'énergie pour vous deux quand ton invité atteint le Niveau 10.</div>'+
+   '<div class="bot-notice"><span class="bn-title">🤖 COÉQUIPIERS BOT POUR LE MOMENT</span>Tes 21 coéquipiers sont des <b>bots</b> : ils seront <b>automatiquement remplacés</b> dès que de <b>vrais joueurs</b> rejoindront '+CN()+'.</div>'+
    '<div class="news-item">Une famille, un front : '+CN()+' ne recule jamais.<small>Devise de l\'équipe</small></div>';
 }
 function renderFriends(){
@@ -9421,7 +9470,7 @@ document.querySelectorAll("#teamTabs button").forEach(function(b){
 /* chat du clan : annonces */
 $("megaBtn").addEventListener("click",function(){
   $("megaBadge").style.display="none";
-  toast("📣 Annonces : bataille en direct à 18h30 · cartes jouables toute la journée · invite des joueurs dans Amis (+75 énergie).");
+  toast("📣 Annonces : bataille en direct à 18h30 · cartes jouables toute la journée.");
 });
 
 /* ---------------- timers ---------------- */
@@ -9629,10 +9678,10 @@ function renderClanHead(){
   box.innerHTML='<div class="clan-card">'+
     '<div class="cc-crest">'+crestSVG(TEAMS[0])+'</div>'+
     '<div class="cc-id"><div class="cc-k">CLAN · SAISON '+(S.champ?S.champ.season:1)+'</div><div class="cc-n">'+CN()+'</div>'+
-    '<div class="cc-s">Chef : <b>'+PN()+'</b> · Ligue Shadow War</div></div></div>'+
+    '<div class="cc-s">Chef : <b>'+esc(netChief())+'</b> · Ligue Shadow War</div></div></div>'+
     '<div class="clan-stats">'+
-      '<div><b>1</b><span>joueur</span></div>'+
-      '<div><b>21</b><span>recrues BOT</span></div>'+
+      '<div><b>'+netReal()+'</b><span>joueur'+(netReal()>1?'s':'')+'</span></div>'+
+      '<div><b>'+(22-netReal())+'</b><span>recrues BOT</span></div>'+
       '<div><b>'+place+'<sup>'+(place===1?'er':'e')+'</sup></b><span>en ligue</span></div>'+
       '<div><b>'+wins+'</b><span>trophée'+(wins>1?'s':'')+'</span></div>'+
     '</div>';
@@ -9813,7 +9862,7 @@ function renderFinder(){
       '<span class="cf-num">'+c.members+'<small>/'+c.max+'</small></span>'+
       '<span class="cf-num">'+c.trophies+'</span>'+
       '<span class="cf-num">'+fmt(c.power)+'</span>'+
-      '<button type="button" class="cf-join" '+(full?'disabled':'data-cf-join="'+i+'"')+'>'+(full?'COMPLET':'REJOINDRE')+'</button></div>';
+      '<button type="button" class="cf-join" '+(full?'disabled':'data-cf-join="'+(c.id||i)+'"')+'>'+(full?'COMPLET':'REJOINDRE')+'</button></div>';
   }).join(""):'<div class="cf-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-crest-ub"/></svg><b>AUCUN CLAN DISPONIBLE</b>'+
       '<span>'+(CF.free?'Aucun clan n\'a de place libre pour l\'instant : le monde vient d\'ouvrir. Crée le premier clan et invite tes amis !':'Aucun clan ne correspond à ta recherche.')+'</span></div>';
   $("cfGold").textContent="Tu as "+fmt(S.gold)+" or";
@@ -9856,7 +9905,7 @@ document.addEventListener("click",function(e){
     if(c.length<3){err.textContent="Nom du clan : 3 caractères minimum";$("csName").focus();return}
     if(c.toLowerCase().indexOf("clan ia")===0){err.textContent="Ce nom est réservé, choisis-en un autre.";return}
     if(S.gold<CLAN_COST){err.textContent="Il te faut "+CLAN_COST+" or pour créer un clan.";return}
-    err.textContent="";S.gold-=CLAN_COST;TEAMS[0].color=CF.color;S.clanColor=CF.color;
+    err.textContent="";if(netCreate(c))return;S.gold-=CLAN_COST;TEAMS[0].color=CF.color;S.clanColor=CF.color;
     if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
     finishJoin(c);
     news("Clan « "+c+" » créé pour "+CLAN_COST+" or. Tu en es le chef.");
@@ -9869,7 +9918,7 @@ document.addEventListener("input",function(e){
 });
 
 /* ---------- mise à jour automatique ---------- */
-var BUILD="20261223202516";
+var BUILD="20261223204949";
 function checkUpdate(){
   if(location.protocol.indexOf("http")!==0||!window.fetch)return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
@@ -10960,8 +11009,8 @@ function btRender(){
   var tot=T[0]+T[1],pb=tot?Math.max(6,Math.min(94,T[0]/tot*100)):50;$("btFillB").style.width=pb+"%";$("btFillR").style.width=(100-pb)+"%";
   [["A",B.A],["E",B.E]].forEach(function(x){for(var j=0;j<2;j++){var i=2*L+j,u=x[1][i],el=btTag(x[0],i);if(!el)continue;
     var ph=btPips(u.sh),q=el.querySelector(".bu-sh");if(q._h!==ph){q._h=ph;q.innerHTML=ph}el.querySelector(".bu-d").textContent=fmt(u.dmg);el.classList.toggle("tgt",x[0]==="E"&&i===B.target);if(u.me)el.querySelector(".bu-n").textContent=u.n}});
-  if(L){var ex=btTag("A",0);if(ex){var eh=btPips(S.shields),eq=ex.querySelector(".bu-sh");if(eq._h!==eh){eq._h=eh;eq.innerHTML=eh}ex.querySelector(".bu-d").textContent=fmt((B.help||{})[L]||0);ex.querySelector(".bu-n").textContent=PN()}}
-  var h=$("btHelp");h.hidden=L===0;if(L)$("btHelpTx").textContent="Tu soutiens la zone "+(zoOf(L)+1)+" · +"+fmt((B.help||{})[L]||0);
+  if(L){var ex=btTag("A",0);if(ex){var eh=btPips(S.shields),eq=ex.querySelector(".bu-sh");if(eq._h!==eh){eq._h=eh;eq.innerHTML=eh}ex.querySelector(".bu-d").textContent=fmt(btMy(B,L));ex.querySelector(".bu-n").textContent=PN()}}
+  var h=$("btHelp");h.hidden=L===0;if(L)$("btHelpTx").textContent="Tu soutiens la zone "+(zoOf(L)+1)+" · +"+fmt(btMy(B,L));
   var m=BT_MULTS[btMultIdx];$("btMultTxt").textContent="x"+m;$("btMultCost").textContent=m+" énergie";$("btAtk").classList.toggle("low",S.energy<m);
 }
 /* ---------- les 11 zones ---------- */
@@ -11045,13 +11094,13 @@ function btAttackScene(mult){
       scAt(440,function(){
         S.money+=cash;$("scAims").classList.add("gone");
         if(sides[i]){
-          if(live)t.sh=Math.max(0,t.sh-1);
+          if(live){t.sh=Math.max(0,t.sh-1);netShield(ti)}
           if(un)un.shield();SC.shake=.7;tone(1300,.25,"triangle",.06);tone(240,.3,"sawtooth",.05);if(navigator.vibrate)navigator.vibrate([30,30,30]);
           scText("BOUCLIER !",live?"Il est cassé, mais aucun point cette fois":"Aucun point sur un côté protégé");
           $("scRes").innerHTML='<svg viewBox="0 0 24 24"><use href="#i-money"/></svg><b>+'+fmtN(cash)+'</b><small>billets</small>';$("scRes").className="sc-res on money";
           fin(btAuto?1100:1700);return;
         }
-        S.hits=(S.hits||0)+1;scText("À DÉCOUVERT !","+"+fmtN(per)+" de possession par coup");SC.F.boom(SC.aim[0],SC.aim[1],1.2);SC.shake=.8;if(un)un.hit(1);try{boom()}catch(e){}
+        NET.ti=ti;S.hits=(S.hits||0)+1;scText("À DÉCOUVERT !","+"+fmtN(per)+" de possession par coup");SC.F.boom(SC.aim[0],SC.aim[1],1.2);SC.shake=.8;if(un)un.hit(1);try{boom()}catch(e){}
         $("scTap").className="sc-tapbox on";$("scRes").innerHTML='<b id="scTot">0</b><small>possession</small>';$("scRes").className="sc-res on";
         var ms=btAuto?2600:5000,bar=$("scTime");bar.style.transition="none";bar.style.transform="scaleX(1)";void bar.offsetWidth;bar.style.transition="transform "+ms+"ms linear";bar.style.transform="scaleX(0)";
         SC.tapOn=true;
@@ -11094,7 +11143,7 @@ function btGiftScene(mult){
         if(g==="money"){if(live)u.sh=Math.min(3,u.sh+1);if(us[k])us[k].shield();t2=u.n+" remet un bouclier"}
         else if(g==="energy"){u.bo=Date.now()+300000;t2=u.n+" attaque 2 fois plus pendant 5 min"}
         else{if(live){u.dmg+=amt.pts;B.blue+=amt.pts}t2="+"+fmtN(amt.pts)+" de possession pour "+(live?"sa zone":u.n+" (entraînement)")}
-        S.money+=cash;S.giftsSent++;eventTrack("gifts");sWin();if(navigator.vibrate)navigator.vibrate([30,30,60]);
+        if(live)netGive(al[k],g,mult);S.money+=cash;S.giftsSent++;eventTrack("gifts");sWin();if(navigator.vibrate)navigator.vibrate([30,30,60]);
         scText("CADEAU ENVOYÉ !",t2);$("scRes").innerHTML='<svg viewBox="0 0 24 24"><use href="#i-money"/></svg><b>+'+fmtN(cash)+'</b><small>billets de remerciement</small>';$("scRes").className="sc-res on money";
         btFeed("Cadeau envoyé à "+u.n,"good");
         scAt(btAuto?1100:1800,function(){scClose(function(){btGain("+"+fmt(cash),"i-money","merci de "+u.n,"gift");scDone()})});
@@ -11544,6 +11593,364 @@ function cityFrame(now){
   var wn=CV.th==="neige"?60:CV.th==="automne"?16:CV.th==="desert"?22:0;for(i=0;i<wn;i++){var a1=(i*.6180339)%1,b1=(i*.4142135)%1,sn=CV.th==="neige",sy=((b1+t*(sn?.055+.03*a1:.02+.02*a1))%1)*(CV.H+20)-10,sx=((a1+(sn?.02*Math.sin(t*.6+i):CV.th==="desert"?t*.05*(1+b1):t*.02+.02*Math.sin(t+i)))%1)*(CV.W+20)-10;
     x.globalAlpha=sn?.55+.4*b1:.6;x.fillStyle=sn?"#fff":CV.th==="automne"?["#d9772a","#e0a52e","#a8401c"][i%3]:"rgba(240,214,160,.55)";x.beginPath();if(CV.th==="automne")x.ellipse(sx,sy,3.2,1.6,t*1.4+i,0,7);else x.arc(sx,sy,sn?.7+1.3*a1:1.1,0,7);x.fill()}
   x.globalAlpha=1}
+
+/* =====================================================================
+   PASSE 24 : EN LIGNE
+   Compte, amis, clans, chat, championnat et bataille partagés par tous les joueurs.
+   Sans réseau, le jeu continue avec les recrues BOT et se remet à jour à la reconnexion.
+   ===================================================================== */
+var NET_URL=window.SW_NET||(location.hostname==="ludevelopp.github.io"?"wss://shadow-war.lumio-tv-66.workers.dev":"");
+var NET=(function(){var d={};try{d=JSON.parse(localStorage.getItem("sw_net")||"{}")||{}}catch(e){}
+  return{token:d.token||"",rev:d.rev||0,reg:d.reg||0,dv:d.dv||Math.random().toString(36).slice(2,10),on:false,me:null,clan:null,fr:{f:[],i:[],o:[]},clans:null,find:null,cfg:{},pend:[],seq:Date.now(),wait:{},tries:0,cold:!d.token}})();
+var FORIG=FIGHTERS.map(function(f){return{name:f.name,level:f.level}});
+function netKeep(){try{localStorage.setItem("sw_net",JSON.stringify({token:NET.token,rev:NET.rev,reg:NET.reg,dv:NET.dv}))}catch(e){}}
+function netSend(o){if(NET.ws&&NET.ws.readyState===1){NET.ws.send(JSON.stringify(o));return true}return false}
+function netIdent(){try{return JSON.parse(localStorage.getItem("sw_identity")||"null")}catch(e){return null}}
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return "&#"+c.charCodeAt(0)+";"})}
+function netAgo(ts){var m=Math.floor((Date.now()-ts)/6e4);return m<2?"à l'instant":m<60?"il y a "+m+" min":m<1440?"il y a "+Math.floor(m/60)+" h":"il y a "+Math.floor(m/1440)+" j"}
+/* ---------- liaison ---------- */
+function netOpen(){
+  if(!NET_URL||NET.dup||NET.ws&&NET.ws.readyState<2)return;clearTimeout(NET.rt);
+  var ws;try{ws=new WebSocket(NET_URL+"/ws")}catch(e){return}NET.ws=ws;NET.last=Date.now();
+  ws.onopen=function(){if(NET.ws!==ws)return;NET.open=true;netHello()};
+  ws.onmessage=function(e){if(NET.ws!==ws)return;NET.last=Date.now();if(e.data==="pong")return;var m;try{m=JSON.parse(e.data)}catch(x){return}try{(NETM[m.t]||function(){})(m)}catch(x){console.error(x)}};
+  ws.onclose=ws.onerror=function(){if(NET.ws!==ws)return;NET.ws=null;NET.open=false;var was=NET.on;NET.on=false;if(was)netUI();if(!NET.dup&&!NET.stop&&!document.hidden){NET.tries++;NET.rt=setTimeout(netOpen,Math.min(30000,1500*Math.pow(1.7,Math.min(NET.tries,8))))}};
+}
+function netHello(){
+  var n=S.entered?PN():NET.name;
+  if(NET.token)netSend({t:"hi",token:NET.token,rev:NET.rev,lv:S.entered?S.playerLevel:undefined});
+  else if(n)netSend({t:"hi",n:n,nat:S.nat,lv:S.playerLevel,ls:NET.ls});
+  else if(NET.then){var f=NET.then;NET.then=null;f()}
+}
+/* sans compte : parler au serveur avant de choisir un pseudo */
+function netPre(f){if(NET.open&&!NET.on)return f();NET.then=f;netOpen()}
+function netStart(name){if(name)NET.name=name;if(NET.open&&!NET.on)netHello();else netOpen()}
+function netAdopt(tok){NET.stop=true;S.entered=false;try{localStorage.removeItem("sw_save");localStorage.removeItem("sw_identity");localStorage.setItem("sw_net",JSON.stringify({token:tok,rev:0,reg:1,dv:NET.dv}))}catch(e){}location.replace(location.pathname)}
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden){netSave();netSend({t:"w"});return}
+  if(NET.ws&&NET.ws.readyState===1&&Date.now()-NET.last<20000&&NET.on)netWatch();
+  else if(S.entered||NET.token||NET.name){if(NET.ws){var w=NET.ws;NET.ws=null;try{w.close()}catch(e){}}NET.open=NET.on=false;netOpen()}
+  netLoginBack();
+});
+window.addEventListener("online",netOpen);
+window.addEventListener("pagehide",function(){netSave()});
+setInterval(function(){
+  if(!NET.ws||document.hidden)return;var q=Date.now()-NET.last;
+  if(q>65000){var w=NET.ws;w.onclose&&w.onclose();try{w.close()}catch(e){}return}
+  if(q>24000&&NET.ws.readyState===1)NET.ws.send("ping");
+},8000);
+function netWatch(){if(NET.on&&S.entered&&NET.clan&&!document.hidden)netSend({t:"w",on:1})}
+/* ---------- sauvegarde en ligne ---------- */
+function netBlob(){var o={};saveKeys().forEach(function(k){if(k!=="bt"&&k!=="avatarPhoto"&&S[k]!==undefined)o[k]=S[k]});return o}
+function netSave(force){if(!NET.on||!S.entered)return;var d=JSON.stringify({dv:NET.dv,s:netBlob()});if(d===NET.sv)return;if(netSend({t:"save",d:d}))NET.sv=d}
+setInterval(function(){if(!document.hidden)netSave()},90000);
+var _p24keys=saveKeys;saveKeys=function(){return _p24keys().concat(["netFin"])};
+setInterval(function(){if(!NET.on||!S.entered)return;
+  if(NET.lv!==S.playerLevel){NET.lv=S.playerLevel;netSend({t:"lv",lv:NET.lv})}
+  if(NET.b&&S.bt&&S.bt.net&&NET.sh!==S.shields){NET.sh=S.shields;NET.shT=Date.now()+2500;netSend({t:"sh",n:S.shields})}
+},1000);
+/* ---------- messages du serveur ---------- */
+var NETM={
+  "in":function(m){
+    NET.on=true;NET.tries=0;NET.me=m.me;NET.cfg=m.cfg||{};NET.lv=S.entered?S.playerLevel:m.me.lv;if(m.token){NET.token=m.token;NET.reg=0}NET.ls=null;netKeep();
+    var sv=null;if(m.save){try{sv=JSON.parse(m.save.d)}catch(e){}NET.rev=m.save.rev;netKeep();if(sv&&sv.dv===NET.dv&&localStorage.getItem("sw_save"))sv=null}
+    if(sv){try{localStorage.setItem("sw_save",JSON.stringify({v:1,s:sv.s}))}catch(e){}if(S.entered)loadGame()}
+    if(!netIdent()&&!S.entered&&!NET.name){ /* nouveau téléphone : le compte est retrouvé */
+      try{localStorage.setItem("sw_identity",JSON.stringify({p:m.me.name,c:m.clan?m.clan.name:"Sans clan",n:m.me.nat,col:m.clan?m.clan.color:"#19b6ff"}))}catch(e){}NET.stop=true;location.replace(location.pathname);return}
+    NET.fr=m.fr;netChat(m.chat);
+    if(m.clan)netClan(m.clan,m.champ);
+    if(S.entered)netEnter();
+    netGot(m.gifts);netFinish();netUI();if(NET.join||$("clanFinder").classList.contains("open"))netClans();
+  },
+  notoken:function(){NET.token="";NET.reg=0;netKeep();netHello()},
+  st:function(m){if(m.chat)netChat(m.chat);if(!m.clan){NET.clan=null;NET.b=null;netClan(null);if(S.entered&&!NET.leaving)netFinder(true);netUI();return}
+    var j=NET.join;NET.join=null;clearTimeout(NET.jt);netClan(m.clan,m.champ,!!j);if(j)j(m.clan);if(S.entered)netWatch();netUI()},
+  ch:function(m){NET.ch=m.champ;netChamp(m.champ)},
+  clan:function(m){netClan(m.clan);netUI()},
+  clans:function(m){NET.clans=m.r;if($("clanFinder").classList.contains("open"))renderFinder();if(NET.rank)NET.rank()},
+  cerr:function(m){NET.join=null;clearTimeout(NET.jt);var e=$("csErr");if($("cfSheet").classList.contains("open"))e.textContent=m.m;else toast(m.m);netClans()},
+  err:function(m){toast(m.m)},
+  on:function(m){[NET.fr.f,NET.fr.i,NET.fr.o,NET.clan?NET.clan.m:[]].forEach(function(l){l.forEach(function(x){if(x.id===m.id){x.on=m.on;x.ts=Date.now()}})});FIGHTERS.forEach(function(f){if(f.pid===m.id){f.on=m.on;f.ts=Date.now()}});netUI()},
+  fr:function(m){NET.fr={f:m.f,i:m.i,o:m.o};netUI()},
+  freq:function(m){toast(esc(m.n)+" veut être ton ami");news("Demande d'ami de "+esc(m.n)+".")},
+  fnew:function(m){toast(esc(m.n)+" est maintenant ton ami !");news(esc(m.n)+" est maintenant ton ami.")},
+  find:function(m){if(m.q===(NET.q||"")){NET.find=m.r;netUI()}},
+  gift:function(m){if(m.ok){S.gold-=2;S.giftsSent++;toast("Cadeau envoyé (−2 or)");render()}else toast(m.m||"Tu lui as déjà fait un cadeau aujourd'hui.")},
+  got:function(m){netGot(m.g)},
+  rev:function(m){NET.rev=m.rev;netKeep()},
+  msg:function(m){netMsg(m);var v=S.teamTab==="chat"&&$("panel-team").classList.contains("on");if(v)chatSeen();else if(m.p&&m.p!==NET.me.id){S.chatUnread++;var b=$("chatBadge");if(b){b.hidden=false;b.textContent=Math.min(99,S.chatUnread)}}},
+  kick:function(){toast("Le chef t'a retiré du clan.")},
+  inv:function(m){if(m.c)netAsk("INVITATION",esc(m.n)+" t'invite dans son clan « "+esc(m.c.n)+" ».","Rejoindre",function(){netJoin(m.c.id)});else toast(m.ok?"Invitation envoyée":"Ce joueur n'est pas en ligne pour l'instant.")},
+  helped:function(m){var t=esc(m.n)+" t'envoie ";if(m.k==="money"){S.shields=Math.min(3,S.shields+1);NET.sh=S.shields;t+="un bouclier !"}else if(m.k==="energy"){var k=btTodayKey();if(!S.helpE||S.helpE.k!==k)S.helpE={k:k,n:0};if(S.helpE.n>=5)return;S.helpE.n++;addEnergy(10);t+="+10 énergie !"}else t+="+"+fmt(m.v)+" de possession !";toast(t);render()},
+  login:function(m){try{localStorage.setItem("sw_login",JSON.stringify({s:m.s,t:Date.now()}))}catch(e){}location.href=m.url},
+  lfin:function(m){if(m.ok){localStorage.removeItem("sw_login");netSheet();if(m.fresh){NET.ls=NET.fin.s;NET.fin=null;toast("Connexion réussie : choisis ton pseudo.")}else{NET.fin=null;NET.me=m.me;toast("Compte relié : ta progression est protégée.");netUI()}}
+    else if(m.bad&&$("nsCode"))$("nsErr").textContent="Code incorrect";else{localStorage.removeItem("sw_login");NET.fin=null;netSheet();toast(m.m||"Connexion expirée, réessaie.")}},
+  tok:function(m){localStorage.removeItem("sw_login");netAdopt(m.token)},
+  redeem:function(){var e=$("nsErr");if(e)e.textContent="Code inconnu ou expiré"},
+  xfer:function(m){netSheet('<h3>CHANGER DE TÉLÉPHONE</h3><p>Sur l\'autre téléphone, touche <b>J\'ai déjà un compte</b> et entre ce code.</p><div class="ns-code">'+m.c.slice(0,4)+" "+m.c.slice(4)+'</div><p class="ns-s">Valable 10 minutes, une seule fois.</p><button class="btn" data-ns-x>Fermer</button>')},
+  gone:function(){NET.stop=true;S.entered=false;["sw_net","sw_save","sw_identity","sw_login"].forEach(function(k){localStorage.removeItem(k)});location.replace(location.pathname)},
+  dup:function(){NET.dup=true;NET.on=false;netUI();netSheet('<h3>COMPTE OUVERT AILLEURS</h3><p>Ton compte vient d\'être ouvert sur un autre appareil.</p><button class="btn" id="nsHere">Jouer ici</button>');$("nsHere").onclick=function(){location.reload()}},
+  bt:netBt,tk:netTk
+};
+function netGot(g){if(!g||!g.length)return;addEnergy(10*g.length);pop("res-energy");toast(g.map(esc).join(", ")+(g.length>1?" t'envoient +":" t'envoie +")+10*g.length+" énergie !");news("Cadeau reçu de "+g.map(esc).join(", ")+" : +"+10*g.length+" énergie.");render()}
+/* après l'entrée dans le jeu : rattacher son clan local, sinon en choisir un */
+function netEnter(){
+  var inv=localStorage.getItem("sw_ami");if(inv){localStorage.removeItem("sw_ami");if(inv!==NET.me.code){netSend({t:"fadd",code:inv});toast("Demande d'ami envoyée !")}}
+  if(NET.clan){if(!NET.reg){NET.reg=1;netKeep()}netWatch();return}
+  var c=netIdent();
+  if(!NET.reg&&c&&c.c&&c.c!=="Sans clan"){NET.reg=1;netKeep();NET.join=function(k){if(k.name!==c.c)toast("Ton clan s'appelle maintenant « "+k.name+" » : ce nom était déjà pris.")};netSend({t:"cnew",name:c.c,color:TEAMS[0].color,auto:1})}
+  else netFinder(true);
+}
+var _p24enter=gameEntered;gameEntered=function(isNew){_p24enter(isNew);if(NET.on){if(NET.clan&&NET.ch)netClan(NET.clan,NET.ch);netEnter();netFinish()}else netOpen()};
+/* ---------- clan ---------- */
+function netClan(c,ch,joined){
+  NET.clan=c;if(ch)NET.ch=ch;
+  if(c){NET.reg=1;netKeep();
+    TEAMS[0].name=c.name;TEAMS[0].short=c.name.toUpperCase();TEAMS[0].ini=c.ini;TEAMS[0].color=S.clanColor=c.color;
+    if(S.entered)try{localStorage.setItem("sw_identity",JSON.stringify({p:PN(),c:c.name,n:S.nat,col:c.color}))}catch(e){}}
+  var o=c?c.m.filter(function(x){return x.id!==NET.me.id}):[];
+  FIGHTERS.forEach(function(f,i){if(!i)return;var m=o[i-1];if(m){f.name=m.n;f.level=m.lv;f.real=true;f.pid=m.id;f.on=m.on;f.ts=m.ts;f.nat=m.nat}else{f.name=FORIG[i].name;f.level=FORIG[i].level;f.real=false;f.pid=0}});
+  linesCache="";if(ch)netChamp(ch,joined);applyNames();
+}
+var _p24unit=btUnit;btUnit=function(f,me){var u=_p24unit(f,me);if(f.real&&!me)u.real=true;return u};
+function netClans(){netSend({t:"clans",q:CF.q||""})}
+function netJoin(id){if(!NET.on)return toast("Pas de connexion au serveur.");NET.join=function(c){netEntered(c,false)};clearTimeout(NET.jt);NET.jt=setTimeout(function(){NET.join=null},8000);netSend({t:"cjoin",id:id})}
+function netCreate(name){ /* vrai si le serveur s'en charge */
+  if(!NET.on)return false;NET.join=function(c){S.gold-=CLAN_COST;netEntered(c,true)};clearTimeout(NET.jt);NET.jt=setTimeout(function(){NET.join=null;$("csErr").textContent="Le serveur ne répond pas, réessaie."},8000);
+  netSend({t:"cnew",name:name,color:CF.color});return true;
+}
+function netEntered(c,made){
+  $("cfSheet").classList.remove("open");
+  if(!S.entered){finishJoin(c.name);netClan(NET.clan,NET.ch,true)}
+  else{var f=$("clanFinder");f.classList.remove("open");f.setAttribute("aria-hidden","true");toast((made?"Clan créé : ":"Bienvenue chez ")+c.name)}
+  news(made?"Clan « "+c.name+" » créé pour "+CLAN_COST+" or. Tu en es le chef.":"Tu as rejoint le clan « "+c.name+" ».");render();renderHome();
+}
+function netFinder(must){CF.pseudo=PN();CF.q="";$("cfQ").value="";openFinder(PN());$("cfHello").textContent=PN().toUpperCase()+" · "+natName().toUpperCase();$("cfX").hidden=!!must;netClans()}
+var _p24finder=openFinder;openFinder=function(p){_p24finder(p);$("cfX").hidden=true;if(!S.entered)netStart(p);else netClans()};
+var _p24dir=clanDirectory;clanDirectory=function(){
+  if(!NET.clans)return NET_URL?[]:_p24dir();
+  return NET.clans.map(function(c){return{id:c.id,name:c.name,ini:clanIni(c.name),color:c.color,icon:"i-skull",members:c.m,max:22,trophies:c.wins,power:c.lv,level:Math.max(1,Math.round(c.lv/c.m)),nat:c.nat}}).filter(function(c){return !NET.clan||c.id!==NET.clan.id})};
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-cf-join],#cfX");if(!t)return;
+  if(t.id==="cfX"){$("clanFinder").classList.remove("open");$("clanFinder").setAttribute("aria-hidden","true");return}
+  if(NET.on){e.stopPropagation();netJoin(+t.getAttribute("data-cf-join"))}},true);
+document.addEventListener("input",function(e){if(e.target.id==="cfQ"){clearTimeout(NET.ct);NET.ct=setTimeout(netClans,350)}});
+/* membres */
+function netReal(){return NET.clan?NET.clan.m.length:1}
+function netChief(){var c=NET.clan,m=c&&c.m.filter(function(x){return x.id===c.chief})[0];return m?m.n:PN()}
+function netFlag(n){return '<span class="nf">'+flagOf(/^[a-z]{2}$/.test(n)?n:"fr")+'</span>'}
+var _p24members=renderMembers;renderMembers=function(){
+  var sub=document.querySelector("#ttab-effectif .sub"),c=NET.clan,real=c?c.m.length:1;
+  if(sub)sub.textContent=real+" joueur"+(real>1?"s":"")+" · "+(22-real)+" recrue"+(22-real>1?"s":"")+" BOT";
+  var chief=c&&c.chief===NET.me.id,B=S.bt,pts={};if(B)B.A.forEach(function(u){if(u.pid)pts[u.pid]=u.dmg});
+  var L=FIGHTERS.slice().sort(function(a,b){return (b.me||b.real?1:0)-(a.me||a.real?1:0)||(b.me?S.playerLevel:b.level)-(a.me?S.playerLevel:a.level)||a.num-b.num});
+  $("members").innerHTML=L.map(function(f,i){var r=f.me||f.real,ch=c&&(f.me?chief:c.chief===f.pid);
+    return '<div class="eff-row'+(f.me?" me":r?"":" bot")+'"'+(f.real?' data-mb="'+f.pid+'"':"")+'><span class="eff-pos">'+(i+1)+'</span><span class="eff-name">'+(f.me&&S.avatarPhoto?'<span class="f-num has-photo"><img src="'+S.avatarPhoto+'" alt="Ton avatar"></span>':'<span class="f-num">'+(r?esc(f.me?PN():f.name).slice(0,2).toUpperCase():f.num)+'</span>')+
+      '<span class="nm">'+(ch?'<svg class="nm-c" viewBox="0 0 24 24" aria-label="Chef"><use href="#i-star"/></svg>':"")+esc(f.me?PN():f.name)+(r?"":' <span class="bot-badge">BOT</span>')+'<small'+(f.me?NET.on?' class="on"':"":f.on?' class="on"':"")+'>'+(f.me?NET.on?"En ligne":"Hors ligne":r?f.on?"En ligne":"Vu "+netAgo(f.ts):f.vehicle)+'</small></span></span>'+
+      '<span class="eff-lvl">'+(f.me?S.playerLevel:f.level)+'</span><span class="eff-poss">'+(r?fmt(f.me?B?B.A[0].dmg:0:pts[f.pid]||0):"")+'</span>'+(f.real?'<button class="gift-mini" data-gf="'+f.pid+'" aria-label="Offrir 10 énergie à '+esc(f.name)+' pour 2 or"><svg viewBox="0 0 24 24"><use href="#i-gift"/></svg></button>':"<span></span>")+'</div>'}).join("")+
+    (NET_URL?'<div class="mb-foot"><button class="btn" id="mbInv">Inviter des joueurs</button><button class="btn ghost" id="mbChg">Changer de clan</button></div>':"");
+  if($("mbInv")){$("mbInv").onclick=netShare;$("mbChg").onclick=function(){if(!NET.on)return toast("Pas de connexion au serveur.");netFinder(false)}}
+};
+document.addEventListener("click",function(e){var q=function(s){return e.target.closest&&e.target.closest(s)},t;
+  if(t=q("[data-gf]")){e.stopPropagation();if(!NET.on)return toast("Pas de connexion au serveur.");if(S.gold<2)return toast("Il faut 2 or pour offrir un cadeau.");netSend({t:"gift",id:+t.dataset.gf});return}
+  if(t=q("[data-fa]")){t.disabled=true;netSend({t:"fadd",id:+t.dataset.fa});return}
+  if(t=q("[data-fd]")){t.disabled=true;netSend({t:"fdel",id:+t.dataset.fd});return}
+  if(t=q("[data-fc]")){netCard(+t.dataset.fc);return}
+  if(t=q("[data-mb]")){netMember(+t.dataset.mb);return}
+  if(q("[data-ns-x]")){netSheet();return}
+});
+function netAsk(h,p,ok,f,bad){netSheet('<h3>'+h+'</h3><p>'+p+'</p><button class="btn'+(bad?" red":"")+'" id="nsOk">'+ok+'</button><button class="btn ghost" data-ns-x>Annuler</button>');$("nsOk").onclick=function(){netSheet();f()}}
+function netHas(id){return NET.fr.f.concat(NET.fr.o).some(function(x){return x.id===id})}
+function netMember(id){var m=NET.clan&&NET.clan.m.filter(function(x){return x.id===id})[0];if(!m)return;
+  netSheet('<h3>'+esc(m.n)+'</h3><p>'+netFlag(m.nat)+' Niveau '+m.lv+' · '+(m.on?"en ligne":"vu "+netAgo(m.ts))+'</p>'+(netHas(id)?"":'<button class="btn" data-fa="'+id+'" data-ns-x2>Ajouter en ami</button>')+(NET.clan.chief===NET.me.id?'<button class="btn red" id="nsKick">Retirer du clan</button>':"")+'<button class="btn ghost" data-ns-x>Fermer</button>');
+  var k=$("nsKick");if(k)k.onclick=function(){netAsk("RETIRER "+esc(m.n).toUpperCase()+" ?","Ce joueur devra choisir un autre clan.","Retirer du clan",function(){netSend({t:"ckick",id:id})},1)};
+  var a=$("netSheet").querySelector("[data-ns-x2]");if(a)a.addEventListener("click",function(){setTimeout(netSheet,0);toast("Demande d'ami envoyée !")})}
+function netCard(id){var f=NET.fr.f.filter(function(x){return x.id===id})[0];if(!f)return;
+  netSheet('<h3>'+esc(f.n)+'</h3><p>'+netFlag(f.nat)+' Niveau '+f.lv+(f.c?" · "+esc(f.c):"")+'<br>'+(f.on?"En ligne":"Vu "+netAgo(f.ts))+'</p>'+
+    (NET.clan&&f.ci!==NET.clan.id?'<button class="btn" id="nsInv">Inviter dans mon clan</button>'+(f.ci?'<button class="btn ghost" id="nsJoin">Rejoindre son clan</button>':""):"")+'<button class="btn ghost" id="nsDel">Retirer de mes amis</button><button class="btn ghost" data-ns-x>Fermer</button>');
+  if($("nsInv"))$("nsInv").onclick=function(){netSend({t:"inv",id:id});netSheet()};
+  if($("nsJoin"))$("nsJoin").onclick=function(){netAsk("CHANGER DE CLAN ?","Tu quittes « "+esc(CN())+" » pour « "+esc(f.c)+" ».","Rejoindre",function(){netJoin(f.ci)})};
+  $("nsDel").onclick=function(){netAsk("RETIRER "+esc(f.n).toUpperCase()+" ?","Vous ne serez plus amis.","Retirer",function(){netSend({t:"fdel",id:id})},1)}}
+/* ---------- chat du clan ---------- */
+function netMsg(m){var l=$("chatlog"),d=document.createElement("div"),mine=NET.me&&m.p===NET.me.id,low=l.scrollHeight-l.scrollTop-l.clientHeight<80;d.className="msg"+(m.p?mine?" mine":"":" sys");
+  var h=new Date(m.ts),t=("0"+h.getHours()).slice(-2)+":"+("0"+h.getMinutes()).slice(-2);d.innerHTML=(m.p?"<b>"+esc(m.n)+"<i>"+t+"</i></b>":"")+esc(m.m);l.appendChild(d);while(l.children.length>90)l.removeChild(l.firstChild);if(low||mine)l.scrollTop=l.scrollHeight}
+function netChat(a){$("chatlog").innerHTML="";(a||[]).forEach(netMsg);var l=$("chatlog");l.scrollTop=l.scrollHeight}
+document.addEventListener("submit",function(e){if(e.target.id!=="chatform"||!NET_URL)return;e.preventDefault();e.stopPropagation();
+  var i=$("chatinput"),v=i.value.trim();if(!v)return;if(!NET.on||!NET.clan)return toast("Pas de connexion au serveur.");if(netSend({t:"chat",m:v}))i.value=""},true);
+/* ---------- amis ---------- */
+function netShare(){
+  if(!NET.me)return toast("Pas de connexion au serveur.");
+  var u="https://ludevelopp.github.io/Shadow-War/?ami="+NET.me.code,tx="Rejoins-moi sur Shadow War ! Mon code d'ami : "+NET.me.code;
+  if(navigator.share)navigator.share({title:"Shadow War",text:tx,url:u}).catch(function(){});
+  else if(navigator.clipboard)navigator.clipboard.writeText(tx+" "+u).then(function(){toast("Invitation copiée")},function(){toast("Ton code : "+NET.me.code)});
+  else toast("Ton code : "+NET.me.code);
+}
+function netRow(x,btn,tap){return '<div class="row fr"><span class="fr-av'+(x.on?" on":"")+'">'+esc(x.n).slice(0,2).toUpperCase()+'</span><div class="grow"'+(tap?' data-fc="'+x.id+'" role="button" tabindex="0"':"")+'><div class="t">'+esc(x.n)+' '+netFlag(x.nat)+'</div><div class="d"><svg viewBox="0 0 24 24" aria-label="Niveau"><use href="#i-star"/></svg>'+x.lv+(x.c?" · "+esc(x.c):"")+(tap?" · "+(x.on?"<em>en ligne</em>":netAgo(x.ts)):"")+'</div></div>'+btn+'</div>'}
+function netEmpty(ic,h,p){return '<div class="empty-box"><div class="eb-ico"><svg viewBox="0 0 24 24"><use href="#'+ic+'"/></svg></div><h3>'+h+'</h3><p>'+p+'</p></div>'}
+var _p24friends=renderFriends;renderFriends=function(){
+  if(!NET_URL)return _p24friends();
+  var box=$("friendsBox"),tab=S.friendsTab,F=NET.fr,h="";
+  if(!NET.me){box.innerHTML='<h2>Amis</h2>'+netEmpty("i-users","CONNEXION AU SERVEUR","Tes amis apparaîtront ici dès que la connexion sera établie.");return}
+  if(tab==="trouver"&&$("frQ")){h=netFound();if($("frList")._h!==h){$("frList")._h=h;$("frList").innerHTML=h}netTabs();return}
+  if(tab==="amis")h=F.f.length?F.f.slice().sort(function(a,b){return b.on-a.on||b.ts-a.ts}).map(function(x){return netRow(x,'<button class="fr-gift" data-gf="'+x.id+'"'+(x.g?" disabled":"")+' aria-label="Offrir 10 énergie pour 2 or"><svg viewBox="0 0 24 24"><use href="#i-gift"/></svg><small>'+(x.g?"OFFERT":"2 OR")+'</small></button>',1)}).join(""):netEmpty("i-users","PAS ENCORE D'AMIS","Partage ton code ou cherche un pseudo.");
+  else if(tab==="demandes")h=(F.i.length?F.i.map(function(x){return netRow(x,'<button class="btn" data-fa="'+x.id+'">Accepter</button><button class="fr-no" data-fd="'+x.id+'" aria-label="Refuser">✕</button>')}).join(""):"")+F.o.map(function(x){return netRow(x,'<button class="btn ghost" data-fd="'+x.id+'">Annuler</button>')}).join("")||netEmpty("i-bell","AUCUNE DEMANDE","Les demandes reçues et envoyées s'affichent ici.");
+  box.innerHTML='<h2>Amis</h2><div class="fr-code"><div><small>TON CODE D\'AMI</small><b>'+NET.me.code+'</b></div><button class="btn" id="frShare">Partager</button></div><div class="subtabs three" id="friendsTabs"></div>'+
+    (tab==="trouver"?'<input id="frQ" class="fr-q" placeholder="Pseudo ou code d\'ami" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="16"><div id="frList"></div>':h);
+  netTabs();$("frShare").onclick=netShare;
+  if(tab==="trouver"){NET.q="";NET.find=null;netSend({t:"find",q:""});$("frList").innerHTML=netFound();$("frQ").addEventListener("input",function(){clearTimeout(NET.ft);var v=this.value.trim();NET.ft=setTimeout(function(){NET.q=v;netSend({t:"find",q:v})},300)})}
+};
+function netTabs(){var t=S.friendsTab,n=NET.fr.i.length;$("friendsTabs").innerHTML=[["amis","AMIS"+(NET.fr.f.length?" · "+NET.fr.f.length:"")],["demandes","DEMANDES"+(n?'<i class="fr-n">'+n+'</i>':"")],["trouver","TROUVER"]].map(function(a){return '<button data-ftab="'+a[0]+'" class="'+(t===a[0]?"on":"")+'">'+a[1]+'</button>'}).join("");
+  $("friendsTabs").querySelectorAll("button").forEach(function(b){b.onclick=function(){if(S.friendsTab===b.dataset.ftab)return;S.friendsTab=b.dataset.ftab;$("friendsBox").innerHTML="";renderFriends()}})}
+function netFound(){var L=NET.find;if(!L)return "";if(!L.length)return netEmpty("i-user",NET.q?"AUCUN JOUEUR TROUVÉ":"PERSONNE D'AUTRE EN LIGNE",NET.q?"Vérifie le pseudo ou le code.":"Cherche un pseudo ou partage ton code.");
+  return (NET.q?"":'<div class="fr-h">EN LIGNE MAINTENANT</div>')+L.map(function(x){var f=NET.fr.f.some(function(y){return y.id===x.id}),o=NET.fr.o.some(function(y){return y.id===x.id});return netRow(x,f?'<span class="fr-ok">AMI</span>':o?'<span class="fr-ok">ENVOYÉE</span>':'<button class="btn" data-fa="'+x.id+'">Ajouter</button>')}).join("")}
+/* ---------- mise à jour de l'écran affiché ---------- */
+function netUI(){
+  var k=document.querySelector(".bt-on");if(k)k.lastChild.textContent=NET.clan?Math.max(1,NET.clan.m.filter(function(x){return x.on||x.id===NET.me.id}).length):1;
+  var on=function(p){return $("panel-"+p).classList.contains("on")},n=NET.fr.i.length,b=document.querySelector('#tabbar [data-tab="friends"]');
+  if(b){var d=b.querySelector(".fr-dot");if(!d){d=document.createElement("i");d.className="fr-dot";b.appendChild(d)}d.hidden=!n;d.textContent=n}
+  if(on("friends"))renderFriends();
+  if(on("team")){if(S.teamTab==="effectif")renderMembers();if(typeof renderClanHead==="function")renderClanHead()}
+  if(on("profile"))netAccount();
+}
+var _p24prof=renderProfile;renderProfile=function(){_p24prof();netAccount()};
+var NG='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22.5 12.3c0-.8-.1-1.5-.2-2.3H12v4.3h5.9a5 5 0 0 1-2.2 3.3v2.8h3.6c2.1-1.9 3.2-4.8 3.2-8.1z"/><path fill="#34A853" d="M12 23c2.9 0 5.4-1 7.3-2.6l-3.6-2.8a6.6 6.6 0 0 1-9.9-3.5H2.2v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 0 1 0-4.2V7.1H2.2a11 11 0 0 0 0 9.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3 .6 4.2 1.6l3.1-3.1A11 11 0 0 0 2.2 7.1l3.6 2.8A6.6 6.6 0 0 1 12 5.4z"/></svg>',
+  NA='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17 12.6c0-2.3 1.9-3.4 2-3.5a4.3 4.3 0 0 0-3.4-1.8c-1.4-.2-2.8.8-3.5.8s-1.8-.8-3-.8a4.5 4.5 0 0 0-3.8 2.3c-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7 2-1.1 2.8-2.2c.9-1.3 1.2-2.5 1.3-2.6-.1 0-2.5-1-2.5-3.8zM14.7 5.7A4 4 0 0 0 15.700 2.800a4.200 4.200 0 0 0-2.700 1.400 3.900 3.900 0 0 0-1 2.800 3.500 3.500 0 0 0 2.700-1.300z"/></svg>';
+function netProv(l){var c=NET.cfg,k=l||"";return (c.g?'<button type="button" class="np g" data-np="g"'+(k.indexOf("g")>=0?" disabled":"")+'>'+NG+(k.indexOf("g")>=0?"Relié à Google":"Continuer avec Google")+'</button>':"")+(c.a?'<button type="button" class="np a" data-np="a"'+(k.indexOf("a")>=0?" disabled":"")+'>'+NA+(k.indexOf("a")>=0?"Relié à Apple":"Continuer avec Apple")+'</button>':"")}
+function netAccount(){
+  var box=$("profileBox");if(!box||!NET_URL)return;var a=$("netAcc");if(!a){a=document.createElement("div");a.id="netAcc";box.appendChild(a)}
+  a.innerHTML='<h3>MON COMPTE</h3>'+(NET.me?'<div class="na-l"><span>Code d\'ami</span><b>'+NET.me.code+'</b></div><div class="na-l"><span>Serveur</span><b class="'+(NET.on?"on":"off")+'">'+(NET.on?"Connecté":"Reconnexion…")+'</b></div>'+netProv(NET.me.link)+'<button type="button" class="btn ghost" id="naX">Changer de téléphone</button><button type="button" class="na-del" id="naD">Supprimer mon compte</button>':'<div class="na-l"><span>Serveur</span><b class="off">Reconnexion…</b></div>');
+  if($("naX"))$("naX").onclick=function(){if(!netSend({t:"xfer"}))toast("Pas de connexion au serveur.")};
+  if($("naD"))$("naD").onclick=function(){netAsk("SUPPRIMER TON COMPTE ?","Ta progression, tes amis et tes achats sont effacés définitivement.","Supprimer pour toujours",function(){if(!netSend({t:"del"}))toast("Pas de connexion au serveur.")},1)};
+}
+/* ---------- fenêtre par-dessus tout ---------- */
+function netSheet(h){var d=$("netSheet");if(!d){d=document.createElement("div");d.id="netSheet";d.setAttribute("role","dialog");document.body.appendChild(d)}if(typeof h!=="string"){d.classList.remove("on");d.innerHTML="";return}d.innerHTML='<div class="ns-b">'+h+'</div>';d.classList.add("on")}
+/* ---------- Google / Apple, autre téléphone ---------- */
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-np],#spHave,#nsGo");if(!t)return;
+  if(t.dataset.np){t.disabled=true;var f=function(){netSend({t:"login",p:t.dataset.np})};NET.on?f():netPre(f);setTimeout(function(){t.disabled=false},4000);return}
+  if(t.id==="spHave"){netSheet('<h3>J\'AI DÉJÀ UN COMPTE</h3>'+netProv()+'<p>Entre le code affiché sur ton autre téléphone : <b>Profil</b>, puis <b>Changer de téléphone</b>.</p><input id="nsX" class="ns-in" maxlength="9" placeholder="XXXX XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="ns-err" id="nsErr"></div><button class="btn" id="nsGo">Retrouver mon compte</button><button class="btn ghost" data-ns-x>Retour</button>');return}
+  if(t.id==="nsGo"){if($("nsX")){var c=$("nsX").value.replace(/[^0-9a-z]/gi,"");if(c.length<8){$("nsErr").textContent="Le code fait 8 caractères";return}$("nsErr").textContent="";netPre(function(){netSend({t:"redeem",c:c})})}
+    else if($("nsCode")){var k=$("nsCode").value.replace(/\D/g,"");if(k.length!==6){$("nsErr").textContent="Le code fait 6 chiffres";return}$("nsErr").textContent="";NET.fin={s:NET.fin.s,c:k};netFinish()}}
+});
+function netLoginBack(){var l=null;try{l=JSON.parse(localStorage.getItem("sw_login")||"null")}catch(e){}if(!l)return;if(Date.now()-l.t>6e5){localStorage.removeItem("sw_login");return}
+  if(NET.fin&&NET.fin.c||$("nsCode"))return;NET.fin={s:l.s};
+  netSheet('<h3>TERMINER LA CONNEXION</h3><p>Entre le code à 6 chiffres affiché après ta connexion.</p><input id="nsCode" class="ns-in" inputmode="numeric" maxlength="7" placeholder="000 000" autocomplete="one-time-code"><div class="ns-err" id="nsErr"></div><button class="btn" id="nsGo">Valider</button><button class="btn ghost" id="nsNo">Annuler</button>');
+  $("nsNo").onclick=function(){localStorage.removeItem("sw_login");NET.fin=null;netSheet()}}
+function netFinish(){if(!NET.fin||!NET.fin.c)return;var f=function(){netSend({t:"lfin",s:NET.fin.s,c:NET.fin.c})};if(NET.on)f();else if(!NET.token)netPre(f)}
+(function(){
+  var h=location.hash,q=/[?&]ami=([0-9A-Za-z]{6})/.exec(location.search);
+  if(q){try{localStorage.setItem("sw_ami",q[1].toUpperCase())}catch(e){}}
+  if(q||h.indexOf("#login=")===0)history.replaceState(null,"",location.pathname);
+  if(h.indexOf("#login=")===0){var v=h.slice(7).split("."),l=null;try{l=JSON.parse(localStorage.getItem("sw_login")||"null")}catch(e){}
+    if(v.length!==2||!/^\d{6}$/.test(v[1])){localStorage.removeItem("sw_login");setTimeout(function(){toast("Connexion annulée.")},600)}
+    else if(l&&l.s===v[0]){NET.fin={s:v[0],c:v[1]};netFinish()}
+    else netSheet('<h3>CONNEXION RÉUSSIE</h3><p>Reviens dans Shadow War et entre ce code :</p><div class="ns-code">'+v[1].slice(0,3)+" "+v[1].slice(3)+'</div>')}
+  if(!NET_URL)return;
+  if(NET.token)netOpen();
+  var f=$("spForm");if(f&&!netIdent()){var b=document.createElement("div");b.className="sp-acc";b.innerHTML='<button type="button" class="sp-have" id="spHave">J\'ai déjà un compte</button>';f.appendChild(b);
+    fetch(NET_URL.replace(/^ws/,"http")+"/config").then(function(r){return r.json()}).then(function(c){if(!NET.on)NET.cfg=c;b.insertAdjacentHTML("afterbegin",netProv())}).catch(function(){})}
+})();
+/* ---------- classement des clans ---------- */
+var _p24rank=openGroupRankings;openGroupRankings=function(tab){
+  if(!NET.on)return _p24rank(tab);tab=tab==="mondial"?"mondial":"national";
+  openModal('<div class="grp-modal"><div class="grp-head"><span style="width:36px"></span><span class="grp-title">CLASSEMENT DES CLANS</span><button class="cmd-x" id="grpClose" aria-label="Fermer">✕</button></div><div class="subtabs grp2">'+[["national","NATIONAL"],["mondial","MONDIAL"]].map(function(a){return '<button data-gt="'+a[0]+'" class="'+(a[0]===tab?"on":"")+'">'+a[1]+'</button>'}).join("")+'</div><div class="ck-h"><span>#</span><span></span><span>Clan</span><span>Joueurs</span><span>Niveaux</span><span>Victoires</span></div><div id="ckL"></div></div>');
+  $("grpClose").onclick=function(){NET.rank=null;closeModal()};$("modal").querySelectorAll("[data-gt]").forEach(function(b){b.onclick=function(){openGroupRankings(b.dataset.gt)}});
+  NET.rank=function(){var l=$("ckL");if(!l){NET.rank=null;return}var L=(NET.clans||[]).filter(function(c){return tab==="mondial"||c.nat===S.nat}).sort(function(a,b){return b.wins-a.wins||b.lv-a.lv||a.id-b.id});
+    l.innerHTML=L.map(function(c,i){return '<div class="ck-r'+(NET.clan&&c.id===NET.clan.id?" me":"")+'"><b>'+(i+1)+'</b><span class="ck-c">'+crestSVG({name:c.name,ini:clanIni(c.name),color:c.color,icon:"i-skull"})+'</span><span class="ck-n">'+netFlag(c.nat)+' '+esc(c.name)+'</span><span>'+c.m+'/22</span><span>'+fmt(c.lv)+'</span><span>'+c.wins+'</span></div>'}).join("")||'<p class="grp-empty">Aucun clan pour le moment.</p>'};
+  NET.rank();netSend({t:"clans",q:""});
+};
+/* ---------- championnat ---------- */
+function netChamp(ch,joined){
+  var me=ch.me,id=function(s){return s===me?0:s<me?s+1:s},C=S.champ,nr=C.round!==ch.r||C.season!==ch.s,pv={};
+  if(nr&&C.season===ch.s)standings().forEach(function(r,i){pv[r.id]=i+1});else if(!nr)pv=C.prevPos||{};
+  ch.tm.forEach(function(t,s){var k=id(s);if(!k)return;TEAMS[k]={name:t.n,short:t.n.toUpperCase(),ini:t.i,color:t.c,icon:t.k,rating:t.r,cid:t.h}});TEAMS[0].rating=89;
+  if(C.season!==ch.s){setupEvent(ch.s);setupCup(ch.s)}
+  C.season=ch.s;C.round=ch.r;C.finished=false;C.matchOver=false;C.reward=null;C.prevPos=pv;
+  C.fixtures=ch.fx.map(function(p){return p.map(function(x){return[id(x[0]),id(x[1])]})});
+  ch.st.forEach(function(x,s){C.stats[id(s)]={j:x[0],v:x[1],n:x[2],d:x[3],pts:x[4],diff:x[5]}});
+  C.lastResults=ch.last&&ch.r>1?ch.last.map(function(x){var a=id(x[0]),b=id(x[1]);return{a:a,b:b,sa:x[2],sb:x[3],mine:!a||!b}}):null;
+  C.ubResults=ch.res.map(function(x){return{round:x[0],opp:id(x[1]),home:!!x[2],scoreFor:x[3],scoreAgainst:x[4],outcome:x[3]>x[4]?"win":x[3]<x[4]?"loss":"draw"}});
+  if(S.battleDayPlayed===btTodayKey())S.battleDayPlayed=null;
+  enemyName=oppTeam().short;
+  if(!S.entered)return;netFin(ch,id,joined);
+  updateVersusCrest();renderChamp();render();try{renderHome()}catch(e){}if($("panel-team").classList.contains("on"))renderTeamHistory();
+}
+/* résultat de minuit, le même pour tout le clan */
+function netFin(ch,id,joined){
+  var f=ch.fin,C=S.champ;if(S.netFin===undefined||joined){S.netFin=f?f.k:"";return}if(!f)return;if(S.netFin===f.k)return;S.netFin=f.k;
+  var o=f.f>f.g?"win":f.f<f.g?"loss":"draw",bonus=o==="win"?2000:o==="draw"?1000:0,ss=C.season;S.money+=bonus;if(o==="win")eventTrack("wins");
+  C.season=f.s;if(f.z){S.regions=S.regions||{};S.regions[regionOf(f.r)]={r:f.r,s:f.s,o:TEAMS[id(f.o)].short,sc:f.sec,z:f.z}}C.season=ss;
+  var p=C.pending={outcome:o,reason:o==="win"?"points":o==="loss"?"chrono":"nul",opp:id(f.o),home:!!f.h,round:f.r,season:f.s,scoreFor:f.f,scoreAgainst:f.g,blue:f.tot?f.tot[0]:0,red:f.tot?f.tot[1]:0,sec:f.sec,place:f.pl,pts:f.pts,bonus:bonus?"+"+fmt(bonus)+" argent":"",final:f.r>=26};
+  if(p.final){var rw=seasonReward(f.pl);S.money+=rw.money;S.gold+=rw.gold;p.reward=rw;p.champion=ch.prev?ch.prev.win:CN()}
+  news("Championnat, journée "+f.r+"/26 : "+(o==="win"?"victoire":o==="draw"?"match nul":"défaite")+" contre "+TEAMS[p.opp].name+" ("+f.sec[0]+" zones à "+f.sec[1]+").");
+  if(!C.lastResults)C.lastResults=[];if(eventQueue.indexOf("champResult")<0)eventQueue.push("champResult");
+  if(!$("overlay").classList.contains("on")&&!S.busy&&!SC.full)runEvents();
+}
+var _p24next=setupNextMatch;setupNextMatch=function(){if(!NET.on&&!S.champ.net)return _p24next();if(!NET.on&&S.champ.matchOver)return _p24next();S.champ.pending=null;updateVersusCrest();renderChamp();render();try{renderHome()}catch(e){}};
+var _p24season=startNewSeason;startNewSeason=function(){if(!NET.on)return _p24season();S.champ.pending=null;renderChamp();render();try{renderHome()}catch(e){}};
+/* ---------- bataille partagée ----------
+   Le serveur range 22 places par camp (2 par zone) ; ici, ma zone passe en premier et moi en tête. */
+function netC2S(side,i){var b=NET.b,j=i&1;if(side==="A"&&i<2&&b.mi&1)j^=1;return 2*b.zo[i>>1]+j}
+function netS2C(side,k){var b=NET.b,L=b.zo.indexOf(k>>1),j=k&1;if(side==="A"&&!L&&b.mi&1)j^=1;return 2*L+j}
+function netPend(l){var n=0;NET.pend.forEach(function(p){if(p.d&&p.l===l)n+=p.d});if(NET.q&&NET.q.l===l)n+=NET.q.d;return n}
+function netName(x,s){return x[0]?x[1]:(s?"Rival ":"Recrue ")+("0"+x[6]).slice(-2)}
+function netBt(m){
+  var U=m.u[m.s],mi=-1;U.forEach(function(x,i){if(x[0]===NET.me.id)mi=i});if(mi<0)return;
+  var zo=[mi>>1];for(var i=0;i<11;i++)if(i!==mi>>1)zo.push(i);NET.b={s:m.s,mi:mi,zo:zo,id:m.id};
+  NET.pend=NET.pend.filter(function(p){return p.b===m.id&&p.q>m.ack});
+  var B=S.bt,key=btTodayKey(),nw=!B||B.net!==m.id||B.mi!==mi||B.key!==key,sw=[];
+  if(nw){B={net:m.id,mi:mi,key:key,ep:.168,blue:0,red:0,A:[],E:[],target:null,feed:[],lastSim:Date.now(),wasLive:!!m.live,resolved:false,line:0,help:{},eh:{},my:{},zo:zo.slice()};if(NET.sh===undefined&&!m.live)NET.sh=-1}
+  ["A","E"].forEach(function(sd,q){var u=m.u[q?1-m.s:m.s];for(var c=0;c<22;c++){var x=u[netC2S(sd,c)],o=nw?{ic:x[3],veh:"",m:pick([1,1,1,2,2,5,5,10]),hit:0,me:!q&&!c}:B[sd][c];
+    if(!nw&&!o.me&&(o.pid||0)!==x[0])sw.push([sd,c,x[0]?netName(x,q)+(q?" arrive chez l'adversaire":" rejoint le champ de bataille"):""]);
+    o.pid=x[0];o.real=!!x[0]&&!o.me;if(nw||o.ic!==x[3]){o.ic=x[3];o.vk=vehFor(x[3],c+(q?1:0))}if(!o.me)o.n=netName(x,q);else{o.n=PN()}
+    B[sd][c]=o;netUnit(B,sd,c,x[4],x[5],x[2],nw)}});
+  S.bt=B;netHelpTot(B,m.h);
+  if(nw){if($("btE")&&!SC.full){btBuildField()}else RD.build=true}
+  else sw.forEach(function(w){netSwap(w[0],w[1],w[2])});
+  NET.pend.forEach(function(p){if(p.w!==NET.ws){p.w=NET.ws;netHitSend(p)}});
+  if($("btE"))btRender();try{if(nw&&$("view-home").classList.contains("on"))renderHome()}catch(e){}
+}
+function netUnit(B,sd,c,d,sh,lv,nw){var u=B[sd][c];if(!u.me){u.dmg=d;u.sh=sh;u.lv=lv;return}
+  u.dmg=d+netPend(NET.b.zo[0]);
+  if(nw&&!btLive()||NET.shT&&Date.now()<NET.shT)return;
+  /* un bouclier gagné ou perdu ici, pas encore envoyé, s'ajoute à la valeur du serveur */
+  var v=NET.sh>=0?Math.max(0,Math.min(3,sh+S.shields-NET.sh)):sh;NET.sh=sh;
+  if(v!==S.shields){if(v<S.shields)pop("res-shields");S.shields=v;render()}}
+function netHelpTot(B,h){var b=NET.b;for(var L=0;L<11;L++){B.help[L]=h[b.s][b.zo[L]]+(L?netPend(b.zo[L]):0);B.eh[L]=h[1-b.s][b.zo[L]]}B.blue=B.red=0;for(L=0;L<11;L++){var t=secTot(B,L);B.blue+=t[0];B.red+=t[1]}}
+function netTk(m){
+  var B=S.bt,b=NET.b;if(!b||!B||B.net!==b.id||SC.hold)return;
+  NET.pend=NET.pend.filter(function(p){return p.q>m.ack});
+  m.c.forEach(function(x){var sd=x[0]===b.s?"A":"E";netUnit(B,sd,netS2C(sd,x[1]),x[2],x[3],x[4])});netHelpTot(B,m.h);
+  if(!document.hidden)m.e.forEach(function(x,i){setTimeout(function(){if(S.bt===B)netShow(B,x)},i*70)});
+}
+/* un tir vu sur l'écran */
+function netShow(B,x){
+  var b=NET.b,sd=x[0]===b.s?"A":"E",ot=sd==="A"?"E":"A",ui=netS2C(sd,x[1]),ti=netS2C(ot,x[2]),u=B[sd][ui],t=B[ot][ti],blk=!!x[4],L=curLine();if(!u||!t||sd==="A"&&u.me)return;
+  if(t.me){btFeed(blk?u.n+" a cassé un de tes boucliers !":u.n+" te touche : +"+fmt(x[3])+" pour eux","bad");if(navigator.vibrate)navigator.vibrate(30)}
+  else if(ti>>1===L)btFeed(blk?u.n+" casse un bouclier de "+t.n:u.n+" marque "+fmt(x[3])+" de possession",sd==="A"?"good":"");
+  if(ti>>1===L)rdFight(sd,ui,ti,blk?"BOUCLIER":"+"+fmt(x[3]),blk);
+}
+/* une recrue laisse sa place à un vrai joueur (ou l'inverse), le match continue */
+function netSwap(sd,i,txt){
+  var B=S.bt,L=curLine(),W=$(sd==="E"?"btE":"btA");if(txt)btFeed(txt,sd==="A"?"good":"");if(!W||(i>>1)!==L||!W.children.length)return;
+  var el=btTag(sd,i),d=document.createElement("div");if(!el)return;d.innerHTML=btUnitHTML(B[sd][i],sd,i);var n=d.firstChild,k=sd+i,un=RD.U&&RD.U[k];
+  if(un&&RD.S&&RD.last){delete RD.U[k];el.replaceWith(n);un.leave();setTimeout(function(){if(S.bt===B&&curLine()===L&&!RD.build&&!RD.U[k])rdPut(sd,i,.2)},1500)}else el.replaceWith(n);
+}
+/* mes tirs : regroupés, renvoyés si la liaison coupe, jamais comptés deux fois */
+function netOnB(){return NET.b&&S.bt&&S.bt.net===NET.b.id}
+function netHitSend(p){netSend(p.k?{t:"hit",q:p.q,l:p.l,ti:p.ti,k:1}:{t:"hit",q:p.q,l:p.l,ti:p.ti,d:p.d})}
+function netPush(o){o.q=++NET.seq;o.b=NET.b.id;o.w=NET.ws;NET.pend.push(o);netHitSend(o)}
+function netFlush(){clearTimeout(NET.qt);NET.qt=0;var q=NET.q;NET.q=null;if(q)netPush(q)}
+var _p24score=btScore;btScore=function(n){
+  _p24score(n);if(!netOnB())return;var B=S.bt,L=curLine(),l=NET.b.zo[L],ti=netC2S("E",NET.ti===undefined||NET.ti>>1!==L?2*L:NET.ti);if(L)B.my[L]=(B.my[L]||0)+n;
+  if(NET.q&&(NET.q.l!==l||NET.q.ti!==ti))netFlush();if(NET.q)NET.q.d+=n;else NET.q={l:l,ti:ti,d:n};if(!NET.qt)NET.qt=setTimeout(netFlush,600)};
+function netShield(ti){if(netOnB())netPush({l:NET.b.zo[ti>>1],ti:netC2S("E",ti),k:1})}
+function netGive(i,k,m){if(netOnB())netSend({t:"help",i:netC2S("A",i),k:k==="pts"?"pts":k,m:m})}
+secTot=function(B,i){return[B.A[2*i].dmg+B.A[2*i+1].dmg+((B.help||{})[i]||0),B.E[2*i].dmg+B.E[2*i+1].dmg+((B.eh||{})[i]||0)]};
+function btMy(B,L){return B.net?(B.my||{})[L]||0:(B.help||{})[L]||0}
+var _p24sim=btSim;btSim=function(){
+  if(!NET.on||!netOnB())return _p24sim();ensureBattle();var B=S.bt;if(!B.net||!btLive())return;
+  if(!B.wasLive){B.wasLive=true;btFeed("La bataille est lancée : 11 zones, 2 contre 2 !","good");tone(330,.2,"sawtooth",.05)}B.lastSim=Date.now()};
+var _p24res=btResolve;btResolve=function(){if(S.bt&&S.bt.net||NET.on&&NET.clan){if(S.bt)S.bt.resolved=true;btAuto=false;return}_p24res()};
+var _p24catch=btCatchUp;btCatchUp=function(){if(S.bt&&S.bt.net){if(S.bt.key!==btTodayKey())S.bt=null;return}_p24catch()};
 
 /* ---------- emojis -> icônes dessinées ---------- */
 var EMO_MAP={"⭐": "i-star", "🏆": "i-trophy", "🚩": "i-flagred", "🎖": "i-medal", "🔴": "i-live", "⚡": "i-bolt", "🛡": "i-shield", "💵": "i-money", "🎁": "i-gift", "🪙": "i-coin", "⚔": "i-swords", "📷": "i-camera", "🎯": "i-target", "🔥": "i-fire", "⏳": "i-hourglass", "💰": "i-bag", "🛒": "i-cart", "🏠": "i-house", "✈": "i-plane", "🕡": "i-clock", "🕜": "i-clock", "👑": "i-crown", "✅": "i-check", "🤝": "i-handshake", "📣": "i-mega", "🔒": "i-lock", "🗺": "i-map", "🏁": "i-finish", "📅": "i-calendar", "📋": "i-clip", "⏭": "i-next", "🤖": "i-bot", "📨": "i-mail", "🔗": "i-link", "🎅": "i-santa", "🆘": "i-sos", "💪": "i-muscle", "🇫🇷": "f-fr", "🇷🇴": "f-ro", "🇮🇹": "f-it", "🇩🇪": "f-de", "🇷🇸": "f-rs", "🇪🇸": "f-es", "🇵🇱": "f-pl", "🇵🇹": "f-pt", "🇬🇷": "f-gr"};

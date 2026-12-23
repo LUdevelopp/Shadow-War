@@ -2257,6 +2257,18 @@ html,body{overflow-x:clip}
 @keyframes dyStamp{from{opacity:0;transform:scale(2.4)}}
 @media (max-height:620px){.dy-panel{gap:8px}.dy-grid{gap:7px}.dy-title{font-size:34px}.dy-sub{font-size:13px}.dy-go{height:50px;font-size:25px}.dy-day{font-size:16px;padding:4px 0 2px}.dy-amt b{font-size:22px}.dy-amt{padding-bottom:4px}.dy-ok{width:34px;height:34px;margin:-22px 0 0 -17px}.dy-ok svg{width:21px;height:21px}}
 @media (prefers-reduced-motion:reduce){#daily *{animation:none!important}}
+
+/* ===== PASSE 18 : fusion des cartes ===== */
+.bt-cards{position:relative}
+.bt-cards.fusing>.card{visibility:hidden}
+.bt-cards.fusing>.card *{visibility:hidden!important}
+.bt-fuse{position:absolute;inset:0;z-index:5;pointer-events:none;--fx:#ffd566}
+.bt-fuse.atk{--fx:#ff6a5e}.bt-fuse.money{--fx:#7ff0a8}.bt-fuse.energy{--fx:#5df0a4}.bt-fuse.shield{--fx:#7cc4ff}
+.bt-fuse .fuse-card{inset:auto;transform:none;visibility:visible;-webkit-backface-visibility:visible;backface-visibility:visible;animation:none;filter:none;will-change:transform}
+.bt-fuse .fuse-card::before{display:none}
+.fuse-flash{position:absolute;inset:0;z-index:4;background:#fff;opacity:0}
+.fuse-ring{position:absolute;z-index:0;width:130px;height:130px;border-radius:50%;border:5px solid var(--fx);background:radial-gradient(circle,rgba(255,255,255,.55),transparent 65%);box-shadow:0 0 26px var(--fx)}
+.fuse-spark{position:absolute;z-index:4;width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 10px 3px var(--fx)}
 </style>
 </head>
 <body>
@@ -2357,7 +2369,7 @@ html,body{overflow-x:clip}
     <div class="sp-note">Nationalité définitive · seul le Support pourra la changer</div>
   </form>
   <div class="sp-back" id="spBack"><div class="sb-hello" id="spHello"></div><button class="sp-play" id="spGo" type="button">JOUER</button></div>
-  <div class="sp-credit">création camsfury · v26.12.23-15h46</div>
+  <div class="sp-credit">création camsfury · v26.12.23-15h53</div>
 </div>
 <div id="app">
   <header id="resources" class="hud2">
@@ -2387,7 +2399,7 @@ html,body{overflow-x:clip}
       <span class="lb-go">Lignes ›</span>
     </button>
 
-      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.23-15h46</div>
+      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.23-15h53</div>
     </div>
     <div class="view" id="view-rebuild"><div class="subhead"><button class="backbtn" data-view="home" aria-label="Retour à l'accueil">‹</button><div><h2 class="sh-title">Reconstruction</h2><div class="sh-sub">1 étoile payée = +1 niveau ⭐</div></div></div>
       <section id="homeRebuild" aria-label="Reconstruction : gagne tes niveaux">
@@ -5736,7 +5748,7 @@ document.addEventListener("input",function(e){
 });
 
 /* ---------- mise à jour automatique ---------- */
-var BUILD="20261223154633";
+var BUILD="20261223155332";
 function checkUpdate(){
   if(location.protocol.indexOf("http")!==0||!window.fetch)return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
@@ -5915,7 +5927,7 @@ function btDraw(){
   S.energy-=mult;render();
   var types=btDrawTypes(),triple=types[0]===types[1]&&types[1]===types[2]?types[0]:null;
   var pair=!triple&&(types[0]===types[1]||types[0]===types[2])?types[0]:(!triple&&types[1]===types[2]?types[1]:null);
-  $("btCards").classList.remove("stack");var _g=$("btCounter");if(_g)_g.classList.remove("on","pop");btCardEls.forEach(function(c){c.classList.remove("flipped","shuffling");void c.offsetWidth;c.classList.add("shuffling")});
+  btFuseEnd();var _g=$("btCounter");if(_g)_g.classList.remove("on","pop");btCardEls.forEach(function(c){c.classList.remove("flipped","shuffling");void c.offsetWidth;c.classList.add("shuffling")});
   tone(220,.1,"sawtooth",.03);
   types.forEach(function(t,i){setTimeout(function(){btSetCard(i,t,!!triple);btCardEls[i].classList.add("flipped");sFlip();if(navigator.vibrate)navigator.vibrate(14)},140+i*190)});
   setTimeout(function(){btResult(triple,pair,mult)},760);
@@ -6278,8 +6290,8 @@ function btGain(val,icon,sub,cls){
   void g.offsetWidth;g.classList.add("pop");
 }
 function btResult(triple,pair,mult){
-  var B=S.bt,live=btLive(),done=function(){btBusy=false;render();btRender();if(btAuto)setTimeout(function(){if(btAuto)btDraw()},260)};
-  if(triple){S.passPoints+=20;eventTrack("triples");eventTrack(triple);setTimeout(function(){$("btCards").classList.add("stack")},120)}
+  var B=S.bt,live=btLive(),done=function(){render();btRender();var free=function(){btBusy=false;if(btAuto)setTimeout(function(){if(btAuto)btDraw()},260)};if(triple)setTimeout(free,btAuto?900:420);else free()};
+  if(triple){S.passPoints+=20;eventTrack("triples");eventTrack(triple);}
   if(triple==="attack"){
     var ti=B.target||0,t=B.E[ti],cash=Math.round(rnd(300,500)*mult);
     S.money+=cash;pop("res-money");
@@ -6458,6 +6470,65 @@ setInterval(function(){
   var vb=$("view-battle");if(vb&&vb.classList.contains("on"))return;
   openDaily(false);
 },3000);
+
+/* ---------- PASSE 18 : fusion des 3 cartes identiques ----------
+   Des copies plates des cartes (sans 3D) font l'animation : aucun risque de carte figée sur Safari. */
+var btFuseT=[];
+function btFuseEnd(){
+  (btFuseT||[]).forEach(clearTimeout);btFuseT=[];
+  var w=$("btCards");if(!w)return;
+  var L=w.querySelector(".bt-fuse");if(L)L.remove();
+  w.classList.remove("fusing","stack");
+}
+function btFuse(type,onHit){
+  btFuseEnd();
+  var w=$("btCards"),L=document.createElement("div"),els=[];
+  L.className="bt-fuse "+BT_CARDS[type].cls;
+  btCardEls.forEach(function(c,i){
+    var f=c.querySelector(".result").cloneNode(true);f.classList.add("fuse-card");
+    f.style.left=c.offsetLeft+"px";f.style.top=c.offsetTop+"px";f.style.width=c.offsetWidth+"px";f.style.height=c.offsetHeight+"px";
+    f.style.zIndex=[2,1,3][i];L.appendChild(f);els.push(f);
+  });
+  w.appendChild(L);w.classList.add("fusing");
+  var m=btCardEls[1],dx=[m.offsetLeft-btCardEls[0].offsetLeft,0,m.offsetLeft-btCardEls[2].offsetLeft];
+  var run=function(el,k,o){o.fill="both";if(el.animate)el.animate(k,o);else el.style.transform=k[k.length-1].transform||""};
+  var at=function(ms,fn){btFuseT.push(setTimeout(fn,ms))};
+  /* 1. les cartes s'écartent un peu puis foncent l'une sur l'autre */
+  els.forEach(function(f,i){
+    var r=(i-1)*6,back=i===1?0:(i-1)*7;
+    run(f,[{transform:"translate(0,0)",easing:"ease-out"},
+      {transform:"translate("+back+"px,-8px) rotate("+r+"deg)",offset:.38,easing:"cubic-bezier(.6,0,.9,.5)"},
+      {transform:"translate("+dx[i]+"px,0) rotate(0deg)"}],{duration:380});
+  });
+  /* 2. impact : une seule carte, éclat, gain */
+  at(380,function(){
+    els.forEach(function(f,i){
+      run(f,[{transform:"translate("+dx[i]+"px,0) scale(.94)",easing:"cubic-bezier(.2,.9,.3,1)"},
+        {transform:"translate("+dx[i]+"px,0) scale(1.17)",offset:.4,easing:"ease-in-out"},
+        {transform:"translate("+dx[i]+"px,0) scale(1.08)"}],{duration:360});
+      if(i<2)f.style.boxShadow="none";
+    });
+    var cx=m.offsetLeft+m.offsetWidth/2,cy=m.offsetTop+m.offsetHeight/2;
+    var add=function(c){var e=document.createElement("i");e.className=c;e.style.left=cx+"px";e.style.top=cy+"px";L.appendChild(e);return e};
+    run(add("fuse-ring"),[{transform:"translate(-50%,-50%) scale(.5)",opacity:1},{transform:"translate(-50%,-50%) scale(2.1)",opacity:0}],{duration:560,easing:"cubic-bezier(.15,.7,.3,1)"});
+    for(var k=0;k<14;k++){var a=k/14*Math.PI*2+Math.random()*.3,d=m.offsetWidth*(.85+Math.random()*.55);
+      run(add("fuse-spark"),[{transform:"translate(-50%,-50%) scale(1)",opacity:1},{transform:"translate(-50%,-50%) translate("+Math.cos(a)*d+"px,"+Math.sin(a)*d+"px) scale(.2)",opacity:0}],{duration:480+Math.random()*220,easing:"cubic-bezier(.1,.7,.3,1)"})}
+    var fl=document.createElement("i");fl.className="fuse-flash";els[2].appendChild(fl);run(fl,[{opacity:.95},{opacity:0}],{duration:320,easing:"ease-out"});
+    tone(90,.2,"sine",.09);if(navigator.vibrate)navigator.vibrate(35);
+    onHit();
+  });
+  /* 3. les cartes reprennent leur place */
+  at(1180,function(){els.forEach(function(f,i){
+    f.style.boxShadow="";
+    run(f,[{transform:"translate("+dx[i]+"px,0) scale(1.08)"},{transform:"translate(0,0) scale(1)"}],{duration:280,easing:"cubic-bezier(.3,1.25,.5,1)"})})});
+  at(1480,btFuseEnd);
+}
+var _p18res=btResult;
+btResult=function(triple,pair,mult){
+  if(!triple)return _p18res(triple,pair,mult);
+  /* on laisse la 3e carte finir de se retourner */
+  btFuseT.push(setTimeout(function(){btFuse(triple,function(){_p18res(triple,pair,mult)})},340));
+};
 /* ---------- emojis -> icônes dessinées ---------- */
 var EMO_MAP={"⭐": "i-star", "🏆": "i-trophy", "🚩": "i-flagred", "🎖": "i-medal", "🔴": "i-live", "⚡": "i-bolt", "🛡": "i-shield", "💵": "i-money", "🎁": "i-gift", "🪙": "i-coin", "⚔": "i-swords", "📷": "i-camera", "🎯": "i-target", "🔥": "i-fire", "⏳": "i-hourglass", "💰": "i-bag", "🛒": "i-cart", "🏠": "i-house", "✈": "i-plane", "🕡": "i-clock", "🕜": "i-clock", "👑": "i-crown", "✅": "i-check", "🤝": "i-handshake", "📣": "i-mega", "🔒": "i-lock", "🗺": "i-map", "🏁": "i-finish", "📅": "i-calendar", "📋": "i-clip", "⏭": "i-next", "🤖": "i-bot", "📨": "i-mail", "🔗": "i-link", "🎅": "i-santa", "🆘": "i-sos", "💪": "i-muscle", "🇫🇷": "f-fr", "🇷🇴": "f-ro", "🇮🇹": "f-it", "🇩🇪": "f-de", "🇷🇸": "f-rs", "🇪🇸": "f-es", "🇵🇱": "f-pl", "🇵🇹": "f-pt", "🇬🇷": "f-gr"};
 var EMO_RE=new RegExp("(🇫🇷|🇷🇴|🇮🇹|🇩🇪|🇷🇸|🇪🇸|🇵🇱|🇵🇹|🇬🇷|⭐|🏆|🚩|🎖|🔴|⚡|🛡|💵|🎁|🪙|⚔|📷|🎯|🔥|⏳|💰|🛒|🏠|✈|🕡|🕜|👑|✅|🤝|📣|🔒|🗺|🏁|📅|📋|⏭|🤖|📨|🔗|🎅|🆘|💪)\uFE0F?","g"),SVGNS="http://www.w3.org/2000/svg";

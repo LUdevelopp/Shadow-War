@@ -2542,9 +2542,6 @@ body.in-battle #resources{z-index:36}
 .cv-lb.in{animation:cvLb .45s cubic-bezier(.3,1.5,.5,1) backwards}@keyframes cvLb{from{scale:.3;opacity:0}}
 .cv-lb .s .new{animation:cvStar .7s .1s cubic-bezier(.3,1.7,.5,1) backwards}@keyframes cvStar{from{transform:scale(3.4) rotate(-70deg);opacity:0}}
 .cv-fly{position:absolute;z-index:8;width:54px;height:54px;margin:-27px 0 0 -27px;pointer-events:none;filter:drop-shadow(0 0 14px rgba(255,200,60,.95))}
-.cv-dmg{position:absolute;z-index:7;left:12px;top:10px;display:flex;align-items:center;gap:6px;padding:6px 13px 6px 9px;border-radius:99px;background:rgba(10,14,20,.88);border:1px solid rgba(255,120,90,.6);font-family:var(--fd);font-weight:600;font-size:18px;color:#ffd9cf;pointer-events:none;animation:cvDmg 2.2s ease-out both}
-.cv-dmg svg{width:20px;height:20px}
-@keyframes cvDmg{0%{opacity:0;transform:translateY(-14px)}12%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
 .cv-end{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;pointer-events:none;background:radial-gradient(75% 45% at 50% 50%,rgba(4,7,11,.85),rgba(4,7,11,.25) 75%,transparent);animation:fadeIn .3s}
 .cv-end b{font-family:var(--fd);font-weight:700;font-size:44px;line-height:.95;letter-spacing:.03em;text-align:center;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.6),0 0 26px rgba(255,190,60,.55);animation:cvEnd .6s cubic-bezier(.3,1.5,.5,1) backwards}
 @keyframes cvEnd{from{transform:scale(2.2);opacity:0}}
@@ -2661,7 +2658,7 @@ body.in-battle #resources{z-index:36}
     <div class="sp-note">Nationalité définitive · seul le Support pourra la changer</div>
   </form>
   <div class="sp-back" id="spBack"><div class="sb-hello" id="spHello"></div><button class="sp-play" id="spGo" type="button">JOUER</button></div>
-  <div class="sp-credit">création camsfury · v26.12.23-20h04</div>
+  <div class="sp-credit">création camsfury · v26.12.23-20h07</div>
 </div>
 <div id="app">
   <header id="resources" class="hud2">
@@ -2691,14 +2688,14 @@ body.in-battle #resources{z-index:36}
       <span class="lb-go">Lignes ›</span>
     </button>
 
-      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.23-20h04</div>
+      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.23-20h07</div>
     </div>
     <div class="view" id="view-rebuild" hidden></div>
     <div class="view" id="view-pass"><div class="subhead"><button class="backbtn" data-view="home" aria-label="Retour à l'accueil">‹</button><div><h2 class="sh-title">Commander Pass</h2><div class="sh-sub">Gratuit · 4,99 € · 9,99 €</div></div></div>
       <section id="homePass" aria-label="Pass Combat">
         <h3 class="home-head"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-medal"/></svg>Commander <span>Pass</span>
           <small>Gratuit · 4,99 € · 9,99 € — récompenses exclusives de fin de saison.</small></h3>
-        <p class="rb-sub">Points Pass : <b>+10</b> par tirage, <b>+20</b> si 3 cartes identiques, <b>+30</b> par étoile reconstruite.</p>
+        <p class="rb-sub">Points Pass : <b>+10</b> par tirage, <b>+20</b> si 3 cartes identiques.</p>
         <div id="passBox"></div>
       </section></div>
     <div class="view" id="view-match">
@@ -7007,7 +7004,7 @@ var EVENT_TIERS=[
   {pts:500,type:"money", amt:8000, icon:"💰", label:"8 000 argent"},
   {pts:720,type:"gold",  amt:30,   icon:"🏆", label:"+30 or · coffre de l'événement"}
 ];
-var EVENT_POINTS={draws:4,triples:10,wins:50,rebuild:30};
+var EVENT_POINTS={draws:4,triples:10,wins:50,rebuild:0};
 function setupEvent(season){
   var idx;
   do{idx=Math.floor(Math.random()*EVENTS.length)}while(EVENTS.length>1&&idx===S.lastEventIdx);
@@ -8147,7 +8144,7 @@ function openRules(){
     "<p>Cartes non identiques (2/3 ou 3 différentes) : <b>petit gain seulement</b>, affiché à l'écran — pas d'attaque, pas de possession, pas d'énergie, pas de cadeau, pas de bouclier.</p>"+
     "<p><b>🔥 Reconstruction — tes niveaux ⭐ :</b> sur l'<b>Accueil</b> (et dans <b>Équipe › Reconstruction</b>), 3 bâtiments en feu avec prix en argent et 3 étoiles chacun. Étiquette <b>bleue</b> = tu peux payer, grise = pas assez d'argent. <b>1 étoile payée = niveau ⭐ +1</b>, en haut à gauche et à côté de ton véhicule. C'est le <b>seul</b> moyen de gagner des niveaux : ni l'attaque, ni les cartes, ni le Pass Combat ne font monter ton niveau.</p>"+
     "<p><b>🛒 Boutique d'or :</b> en haut de l'Accueil, achète des packs d'or avec ton argent du jeu pour le Pass Premium et les cadeaux.</p>"+
-    "<p><b>🎖️ Commander Pass :</b> sur l'Accueil, jour x/28, onglets Récompenses/Classements, paliers verticaux et coches vertes ✓. <b>3 versions : gratuite (0 €), Commandant 4,99 € et Commandant Max 9,99 €</b> avec plus de récompenses (piste Max dorée + coffre exclusif valable jusqu'à la fin de la saison, bouton AVANTAGES). Déblocage simulé dans le jeu, aucun vrai prélèvement. Points Pass : +10 par tirage, +20 bonus si 3 identiques, +30 par étoile de reconstruction.</p>"+
+    "<p><b>🎖️ Commander Pass :</b> sur l'Accueil, jour x/28, onglets Récompenses/Classements, paliers verticaux et coches vertes ✓. <b>3 versions : gratuite (0 €), Commandant 4,99 € et Commandant Max 9,99 €</b> avec plus de récompenses (piste Max dorée + coffre exclusif valable jusqu'à la fin de la saison, bouton AVANTAGES). Déblocage simulé dans le jeu, aucun vrai prélèvement. Points Pass : +10 par tirage, +20 bonus si 3 identiques.</p>"+
     "<p><b>🏆 Classement des groupes :</b> tuile Classements sur l'Accueil — podium, onglets NATIONAL et MONDIAL, Pos, drapeau, blason, Groupe, Guerres, Secteurs et Victoires, "+CN()+" surlignée en bleu.</p>"+
     "<p><b>Combat 2 contre 2 :</b> "+CN()+" compte <b>22 commandants, donc 11 lignes de combat, 2 par ligne</b>, face à 2 adversaires sur chaque ligne (22 contre 22). Ta ligne, la <b>ligne 1</b> : <b>"+PN()+" + "+FIGHTERS[1].name+"</b> contre 2 adversaires, avec la <b>ligne de possession</b> entre les deux camps. Les 10 autres lignes sont affichées sous le combat avec pseudos, niveau ⭐, boucliers et possession de chaque ligne ; celles où tu ne joues pas avancent ou reculent à chaque tirage de cartes.</p>"+
     "<p><b>Coéquipiers BOT :</b> pour le moment, les lignes sont tenues par des <b>bots</b> — badge <b>BOT</b> à côté de chacun de tes coéquipiers. Ils seront <b>automatiquement remplacés</b> dès que de <b>vrais joueurs</b> rejoindront l'équipe "+CN()+".</p>"+
@@ -8487,7 +8484,7 @@ function openPassAvantages(){
     "<p><b>3 versions :</b><br>• <b>Gratuite (0 €)</b> : piste gratuite, 8 récompenses.<br>"+
     "• <b>Commandant (4,99 €)</b> : + piste Commandant, 16 récompenses au total.<br>"+
     "• <b>Commandant Max (9,99 €)</b> : + piste Max dorée, <b>24 récompenses</b> et le <b>coffre exclusif</b> de fin de saison — plus de récompenses que les autres versions.</p>"+
-    "<p>Déblocage <b>simulé dans le jeu</b> : aucun vrai prélèvement. Points Pass : +10 par tirage de cartes, +20 bonus si 3 cartes identiques, +30 par étoile de reconstruction. Récompenses récupérées = <b>coche verte ✓</b>. Le Pass ne donne pas de niveau ⭐.</p>"+
+    "<p>Déblocage <b>simulé dans le jeu</b> : aucun vrai prélèvement. Points Pass : +10 par tirage de cartes, +20 bonus si 3 cartes identiques. Récompenses récupérées = <b>coche verte ✓</b>. Le Pass ne donne pas de niveau ⭐.</p>"+
     "<p><b>🎁 Récompenses exclusives</b> valables jusqu'à la fin de la saison : coffre Max = <b>+50 or et 10 000 argent</b> (version 9,99 € et 430 points Pass).</p>"+
     (exclusiveReady?'<button class="btn" id="passExclusiveBtn" style="width:100%;padding:12px;margin-bottom:8px">🎁 Récupérer le coffre exclusif : +50 or · 10 000 argent</button>':"")+
     (S.passVersion<2?'<button class="btn" id="passUpgradeBtn" style="width:100%;padding:12px;margin-bottom:8px">Débloquer Commandant Max · 9,99 € (simulé)</button>':"")+
@@ -8858,7 +8855,7 @@ function openEvents(){
     '<div class="ev-bar"><i style="width:'+pct+'%"></i></div>'+
     '<div class="ev-sec">🎯 MISSIONS DE L\'ÉVÉNEMENT</div>'+missions+
     '<div class="ev-sec">🏆 PALIERS DE RÉCOMPENSES</div>'+tiers+
-    "<p>Comment ça marche : <b>1 événement par saison</b> de 28 jours, <b>différent chaque saison</b>, qui dure <b>10 jours complets</b>. Son début est tiré au hasard : <b>jour 1, jour 6 ou jour 15</b>. Pendant l'événement : +4 points par tirage de cartes, +10 par triple (3 cartes identiques), +50 par bataille gagnée, +30 par étoile de reconstruction, plus les points des missions. L'événement ne donne pas de niveau ⭐ : seule la reconstruction fait monter ton niveau.</p>"+
+    "<p>Comment ça marche : <b>1 événement par saison</b> de 28 jours, <b>différent chaque saison</b>, qui dure <b>10 jours complets</b>. Son début est tiré au hasard : <b>jour 1, jour 6 ou jour 15</b>. Pendant l'événement : +4 points par tirage de cartes, +10 par triple (3 cartes identiques), +50 par bataille gagnée, plus les points des missions. L'événement ne donne pas de niveau ⭐ : seule la reconstruction fait monter ton niveau.</p>"+
     "</div>"+
     (info.state==="active"?'<button class="btn red" id="evPlay" style="width:100%;padding:12px;margin-bottom:8px">⚔️ JOUER MES CARTES</button>':"")+
     '<button class="btn ghost" id="evClose" style="width:100%;padding:11px">Fermer</button>');
@@ -9871,7 +9868,7 @@ document.addEventListener("input",function(e){
 });
 
 /* ---------- mise à jour automatique ---------- */
-var BUILD="20261223200458";
+var BUILD="20261223200708";
 function checkUpdate(){
   if(location.protocol.indexOf("http")!==0||!window.fetch)return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
@@ -11231,8 +11228,8 @@ function renderHome(){
   var a=S.champ.finished?null:nextRoundInfo(0),b,sl=[],sc=btSec(ensureBattle());
   if(a)sl.push(warPanel(0,a.round,a.opp.short,regionOf(a.round),'<span class="wc-time'+(live?' live':'')+'"><small>'+(live?'EN DIRECT':homeDay(0))+'</small>'+(live?sc[0]+' - '+sc[1]:'18:30')+'</span>',homeCount()));
   else sl.push(warPanel(-2,0,TEAMS[1].short,-1,'<span class="wc-time"><small>SAISON FINIE</small>18:30</span>','Voir le classement'));
-  /* les 7 jours suivants, les uns sous les autres */
-  if(a)for(var k=1;k<=7;k++){b=nextRoundInfo(k);if(b)sl.push(warPanel(k,b.round,b.opp.short,regionOf(b.round),'<span class="wc-time"><small>'+homeDay(k)+'</small>18:30</span>','Journée '+b.round+'/26'))}
+  /* les 2 combats suivants, sous celui du jour */
+  if(a)for(var k=1;k<=2;k++){b=nextRoundInfo(k);if(b)sl.push(warPanel(k,b.round,b.opp.short,regionOf(b.round),'<span class="wc-time"><small>'+homeDay(k)+'</small>18:30</span>','Journée '+b.round+'/26'))}
   $("homeBot").innerHTML=sl.join("");
   $("homeBot").querySelectorAll("[data-warcard]").forEach(function(e){e.addEventListener("click",function(){var k=+e.dataset.warcard;if(k<0){switchTab("champ");return}openRegion(regionOf(S.champ.round+k),false,k)})});
   requestAnimationFrame(function(){btLayout();wmHome()});
@@ -11370,7 +11367,7 @@ function openCity(){
 function closeCity(){
   /* tout est déjà payé et enregistré : on peut quitter pendant les travaux */
   CV.open=false;CV.job=null;CV.queue=[];CV.busy=false;clearTimeout(CV.t1);clearTimeout(CV.t2);CV.el.classList.remove("on");
-  [].forEach.call(CV.sc.querySelectorAll(".cv-end,.cv-fly,.cv-dmg"),function(x){x.remove()});if(CV.G)CV.G.free();CV.P=[];CV.sig="";
+  [].forEach.call(CV.sc.querySelectorAll(".cv-end,.cv-fly"),function(x){x.remove()});if(CV.G)CV.G.free();CV.P=[];CV.sig="";
   cityNorm();render();renderHome();tone(300,.06,"triangle",.04);
 }
 function cityHead(){$("cvLv").textContent=CV.lv;$("cvCash").textContent=fmt(S.money)}
@@ -11421,7 +11418,7 @@ function cityPay(i){
   var b=BUILDINGS[i],n=S.buildings[b.id],cost=buildingCost(b,n),L=CV.ui.querySelector('[data-i="'+i+'"]');
   if(S.money<cost){[L,CV.el.querySelector(".cv-cash")].forEach(function(x){x.classList.remove("no","in");void x.offsetWidth;x.classList.add("no")});toast("Il te manque "+fmt(cost-S.money)+" d'argent");tone(160,.18,"sawtooth",.05);return}
   /* payé et enregistré tout de suite, montré à la fin des travaux */
-  S.money-=cost;S.buildings[b.id]=n+1;S.passPoints+=30;eventTrack("rebuild");levelUp();renderPass();saveGame();
+  S.money-=cost;S.buildings[b.id]=n+1;eventTrack("rebuild");levelUp();saveGame();
   news((CV_NAMES[(CV.kinds||[])[i]]||b.name)+" : "+(n+1)+" étoile"+(n?"s":"")+" sur 3, tu passes au niveau "+S.playerLevel+".");
   tone(520,.12,"triangle",.06);tone(780,.14,"triangle",.05);if(navigator.vibrate)navigator.vibrate(25);
   CV.queue.push({i:i,to:n+1});cityHead();cityLabels();if(!CV.job)cityNext()}
@@ -11454,8 +11451,7 @@ function cityStar(j){
   for(var n=0;n<34;n++){var a=Math.random()*6.28,v=60+Math.random()*150;CV.P.push({k:"g",x:j.q.x,y:j.q.y-20,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,g:240,l:.7+Math.random()*.6,t:0,s:2+Math.random()*2.4})}
   var f=document.createElement("div");f.className="cv-fly";f.innerHTML='<svg viewBox="0 0 24 24" width="100%" height="100%"><use href="#i-star"/></svg>';f.style.left=j.q.x+"px";f.style.top=j.q.y-20+"px";CV.sc.appendChild(f);
   var L=$("cvLv").getBoundingClientRect(),r=CV.sc.getBoundingClientRect(),dx=L.left-r.left-14-j.q.x,dy=L.top-r.top+12-(j.q.y-20),lv=CV.lv,
-    land=function(){f.remove();if(!CV.open)return;var e=$("cvLv");e.textContent=lv;e.classList.remove("up");void e.offsetWidth;e.classList.add("up");tone(1175,.16,"triangle",.07);
-      var o=CV.sc.querySelector(".cv-dmg");if(o)o.remove();var d=document.createElement("div");d.className="cv-dmg";d.innerHTML='<svg viewBox="0 0 24 24"><use href="#i-atkpts"/></svg>+10 dégâts';CV.sc.appendChild(d);setTimeout(function(){d.remove()},2200)};
+    land=function(){f.remove();if(!CV.open)return;var e=$("cvLv");e.textContent=lv;e.classList.remove("up");void e.offsetWidth;e.classList.add("up");tone(1175,.16,"triangle",.07);};
   if(f.animate){var an=f.animate([{transform:"scale(.2) rotate(-120deg)",opacity:0},{transform:"scale(1.5)",opacity:1,offset:.3},{transform:"scale(1.3)",offset:.5},{transform:"translate("+dx+"px,"+dy+"px) scale(.45) rotate(200deg)"}],{duration:950,easing:"ease-in-out"});an.onfinish=land}else setTimeout(land,300);
   if(last)CV.t1=setTimeout(cityWon,1250)}
 /* les 3 bâtiments sont finis : nouvelle ville */

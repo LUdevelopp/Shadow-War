@@ -37,7 +37,7 @@ async function page(req, u, env, ctx){
   const lm = V.headers.get("last-modified"), v = await V.text(), n = (/\d{8,}/.exec(v) || ["0"])[0], h = {"x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin"};
   if (u.pathname === "/version.json") return new Response(v,{headers:{...h,"cache-control":"no-store","content-type":"application/json"}});
   h.etag = 'W/"'+n+'"'; h["cache-control"] = u.pathname.endsWith(".png") ? "public, max-age=86400" : "no-cache"; if ((req.headers.get("If-None-Match") || "").includes(n)) return new Response(null,{status:304,headers:h});
-  const f = u.pathname.slice(1) || "index.html"; let q = await C.match(key(n+"/"+f)); if (!q){ q = await fetch(env.OLD+f+"?v="+n).catch(() => null); if (!q || !q.ok) return wait(); if (q.headers.get("last-modified") === lm) keep(n+"/"+f,q,604800); else delete h.etag; }
+  const f = u.pathname.slice(1) || "index.html"; let q = await C.match(key(n+"/"+f)); if (!q){ q = await fetch(env.OLD+f+"?v="+n).catch(() => null); if (!q || !q.ok) return wait(); /* même publication : GitHub date ses fichiers à quelques secondes près */ if (Date.parse(q.headers.get("last-modified")) >= Date.parse(lm)-6e4) keep(n+"/"+f,q,604800); else delete h.etag; }
   return new Response(q.body,{headers:{...h,"content-type":q.headers.get("content-type")}});
 }
 

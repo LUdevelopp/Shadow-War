@@ -162,7 +162,8 @@ export class World extends DurableObject {
     B.u.forEach(U => mix([...Array(BOTS).keys()]).forEach((k,i) => U[i].k = k+1)); /* numéro de recrue */ this.bt.set(id,B); for (const s of [0,1]) if (L.sl[B.s[s]]) for (const m of mix(this.members(L.sl[B.s[s]]))) this.seat(B,m.id,L.sl[B.s[s]]); this.save(B); return B; }
   today1(c){ const r = this.one("SELECT lg,slot FROM clans WHERE id=?",c); if (!r) return null; const L = this.league(r.lg), d = this.today(), p = this.fx(L.id,d)[this.round(d)-1].find(x => x.includes(r.slot)); return this.battle(L,p[0],p[1],d); }
   side(B,c){ const L = this.league(B.lg); return L.sl[B.s[0]] === c ? 0 : L.sl[B.s[1]] === c ? 1 : -1; }
-  seat(B,p,c){ const s = this.side(B,c); if (s < 0 || B.u[s].some(x => x.p === p)) return; const f = B.u[s].map((x,i) => x.p ? -1 : i).filter(i => i >= 0); if (!f.length) return; const m = this.me(p), x = B.u[s][f[ri(f.length)]]; x.p = p; x.n = m.name; x.l = m.lv; x.s = 3; x.m = 1; B.dirty = true; }
+  /* un nouveau joueur part de 0 : les points de la recrue remplacée restent au clan, sur sa ligne */
+  seat(B,p,c){ if (B.d === this.today()) this.sim(B,this.now()); const s = this.side(B,c); if (s < 0 || B.u[s].some(x => x.p === p)) return; const f = B.u[s].map((x,i) => x.p ? -1 : i).filter(i => i >= 0); if (!f.length) return; const m = this.me(p), k = f[ri(f.length)], x = B.u[s][k]; B.h[s][k>>1] += x.d; x.d = 0; x.p = p; x.n = m.name; x.l = m.lv; x.s = 3; x.m = 1; B.dirty = true; }
   mine(p,c){ if (!c) return null; const b = this.today1(c); if (!b) return null; const s = this.side(b,c); if (s < 0) return null; const i = b.u[s].findIndex(x => x.p === p); return i < 0 ? null : {b,s,i,x:b.u[s][i]}; }
   sec(B,s,i){ return B.u[s][2*i].d+B.u[s][2*i+1].d+B.h[s][i]; }
   save(B){ const {dirty,ev,ch,full,wl,...o} = B; this.q.exec("INSERT INTO battles VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET j=excluded.j",B.id,B.d,JSON.stringify(o)); B.dirty = false; }

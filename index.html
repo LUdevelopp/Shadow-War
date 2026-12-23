@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
@@ -2007,7 +2007,7 @@ svg.ei{display:inline-block;width:1.2em!important;height:1.2em!important;vertica
 .bt-side svg{width:20px;height:20px;color:var(--gold)}.bt-side span,.bt-side small{font-size:11px;font-weight:700;color:var(--dim)}
 #btMult b{font-family:var(--fd);font-size:24px;line-height:1;color:var(--gold)}
 #btAtk{border:0;border-radius:14px;padding:8px 8px 7px;font-family:var(--fd);font-weight:600;font-size:26px;letter-spacing:.06em;line-height:1;color:#fff;cursor:pointer;
-  background:linear-gradient(180deg,#ff5a64,#c3141f 60%,#8e0d16);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #5a070d,0 6px 16px rgba(224,30,43,.45);text-shadow:0 2px 0 rgba(0,0,0,.35);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+  background:linear-gradient(180deg,#ff5a64,#c3141f 60%,#8e0d16);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 0 #5a070d,0 6px 16px rgba(224,30,43,.45);text-shadow:0 2px 0 rgba(0,0,0,.35);touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none}
 #btAtk small{display:block;font-family:var(--fb);font-size:11px;font-weight:700;letter-spacing:.02em;opacity:.85;margin-top:2px}
 #btAtk:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 2px 0 #5a070d}
 #btAtk.auto{background:linear-gradient(180deg,#ffd36b,#e09a12 60%,#a56a00);box-shadow:0 4px 0 #6b4400,0 0 22px rgba(255,194,51,.6);animation:btPulse 1s infinite}
@@ -2418,6 +2418,11 @@ html,body{overflow-x:clip}
 #view-battle .bt-gainrow{grid-template-columns:1fr}
 @media (max-height:720px){#view-battle .bt-bottom{padding-top:6px}#view-battle .bt-gainrow{margin-bottom:6px}}
 @media (max-height:720px){#view-battle .bt-cards{max-width:min(360px,calc(3 * (var(--bt-vh,800px) * .215) * 5 / 7 + 16px));margin-top:4px}}
+
+/* ===== PASSE 20 : pas de zoom, HUD toujours devant le combat ===== */
+*{touch-action:pan-x pan-y}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.in-battle #resources{z-index:36}
 </style>
 </head>
 <body>
@@ -2520,7 +2525,7 @@ html,body{overflow-x:clip}
     <div class="sp-note">Nationalité définitive · seul le Support pourra la changer</div>
   </form>
   <div class="sp-back" id="spBack"><div class="sb-hello" id="spHello"></div><button class="sp-play" id="spGo" type="button">JOUER</button></div>
-  <div class="sp-credit">création camsfury · v26.12.23-18h29</div>
+  <div class="sp-credit">création camsfury · v26.12.23-18h41</div>
 </div>
 <div id="app">
   <header id="resources" class="hud2">
@@ -2550,7 +2555,7 @@ html,body{overflow-x:clip}
       <span class="lb-go">Lignes ›</span>
     </button>
 
-      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.23-18h29</div>
+      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.23-18h41</div>
     </div>
     <div class="view" id="view-rebuild"><div class="subhead"><button class="backbtn" data-view="home" aria-label="Retour à l'accueil">‹</button><div><h2 class="sh-title">Reconstruction</h2><div class="sh-sub">1 étoile payée = +1 niveau ⭐</div></div></div>
       <section id="homeRebuild" aria-label="Reconstruction : gagne tes niveaux">
@@ -9741,7 +9746,7 @@ document.addEventListener("input",function(e){
 });
 
 /* ---------- mise à jour automatique ---------- */
-var BUILD="20261223182904";
+var BUILD="20261223184158";
 function checkUpdate(){
   if(location.protocol.indexOf("http")!==0||!window.fetch)return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
@@ -10313,11 +10318,24 @@ function btResult(triple,pair,mult){
   done();
 }
 function btLayout(){
-  var r=$("resources"),t=$("tabbar"),de=document.documentElement;
-  if(r)de.style.setProperty("--bt-top",Math.max(0,r.getBoundingClientRect().bottom)+"px");
-  if(t)de.style.setProperty("--bt-bot",Math.max(0,window.innerHeight-t.getBoundingClientRect().top)+"px");
-  if(r&&t)de.style.setProperty("--bt-vh",Math.max(300,t.getBoundingClientRect().top-r.getBoundingClientRect().bottom)+"px");
+  /* hauteurs réelles du HUD et du menu : jamais faussées par un zoom ou un défilement */
+  var r=$("resources"),t=$("tabbar"),st=document.documentElement.style,a=r&&r.offsetHeight,b=t&&t.offsetHeight;
+  if(a)st.setProperty("--bt-top",a+"px");
+  if(b)st.setProperty("--bt-bot",b+"px");
+  if(a&&b)st.setProperty("--bt-vh",Math.max(300,document.documentElement.clientHeight-a-b)+"px");
 }
+(function(){
+  /* zoom : pincement et double-tap bloqués ; si l'iPhone zoome quand même, on revient à la taille normale */
+  var no=function(e){if(e.cancelable)e.preventDefault()},o={passive:false,capture:true};
+  ["gesturestart","gesturechange","gestureend","dblclick"].forEach(function(n){document.addEventListener(n,no,o)});
+  document.addEventListener("touchmove",function(e){if(e.touches.length>1)no(e)},o);
+  var vv=window.visualViewport,m=document.querySelector('meta[name="viewport"]'),full=m.content,tm=0;
+  function fix(){clearTimeout(tm);tm=setTimeout(function(){
+    if(vv&&vv.scale>1.01){m.content=full.replace("maximum-scale=1","maximum-scale=1.001");setTimeout(function(){m.content=full},60)}
+    btLayout()},180)}
+  if(vv){vv.addEventListener("resize",fix);vv.addEventListener("scroll",fix)}
+  window.addEventListener("orientationchange",fix);window.addEventListener("pageshow",fix);
+})();
 window.addEventListener("resize",btLayout);
 (function(){
   /* profondeur : les véhicules du fond sont plus petits */
@@ -10716,8 +10734,8 @@ function goSector(i){
   i=(i+11)%11;if(i===curLine())return;var B=S.bt;B.line=i;B.target=null;tone(420,.06,"triangle",.04);btBuildField();
 }
 function btPan(w){if(w==="L"||w==="R")goSector(curLine()+(w==="L"?-1:1))}
-function rdSwipe(){var f=$("btMap"),x0=null;[].slice.call(document.querySelectorAll("#view-battle .bt-pbtn")).forEach(function(b){$("view-battle").appendChild(b)});f.addEventListener("pointerdown",function(e){x0=e.clientX});
-  window.addEventListener("pointerup",function(e){if(x0===null)return;var d=e.clientX-x0;x0=null;if(Math.abs(d)>70){RD.sw=Date.now();goSector(curLine()+(d<0?1:-1))}});
+function rdSwipe(){var f=$("btMap"),x0=null;[].slice.call(document.querySelectorAll("#view-battle .bt-pbtn")).forEach(function(b){$("view-battle").appendChild(b)});window.addEventListener("pointerdown",function(e){if(!e.isPrimary)x0=null},true);f.addEventListener("pointerdown",function(e){if(e.isPrimary)x0=e.clientX});
+  window.addEventListener("pointerup",function(e){if(x0===null||!e.isPrimary)return;var d=e.clientX-x0;x0=null;if(Math.abs(d)>70){RD.sw=Date.now();goSector(curLine()+(d<0?1:-1))}});
   window.addEventListener("pointercancel",function(){x0=null});
   f.addEventListener("click",function(e){if(Date.now()-(RD.sw||0)<300){e.stopPropagation();e.preventDefault()}},true)}
 var VH=[2.8,2.7,3.3,5.0,5.9,5.0,3.1,2.8,2.6,3.6,3.3,4.7];

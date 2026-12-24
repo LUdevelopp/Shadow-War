@@ -2745,7 +2745,7 @@ body.in-battle #resources{z-index:36}
     <div class="sp-note">Nationalité définitive · seul le Support pourra la changer</div>
   </form>
   <div class="sp-back" id="spBack"><div class="sb-hello" id="spHello"></div><button class="sp-play" id="spGo" type="button">JOUER</button></div>
-  <div class="sp-credit">création camsfury · v26.12.24-07h27</div>
+  <div class="sp-credit">création camsfury · v26.12.24-07h41</div>
 </div>
 <div id="app">
   <header id="resources" class="hud2">
@@ -2775,7 +2775,7 @@ body.in-battle #resources{z-index:36}
       <span class="lb-go">Lignes ›</span>
     </button>
 
-      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.24-07h27</div>
+      <div class="credit"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#i-logo"/></svg>création camsfury · v26.12.24-07h41</div>
     </div>
     <div class="view" id="view-rebuild" hidden></div>
     <div class="view" id="view-pass"><div class="subhead"><button class="backbtn" data-view="home" aria-label="Retour à l'accueil">‹</button><div><h2 class="sh-title">Commander Pass</h2><div class="sh-sub">Gratuit · 4,99 € · 9,99 €</div></div></div>
@@ -9955,7 +9955,7 @@ document.addEventListener("input",function(e){
 });
 
 /* ---------- mise à jour automatique ---------- */
-var BUILD="20261224072717";
+var BUILD="20261224074117";
 function checkUpdate(){
   if(location.protocol.indexOf("http")!==0||!window.fetch)return;
   fetch("version.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){
@@ -11800,11 +11800,11 @@ document.addEventListener("click",function(e){var q=function(s){return e.target.
 function netAsk(h,p,ok,f,bad){netSheet('<h3>'+h+'</h3><p>'+p+'</p><button class="btn'+(bad?" red":"")+'" id="nsOk">'+ok+'</button><button class="btn ghost" data-ns-x>Annuler</button>');$("nsOk").onclick=function(){netSheet();f()}}
 function netHas(id){return NET.fr.f.concat(NET.fr.o).some(function(x){return x.id===id})}
 function netMember(id){var m=NET.clan&&NET.clan.m.filter(function(x){return x.id===id})[0];if(!m)return;
-  netSheet('<h3>'+esc(m.n)+'</h3><p>'+netFlag(m.nat)+' Niveau '+m.lv+' · '+(m.on?"en ligne":"vu "+netAgo(m.ts))+'</p><button class="btn" data-np="'+id+'">Voir le profil</button>'+(netHas(id)?"":'<button class="btn" data-fa="'+id+'" data-ns-x2>Ajouter en ami</button>')+(NET.clan.chief===NET.me.id?'<button class="btn red" id="nsKick">Retirer du clan</button>':"")+'<button class="btn ghost" data-ns-x>Fermer</button>');
+  netSheet('<h3>'+esc(m.n)+'</h3><p>'+netFlag(m.nat)+' Niveau '+m.lv+' · '+(m.on?"en ligne":"vu "+netAgo(m.ts))+'</p><button class="btn" data-vp="'+id+'">Voir le profil</button>'+(netHas(id)?"":'<button class="btn" data-fa="'+id+'" data-ns-x2>Ajouter en ami</button>')+(NET.clan.chief===NET.me.id?'<button class="btn red" id="nsKick">Retirer du clan</button>':"")+'<button class="btn ghost" data-ns-x>Fermer</button>');
   var k=$("nsKick");if(k)k.onclick=function(){netAsk("RETIRER "+esc(m.n).toUpperCase()+" ?","Ce joueur devra choisir un autre clan.","Retirer du clan",function(){netSend({t:"ckick",id:id})},1)};
   var a=$("netSheet").querySelector("[data-ns-x2]");if(a)a.addEventListener("click",function(){setTimeout(netSheet,0);toast("Demande d'ami envoyée !")})}
 function netCard(id){var f=NET.fr.f.filter(function(x){return x.id===id})[0];if(!f)return;
-  netSheet('<h3>'+esc(f.n)+'</h3><p>'+netFlag(f.nat)+' Niveau '+f.lv+(f.c?" · "+esc(f.c):"")+'<br>'+(f.on?"En ligne":"Vu "+netAgo(f.ts))+'</p><button class="btn" data-np="'+id+'">Voir le profil</button>'+
+  netSheet('<h3>'+esc(f.n)+'</h3><p>'+netFlag(f.nat)+' Niveau '+f.lv+(f.c?" · "+esc(f.c):"")+'<br>'+(f.on?"En ligne":"Vu "+netAgo(f.ts))+'</p><button class="btn" data-vp="'+id+'">Voir le profil</button>'+
     (NET.clan&&f.ci!==NET.clan.id?'<button class="btn" id="nsInv">Inviter dans mon clan</button>'+(f.ci?'<button class="btn ghost" id="nsJoin">Rejoindre son clan</button>':""):"")+'<button class="btn ghost" id="nsDel">Retirer de mes amis</button><button class="btn ghost" data-ns-x>Fermer</button>');
   if($("nsInv"))$("nsInv").onclick=function(){netSend({t:"inv",id:id});netSheet()};
   if($("nsJoin"))$("nsJoin").onclick=function(){netAsk("CHANGER DE CLAN ?","Tu quittes « "+esc(CN())+" » pour « "+esc(f.c)+" ».","Rejoindre",function(){netJoin(f.ci)})};
@@ -11926,8 +11926,8 @@ function netPlayerShow(p){var l=$("cvL");if(!l||!NET.pv)return;delete l.dataset.
     '<div class="statgrid">'+st("i-target",fmt(p.d),"Dégâts du jour")+st("i-swords",fmt(p.dt),"Dégâts totaux")+st("i-flag",fmt(p.h),"Tirs réussis")+st("i-medal",p.v,"Batailles gagnées")+st("i-target",p.j?Math.round(p.v/p.j*100)+"%":"—","Taux de victoire")+st("i-gift",fmt(p.g),"Cadeaux envoyés")+'</div>'+
     (me||netHas(p.id)?"":'<button class="btn" id="pvAdd">Ajouter en ami</button>')+'</div>';
   if($("pvAdd"))$("pvAdd").onclick=function(){netSend({t:"fadd",id:p.id});this.remove();toast("Demande d'ami envoyée !")}}
-document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-cv],[data-pv],[data-np]");if(!t)return;
-  if(t.dataset.np){netSheet();NET.cv=0;return netPlayer(+t.dataset.np)}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-cv],[data-pv],[data-vp]");if(!t)return;
+  if(t.dataset.vp){netSheet();NET.cv=0;return netPlayer(+t.dataset.vp)}
   if(t.dataset.cv)netClanView(+t.dataset.cv);else netPlayer(+t.dataset.pv)});
 /* ---------- championnat ---------- */
 function netChamp(ch,joined){

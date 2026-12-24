@@ -4,7 +4,7 @@ import { DurableObject } from "cloudflare:workers";
 const BOTS = 22, LINES = 11, ICONS = ["i-tank","i-heli","i-tank","i-cannon","i-mlrs","i-heli","i-drone","i-apc","i-apc","i-drone","i-heli","i-tank","i-tank","i-mlrs","i-apc","i-drone","i-apc","i-cannon","i-drone","i-heli","i-tank","i-tank"];
 const AI = [["#9aa7b8","i-skull",86],["#c0c8d4","i-swords",84],["#e01e2b","i-flag",87],["#7fd8ff","i-shield",85],["#ffc233","i-skull",93],["#ff7a1a","i-bunker",82],["#b388ff","i-target",88],["#8e6cc8","i-building",90],["#ffe600","i-bolt",91],["#2fe07a","i-raid",81],["#ff5560","i-swords",83],["#4dd0e1","i-shield",92],["#ff1744","i-flag",88],["#8bc34a","i-target",86]];
 const MULTS = [1,1,1,2,2,5,5,10], ABC = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
-const rnd = (a,b) => a + Math.random()*(b-a), ri = n => Math.floor(Math.random()*n), clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+const EP = 1, rnd = (a,b) => a + Math.random()*(b-a), ri = n => Math.floor(Math.random()*n), clamp = (v,a,b) => Math.max(a, Math.min(b, v));
 const int = (v,a,b) => clamp(Math.floor(Number(v)) || 0, a, b);
 const code = n => { const u = crypto.getRandomValues(new Uint8Array(n)); let s = ""; for (const x of u) s += ABC[x & 31]; return s; };
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("");
@@ -26,20 +26,24 @@ const at = (day,h,m) => { const w = day*864e5+(h*60+m)*6e4; let t = w-offs(w); r
 function fixtures(seed){ const r = seeded(seed); let a = mix([...Array(14).keys()],r); const out = []; for (let k=0;k<13;k++){ const p = []; for (let i=0;i<7;i++) p.push(k%2 ? [a[13-i],a[i]] : [a[i],a[13-i]]); out.push(p); a = [a[0],a[13],...a.slice(1,13)]; } return out.concat(out.map(p => p.map(x => [x[1],x[0]]))); }
 
 /* les fichiers du jeu sont chez Cloudflare (assets) : le serveur ne reçoit que le reste */
-export default { async fetch(req, env){
+/* photos de profil : lues une fois chez le serveur, le reste vient du cache */
+async function photo(u, env, world, ctx){ const k = new Request(new URL(u.pathname,env.GAME)); let r = await caches.default.match(k); if (!r){ r = await world(); if (!r.ok) return new Response(null,{status:404,headers:{"cache-control":"no-store"}}); const c = new Response(r.clone().body,r); c.headers.set("cache-control","public, max-age=86400"); ctx.waitUntil(caches.default.put(k,c)); }
+  return new Response(r.body,{headers:{"content-type":"image/jpeg","cache-control":"public, max-age=604800, immutable","access-control-allow-origin":"*","x-content-type-options":"nosniff"}}); }
+export default { async fetch(req, env, ctx){
   const u = new URL(req.url), o = req.headers.get("Origin"), ok = env.DEV || [env.GAME,env.OLD].some(x => new URL(x).origin === o), world = () => env.WORLD.getByName("monde",{locationHint:"weur"}).fetch(req);
   if (u.pathname === "/config") return Response.json({g:!!env.GOOGLE_ID,a:!!env.APPLE_ID},{headers:{"access-control-allow-origin":ok && o || new URL(env.GAME).origin,vary:"Origin","cache-control":"max-age=300"}});
   if (u.pathname === "/ws"){ if (req.headers.get("Upgrade") !== "websocket") return new Response("websocket", {status:426}); return ok ? world() : new Response("origine refusée", {status:403}); }
+  if (/^\/a\/\d+-\d+\.jpg$/.test(u.pathname) && req.method === "GET") return photo(u,env,world,ctx);
   if (u.pathname.startsWith("/auth/") || (env.DEV && u.pathname.startsWith("/dev/"))) return world();
   if (u.hostname.replace("www.","") === new URL(env.GAME).hostname) return Response.redirect(env.GAME,302);
   return u.pathname === "/" ? new Response("Shadow War : serveur en ligne", {headers:{"content-type":"text/plain; charset=utf-8"}}) : new Response("introuvable", {status:404}); } };
 
 export class World extends DurableObject {
   constructor(ctx, env){ super(ctx, env); this.q = ctx.storage.sql; this.off = 0; this.bt = new Map(); this.lg = new Map(); this.on = new Map(); this.rate = new Map(); this.wt = new Map(); this.hc = new Map(); this.f = 600; this.timer = 0;
-    ctx.blockConcurrencyWhile(async () => { this.schema(); });
+    ctx.blockConcurrencyWhile(async () => { let bk = ""; try { bk = await ctx.storage.getCurrentBookmark(); } catch(e){} this.schema(bk); });
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair("ping","pong"));
     for (const ws of ctx.getWebSockets()){ const a = ws.deserializeAttachment(); if (a && a.p){ this.on.set(a.p, ws); if (a.w){ this.wt.set(a.p,{b:a.b,s:a.s}); this.wake(); } } } }
-  schema(){ this.q.exec(`CREATE TABLE IF NOT EXISTS players(id INTEGER PRIMARY KEY AUTOINCREMENT,code TEXT UNIQUE,name TEXT,lc TEXT,nat TEXT,lv INTEGER,clan INTEGER,ts INTEGER);
+  schema(bk){ this.q.exec(`CREATE TABLE IF NOT EXISTS players(id INTEGER PRIMARY KEY AUTOINCREMENT,code TEXT UNIQUE,name TEXT,lc TEXT,nat TEXT,lv INTEGER,clan INTEGER,ts INTEGER);
     CREATE INDEX IF NOT EXISTS p_lc ON players(lc); CREATE INDEX IF NOT EXISTS p_cl ON players(clan);
     CREATE TABLE IF NOT EXISTS tokens(h TEXT PRIMARY KEY,p INTEGER) WITHOUT ROWID; CREATE TABLE IF NOT EXISTS ext(k TEXT PRIMARY KEY,p INTEGER) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS clans(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,lc TEXT UNIQUE,color TEXT,nat TEXT,chief INTEGER,lg INTEGER,slot INTEGER,wins INTEGER DEFAULT 0,ts INTEGER);
@@ -48,7 +52,11 @@ export class World extends DurableObject {
     CREATE TABLE IF NOT EXISTS msgs(id INTEGER PRIMARY KEY AUTOINCREMENT,clan INTEGER,p INTEGER,n TEXT,m TEXT,ts INTEGER); CREATE INDEX IF NOT EXISTS m_c ON msgs(clan,id);
     CREATE TABLE IF NOT EXISTS leagues(id INTEGER PRIMARY KEY,j TEXT); CREATE TABLE IF NOT EXISTS battles(id TEXT PRIMARY KEY,day INTEGER,j TEXT) WITHOUT ROWID;
     CREATE TABLE IF NOT EXISTS saves(p INTEGER PRIMARY KEY,rev INTEGER,d TEXT); CREATE TABLE IF NOT EXISTS login(s TEXT PRIMARY KEY,p INTEGER,prov TEXT,exp INTEGER,code TEXT,sub TEXT,tries INTEGER DEFAULT 0) WITHOUT ROWID;
-    CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v INTEGER) WITHOUT ROWID;`);
+    CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY,v INTEGER) WITHOUT ROWID;
+    CREATE TABLE IF NOT EXISTS pics(p INTEGER PRIMARY KEY,v INTEGER,d BLOB,ban INTEGER DEFAULT 0); CREATE TABLE IF NOT EXISTS reports(p INTEGER,a INTEGER,PRIMARY KEY(p,a)) WITHOUT ROWID;`);
+    if (!this.all("SELECT name FROM pragma_table_info('players')").some(x => x.name === "av")) this.q.exec("ALTER TABLE players ADD COLUMN av INTEGER DEFAULT 0");
+    /* saison remise à zéro : une seule fois par numéro ; bk = point de retour Cloudflare (30 jours) */
+    if (this.meta("ep") < EP){ const had = this.one("SELECT COUNT(*) n FROM players").n; this.ctx.getWebSockets().forEach(w => { w.serializeAttachment({}); try { w.close(1012,"nouvelle saison"); } catch(e){} }); for (const t of ["players","tokens","ext","clans","rel","gifts","msgs","leagues","battles","saves","login","pics","reports","meta"]) this.q.exec("DELETE FROM "+t); this.meta("ep",EP); if (had) this.meta("bk",bk); }
     this.d0 = this.meta("d0"); this.done = this.meta("done"); if (!this.d0){ this.d0 = dayOf(this.now()); this.done = this.d0-1; this.meta("d0",this.d0); this.meta("done",this.done); } }
   now(){ return Date.now()+this.off; }
   one(s,...a){ return this.q.exec(s,...a).toArray()[0]; } all(s,...a){ return this.q.exec(s,...a).toArray(); }
@@ -62,26 +70,31 @@ export class World extends DurableObject {
   /* ---------- connexion ---------- */
   async fetch(req){ const u = new URL(req.url); await this.roll();
     if (u.pathname === "/ws"){ const [c,s] = Object.values(new WebSocketPair()); this.ctx.acceptWebSocket(s); s.serializeAttachment({o:req.headers.get("Origin") === new URL(this.env.OLD).origin ? 0 : 1,ip:(await sha("sw"+(req.headers.get("CF-Connecting-IP")||""))).slice(0,16)}); return new Response(null,{status:101,webSocket:c}); }
+    if (u.pathname.startsWith("/a/")) return this.pic(u.pathname);
     if (u.pathname.startsWith("/dev/")) return this.dev(u);
     return this.auth(u); }
   allow(k,n,ms){ const t = Date.now(); let r = this.rate.get(k); if (!r || t-r[1] > ms){ r = [0,t]; if (this.rate.size > 50000) this.rate.clear(); this.rate.set(k,r); } return ++r[0] <= n; }
   async webSocketMessage(ws,raw){ if (typeof raw !== "string" || raw.length > 262144) return ws.close(1009,"trop long"); let m; try { m = JSON.parse(raw); } catch(e){ return; } if (!m || typeof m !== "object") return;
     const a = ws.deserializeAttachment() || {}; await this.roll();
-    if (!a.p){ if (m.t === "hi") return this.hi(ws,a,m); if (m.t === "redeem") return this.redeem(ws,a,m); if (m.t === "login" && this.allow("g"+a.ip,20,36e5)) return this.on_login(0,m,ws); if (m.t === "lfin" && this.allow("g"+a.ip,20,36e5)) return this.on_lfin(0,m,ws); return; }
+    if (!a.p){ if (m.t === "hi") return this.hi(ws,a,m); if (m.t === "name") return this.name(ws,a,m); if (m.t === "redeem") return this.redeem(ws,a,m); if (m.t === "login" && this.allow("g"+a.ip,20,36e5)) return this.on_login(0,m,ws); if (m.t === "lfin" && this.allow("g"+a.ip,20,36e5)) return this.on_lfin(0,m,ws); return; }
     if (!this.allow("m"+a.p,240,1e4)) return; const f = this["on_"+m.t]; if (f) return f.call(this,a.p,m,ws,a); }
   webSocketClose(ws,c){ this.bye(ws); try { ws.close(); } catch(e){} } webSocketError(ws){ this.bye(ws); }
   bye(ws){ const a = ws.deserializeAttachment(); if (!a || !a.p || this.on.get(a.p) !== ws) return; this.on.delete(a.p); this.q.exec("UPDATE players SET ts=? WHERE id=?",this.now(),a.p); this.wt.delete(a.p); this.presence(a.p,0); }
-  presence(p,on){ const m = JSON.stringify({t:"on",id:p,on}); const c = this.one("SELECT clan FROM players WHERE id=?",p), s = new Set(this.all("SELECT b FROM rel WHERE a=? AND s='f'",p).map(r => r.b)); if (c && c.clan) this.members(c.clan).forEach(x => s.add(x.id)); s.delete(p); for (const x of s) this.send(x,m); }
+  presence(p,on){ this.tell(p,{t:"on",id:p,on}); }
+  tell(p,o){ const m = JSON.stringify(o); const c = this.one("SELECT clan FROM players WHERE id=?",p), s = new Set(this.all("SELECT b FROM rel WHERE a=? AND s='f'",p).map(r => r.b)); if (c && c.clan) this.members(c.clan).forEach(x => s.add(x.id)); s.delete(p); for (const x of s) this.send(x,m); }
+  /* pseudo déjà pris ? un compte abandonné avant d'avoir choisi un clan libère le sien */
+  taken(n){ const r = this.one("SELECT id,clan FROM players WHERE lc=?",n.toLowerCase()); if (!r) return false; if (r.clan || this.on.has(r.id) || this.one("SELECT 1 FROM saves WHERE p=?",r.id) || this.one("SELECT 1 FROM ext WHERE p=?",r.id)) return true; this.wipe(r.id); return false; }
+  name(ws,a,m){ if (!this.allow("k"+a.ip,120,6e5)) return this.send(ws,{t:"err",m:"Trop d'essais, attends quelques minutes."}); const n = clean(m.n,16); this.send(ws,{t:"name",ok:n.length >= 3 && !this.taken(n) ? 1 : 0}); }
   async mkToken(p){ const t = secret(); this.q.exec("INSERT INTO tokens VALUES(?,?)",await sha(t),p); return t; }
   async hi(ws,a,m){ let p = 0, tok = null; if (typeof m.token === "string" && m.token){ const r = this.one("SELECT p FROM tokens WHERE h=?",await sha(m.token)); if (!r) return this.send(ws,{t:"notoken"}); p = r.p; }
-    else { const n = clean(m.n,16); if (n.length < 3) return; if (!this.allow("n"+a.ip,100,36e5)) return this.send(ws,{t:"err",m:"Trop de nouveaux comptes depuis ce réseau, réessaie plus tard."});
+    else { const n = clean(m.n,16); if (n.length < 3) return; if (m.ep !== EP) return this.send(ws,{t:"err",m:"Nouvelle version : ferme le jeu puis rouvre-le."}); if (this.taken(n)) return this.send(ws,{t:"taken"}); if (!this.allow("n"+a.ip,100,36e5)) return this.send(ws,{t:"err",m:"Trop de nouveaux comptes depuis ce réseau, réessaie plus tard."});
       let c; do c = code(6); while (this.one("SELECT 1 FROM players WHERE code=?",c)); p = this.one("INSERT INTO players(code,name,lc,nat,lv,clan,ts) VALUES(?,?,?,?,?,0,?) RETURNING id",c,n,n.toLowerCase(),/^[a-z]{2}$/.test(m.nat) ? m.nat : "fr",int(m.lv,1,9999),this.now()).id; tok = await this.mkToken(p); const l = m.ls && this.one("SELECT s,sub FROM login WHERE s=? AND p=0 AND code='ok' AND sub IS NOT NULL",String(m.ls)); if (l){ this.q.exec("INSERT OR IGNORE INTO ext VALUES(?,?)",l.sub,p); this.q.exec("DELETE FROM login WHERE s=?",l.s); } }
     const old = this.on.get(p); if (old && old !== ws){ this.send(old,{t:"dup"}); old.serializeAttachment({}); try { old.close(4001,"ailleurs"); } catch(e){} }
     a.p = p; a.w = 0; this.wt.delete(p); ws.serializeAttachment(a); this.on.set(p,ws); if (!tok && m.lv) this.level(p,m.lv);
     const s = this.one("SELECT rev,d FROM saves WHERE p=?",p), me = this.me(p);
     this.send(ws,{t:"in",now:this.now(),token:tok||undefined,me,save:s && s.rev > int(m.rev,0,1e15) ? s : undefined,cfg:{g:!!this.env.GOOGLE_ID,a:!!this.env.APPLE_ID},clan:this.clan(me.clan),champ:this.champ(me.clan),fr:this.friends(p),gifts:this.gifts(p),chat:me.clan ? this.all("SELECT id,p,n,m,ts FROM msgs WHERE clan=? ORDER BY id DESC LIMIT 60",me.clan).reverse() : []});
     this.presence(p,1); }
-  me(p){ const r = this.one("SELECT id,code,name,nat,lv,clan FROM players WHERE id=?",p); r.link = this.all("SELECT k FROM ext WHERE p=?",p).map(x => x.k[0]).join(""); return r; }
+  me(p){ const r = this.one("SELECT id,code,name,nat,lv,clan,av FROM players WHERE id=?",p); r.link = this.all("SELECT k FROM ext WHERE p=?",p).map(x => x.k[0]).join(""); return r; }
   level(p,lv){ lv = int(lv,1,9999); const r = this.one("SELECT lv,clan FROM players WHERE id=?",p); if (r.lv === lv) return; this.q.exec("UPDATE players SET lv=? WHERE id=?",lv,p); const b = this.mine(p,r.clan); if (b){ b.x.l = lv; b.b.dirty = true; } }
   on_lv(p,m){ this.level(p,m.lv); }
   on_save(p,m){ if (typeof m.d !== "string" || m.d.length > 2e5 || !this.allow("s"+p,12,6e4)) return; const rev = this.now(); this.q.exec("INSERT INTO saves VALUES(?,?,?) ON CONFLICT(p) DO UPDATE SET rev=excluded.rev,d=excluded.d",p,rev,m.d); this.send(p,{t:"rev",rev}); }
@@ -102,10 +115,10 @@ export class World extends DurableObject {
   on_xfer(p){ const s = code(8); this.q.exec("DELETE FROM login WHERE p=? AND prov='x'",p); this.q.exec("INSERT INTO login(s,p,prov,exp) VALUES(?,?,'x',?)",s,p,this.now()+6e5); this.send(p,{t:"xfer",c:s}); }
   async redeem(ws,a,m){ if (!this.allow("r"+a.ip,10,36e5)) return this.send(ws,{t:"redeem",ok:0}); const s = String(m.c||"").toUpperCase().replace(/[^0-9A-Z]/g,""), r = this.one("SELECT p FROM login WHERE s=? AND prov='x' AND exp>?",s,this.now()); if (!r) return this.send(ws,{t:"redeem",ok:0}); this.q.exec("DELETE FROM login WHERE s=?",s); this.send(ws,{t:"tok",token:await this.mkToken(r.p)}); }
   on_del(p,m,ws){ this.wipe(p); this.send(ws,{t:"gone"}); ws.close(4002,"supprimé"); }
-  wipe(p){ const c = this.one("SELECT clan FROM players WHERE id=?",p); if (c && c.clan) this.quit(p,c.clan); const fr = this.all("SELECT b id FROM rel WHERE a=? UNION SELECT a FROM rel WHERE b=?",p,p); for (const [t,k] of [["players","id"],["tokens","p"],["ext","p"],["saves","p"],["login","p"],["msgs","p"]]) this.q.exec(`DELETE FROM ${t} WHERE ${k}=?`,p); this.q.exec("DELETE FROM rel WHERE a=? OR b=?",p,p); this.q.exec("DELETE FROM gifts WHERE b=?",p); const w = this.on.get(p); if (w){ this.on.delete(p); this.wt.delete(p); w.serializeAttachment({}); } fr.forEach(f => this.fr(f.id)); }
+  wipe(p){ const c = this.one("SELECT clan FROM players WHERE id=?",p); if (c && c.clan) this.quit(p,c.clan); const fr = this.all("SELECT b id FROM rel WHERE a=? UNION SELECT a FROM rel WHERE b=?",p,p); for (const [t,k] of [["players","id"],["tokens","p"],["ext","p"],["saves","p"],["login","p"],["msgs","p"]]) this.q.exec(`DELETE FROM ${t} WHERE ${k}=?`,p); this.q.exec("DELETE FROM rel WHERE a=? OR b=?",p,p); this.q.exec("DELETE FROM gifts WHERE b=?",p); this.q.exec("DELETE FROM pics WHERE p=?",p); this.q.exec("DELETE FROM reports WHERE p=? OR a=?",p,p); const w = this.on.get(p); if (w){ this.on.delete(p); this.wt.delete(p); w.serializeAttachment({}); } fr.forEach(f => this.fr(f.id)); }
 
   /* ---------- amis ---------- */
-  card(r){ return {id:r.id,n:r.name,nat:r.nat,lv:r.lv,c:r.cn||"",ci:r.clan||0,on:this.on.has(r.id) ? 1 : 0,ts:r.ts}; }
+  card(r){ return {id:r.id,n:r.name,nat:r.nat,lv:r.lv,c:r.cn||"",ci:r.clan||0,on:this.on.has(r.id) ? 1 : 0,ts:r.ts,av:r.av}; }
   friends(p){ const S = "SELECT p.*,c.name cn FROM rel r JOIN players p ON p.id=r.", L = " LEFT JOIN clans c ON c.id=p.clan WHERE r."; const d = this.today(), sent = new Set(this.all("SELECT r.b FROM rel r JOIN gifts g ON g.b=r.b AND g.day=? AND g.a=? WHERE r.a=?",d,p,p).map(x => x.b));
     return {f:this.all(S+"b"+L+"a=? AND r.s='f'",p).map(r => ({...this.card(r),g:sent.has(r.id) ? 1 : 0})),i:this.all(S+"a"+L+"b=? AND r.s='r'",p).map(r => this.card(r)),o:this.all(S+"b"+L+"a=? AND r.s='r'",p).map(r => this.card(r))}; }
   fr(p){ if (this.on.has(p)) this.send(p,{t:"fr",...this.friends(p)}); }
@@ -120,9 +133,16 @@ export class World extends DurableObject {
   on_inv(p,m){ const b = int(m.id,0,1e12), c = this.me(p); if (!c.clan || !this.one("SELECT 1 FROM rel WHERE a=? AND b=? AND s='f'",p,b) || !this.allow("i"+p,10,6e4)) return; if (this.on.has(b)) this.send(b,{t:"inv",n:c.name,c:{id:c.clan,n:this.one("SELECT name FROM clans WHERE id=?",c.clan).name}}); this.send(p,{t:"inv",ok:this.on.has(b) ? 1 : 0}); }
 
   /* ---------- clans ---------- */
-  members(c){ return this.all("SELECT id,name,nat,lv,ts FROM players WHERE clan=? ORDER BY lv DESC,id",c); }
-  clan(c){ if (!c) return null; const r = this.one("SELECT id,name,color,nat,chief,wins FROM clans WHERE id=?",c); r.ini = ini(r.name); r.m = this.members(c).map(x => ({id:x.id,n:x.name,nat:x.nat,lv:x.lv,on:this.on.has(x.id) ? 1 : 0,ts:x.ts})); return r; }
+  members(c){ return this.all("SELECT id,name,nat,lv,ts,av FROM players WHERE clan=? ORDER BY lv DESC,id",c); }
+  clan(c){ if (!c) return null; const r = this.one("SELECT id,name,color,nat,chief,wins FROM clans WHERE id=?",c); r.ini = ini(r.name); r.m = this.members(c).map(x => ({id:x.id,n:x.name,nat:x.nat,lv:x.lv,on:this.on.has(x.id) ? 1 : 0,ts:x.ts,av:x.av})); return r; }
   cast(c,m,no){ const s = JSON.stringify(m); for (const x of this.members(c)) if (x.id !== no) this.send(x.id,s); }
+  /* photo de profil : montrée aux autres seulement si le joueur l'a choisi ; retirée après 3 signalements */
+  pic(p){ const u = /^\/a\/(\d+)-(\d+)\.jpg$/.exec(p), r = u && this.one("SELECT d FROM pics WHERE p=? AND v=?",+u[1],+u[2]); return r && r.d ? new Response(r.d,{headers:{"content-type":"image/jpeg"}}) : new Response(null,{status:404}); }
+  setPic(p,v,d,ban){ this.q.exec("INSERT INTO pics VALUES(?,?,?,?) ON CONFLICT(p) DO UPDATE SET v=excluded.v,d=excluded.d,ban=excluded.ban",p,v,d,ban); this.q.exec("DELETE FROM reports WHERE p=?",p); this.q.exec("UPDATE players SET av=? WHERE id=?",v,p); this.tell(p,{t:"av",id:p,v}); }
+  on_pic(p,m){ if (typeof m.d !== "string" || m.d.length > 8e4) return; if (!this.allow("p"+p,12,36e5) && m.d) return this.send(p,{t:"err",m:"Trop de changements de photo, réessaie plus tard."});
+    const b = (this.one("SELECT ban FROM pics WHERE p=?",p) || {}).ban || 0; if (!m.d){ this.setPic(p,0,null,b); return this.send(p,{t:"pic",v:0}); } if (b > this.now()) return this.send(p,{t:"pic",v:0,ban:1});
+    let d; try { d = Uint8Array.from(atob(m.d),c => c.charCodeAt(0)); } catch(e){ return; } const n = d.length; if (n < 200 || d[0] !== 255 || d[1] !== 216 || d[2] !== 255 || d[n-2] !== 255 || d[n-1] !== 217) return; const v = 1+ri(2e9); this.setPic(p,v,d.buffer,0); this.send(p,{t:"pic",v}); }
+  on_prep(p,m){ if (!this.allow("q"+p,20,36e5)) return; const id = int(m.id,1,1e12), r = this.one("SELECT av FROM players WHERE id=?",id); if (!r || !r.av || id === p) return; this.q.exec("INSERT OR IGNORE INTO reports VALUES(?,?)",id,p); if (this.one("SELECT COUNT(*) n FROM reports WHERE p=?",id).n >= 3){ this.setPic(id,0,null,this.now()+6048e5); this.send(id,{t:"pic",v:0,ban:1}); } }
   /* fiche d'un clan et fiche d'un joueur, ouvertes depuis le classement */
   on_cinfo(p,m){ if (!this.allow("i"+p,40,2e4)) return; const id = int(m.id,1,1e12), c = this.one("SELECT id FROM clans WHERE id=?",id) ? this.clan(id) : null; if (c){ const b = this.today1(id), u = b.u[this.side(b,id)]; c.m.forEach(x => { const f = u.find(y => y.p === x.id); x.d = f ? f.d : 0; }); } this.send(p,{t:"cinfo",id,c}); }
   on_pinfo(p,m){ if (!this.allow("i"+p,40,2e4)) return; const id = int(m.id,1,1e12), r = this.one("SELECT p.*,c.name cn,c.color cc,c.chief FROM players p LEFT JOIN clans c ON c.id=p.clan WHERE p.id=?",id); if (!r) return this.send(p,{t:"pinfo",id}); let s = {}; const v = this.one("SELECT d FROM saves WHERE p=?",id); if (v) try { s = JSON.parse(v.d).s || {}; } catch(e){}

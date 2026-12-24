@@ -1,0 +1,37 @@
+Shadow War : crédits des modèles 3D
+===================================
+
+Les modèles ci-dessous sont sous licence Creative Commons Attribution 4.0
+(https://creativecommons.org/licenses/by/4.0/). Ils ont été modifiés pour le jeu :
+peinture, orientation, pièces mobiles séparées, simplification et assemblage.
+
+- "GAZ-2975 Tigr" par maxwikdahl
+  https://sketchfab.com/3d-models/3822ce58f7534f4fa1c032d750ac0246
+- "MQ-9 Reaper" par Tyler V Howell (TVHowell)
+  https://sketchfab.com/3d-models/eff549610fee4f20904f7b388a3a0830
+- "LEOPARD 2" par dannzjs
+  https://sketchfab.com/3d-models/leopard-2-eb6f5560198740269507e9948376414c
+- "Challenger II" par buh (buh-late)
+  https://sketchfab.com/3d-models/challenger-ii-f7869d0d85ff4a65b2e1333ab00b25cf
+- "Patriot Launcher (MAN 8x8) with PAC-2 Missiles" par xFORTUNAx
+  https://sketchfab.com/3d-models/c02eb6f436074d62a6d24ac8dc79f04b
+- "Typhoon-53949 MRAP" par Inmate (Inmate3108)
+  https://sketchfab.com/3d-models/typhoon-53949-mrap-101f595def4f4a5b8bbb288b78175db7
+- "BUK Missile System" par azlan
+  https://sketchfab.com/3d-models/buk-missile-system-7663f9fca2ce485da8c0fafcf2d40d10
+- "Colt M4A1 Carbine" par 8sianDude (haoliu95)
+  https://sketchfab.com/3d-models/fa4a73faf4234e5db4066335074a7655
+- "Boeing AH-64D Apache Combat Helicopter" par Muhamad Mirza Arrafi
+  https://sketchfab.com/3d-models/boeing-ah-64d-apache-combat-helicopter-c3b58008c46b45048fdd7dd283a3c8c8
+- "F-35" par PetriParkkinen
+  https://sketchfab.com/3d-models/f-35-ce27aef8f565405ab97345111f56cbcf
+- "B-2 Spirit Bomber" par Carlos.Maciel
+  https://sketchfab.com/3d-models/b-2-spirit-bomber-12244128967f4d93b9cac52b275c3d51
+
+Soldat : "Soldier" de Grab3D (https://grab3d.com/models/characters/soldier/) et
+Aegis Protocol, domaine public (CC0 1.0), modifié.
+
+Plusieurs de ces modèles ont été récupérés dans la version préparée par le projet
+Aegis Protocol (https://github.com/Langspan/aegis-protocol).
+
+Moteur 3D : three.js (licence MIT, https://threejs.org).

@@ -25,28 +25,13 @@ const at = (day,h,m) => { const w = day*864e5+(h*60+m)*6e4; let t = w-offs(w); r
 /* 26 journées aller-retour */
 function fixtures(seed){ const r = seeded(seed); let a = mix([...Array(14).keys()],r); const out = []; for (let k=0;k<13;k++){ const p = []; for (let i=0;i<7;i++) p.push(k%2 ? [a[13-i],a[i]] : [a[i],a[13-i]]); out.push(p); a = [a[0],a[13],...a.slice(1,13)]; } return out.concat(out.map(p => p.map(x => [x[1],x[0]]))); }
 
-/* la page du jeu : prise sur GitHub à chaque nouvelle version, puis servie par Cloudflare */
-async function page(req, u, env, ctx){
-  if (u.hostname.startsWith("www.")) return Response.redirect(env.GAME+u.search.slice(0,200),301);
-  if (req.method !== "GET" && req.method !== "HEAD") return new Response(null,{status:405});
-  if (!/^\/(index\.html|version\.json|manifest\.webmanifest|[\w-]+\.png|confidentialite\.html|conditions\.html)?$/.test(u.pathname)) return Response.redirect(env.GAME,302);
-  const C = caches.default, key = k => new Request(new URL("/_c/"+k,env.GAME)), keep = (k,r,ttl) => { const h = new Headers(); for (const x of ["content-type","last-modified"]) if (r.headers.get(x)) h.set(x,r.headers.get(x)); h.set("cache-control","public, max-age="+ttl); ctx.waitUntil(C.put(key(k),new Response(r.clone().body,{headers:h}))); };
-  /* version : relue toutes les 20 s, avec la dernière connue en secours si GitHub ne répond pas */
-  let V = await C.match(key("version")); if (!V){ const r = await fetch(env.OLD+"version.json?t="+Math.floor(Date.now()/2e4)).catch(() => null); if (r && r.ok){ V = r; keep("version",r,20); keep("secours",r,604800); } else V = await C.match(key("secours")); }
-  const wait = () => new Response("Le jeu revient dans un instant.",{status:503,headers:{"content-type":"text/plain; charset=utf-8","retry-after":"20","cache-control":"no-store"}}); if (!V) return wait();
-  const lm = V.headers.get("last-modified"), v = await V.text(), n = (/\d{8,}/.exec(v) || ["0"])[0], h = {"x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin"};
-  if (u.pathname === "/version.json") return new Response(v,{headers:{...h,"cache-control":"no-store","content-type":"application/json"}});
-  h.etag = 'W/"'+n+'"'; h["cache-control"] = u.pathname.endsWith(".png") ? "public, max-age=86400" : "no-cache"; if ((req.headers.get("If-None-Match") || "").includes(n)) return new Response(null,{status:304,headers:h});
-  const f = u.pathname.slice(1) || "index.html"; let q = await C.match(key(n+"/"+f)); if (!q){ q = await fetch(env.OLD+f+"?v="+n).catch(() => null); if (!q || !q.ok) return wait(); /* même publication : GitHub date ses fichiers à quelques secondes près */ if (Date.parse(q.headers.get("last-modified")) >= Date.parse(lm)-6e4) keep(n+"/"+f,q,604800); else delete h.etag; }
-  return new Response(q.body,{headers:{...h,"content-type":q.headers.get("content-type")}});
-}
-
-export default { async fetch(req, env, ctx){
+/* les fichiers du jeu sont chez Cloudflare (assets) : le serveur ne reçoit que le reste */
+export default { async fetch(req, env){
   const u = new URL(req.url), o = req.headers.get("Origin"), ok = env.DEV || [env.GAME,env.OLD].some(x => new URL(x).origin === o), world = () => env.WORLD.getByName("monde",{locationHint:"weur"}).fetch(req);
   if (u.pathname === "/config") return Response.json({g:!!env.GOOGLE_ID,a:!!env.APPLE_ID},{headers:{"access-control-allow-origin":ok && o || new URL(env.GAME).origin,vary:"Origin","cache-control":"max-age=300"}});
   if (u.pathname === "/ws"){ if (req.headers.get("Upgrade") !== "websocket") return new Response("websocket", {status:426}); return ok ? world() : new Response("origine refusée", {status:403}); }
   if (u.pathname.startsWith("/auth/") || (env.DEV && u.pathname.startsWith("/dev/"))) return world();
-  if (u.hostname.replace("www.","") === new URL(env.GAME).hostname) return page(req,u,env,ctx);
+  if (u.hostname.replace("www.","") === new URL(env.GAME).hostname) return Response.redirect(env.GAME,302);
   return u.pathname === "/" ? new Response("Shadow War : serveur en ligne", {headers:{"content-type":"text/plain; charset=utf-8"}}) : new Response("introuvable", {status:404}); } };
 
 export class World extends DurableObject {

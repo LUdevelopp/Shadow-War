@@ -2,6 +2,8 @@
   "name": "shadow-war",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+  // les fichiers du jeu, sauf ceux listés dans .assetsignore
+  "assets": { "directory": "..", "html_handling": "auto-trailing-slash", "not_found_handling": "none" },
   "durable_objects": { "bindings": [{ "name": "WORLD", "class_name": "World" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["World"] }],
   "vars": {

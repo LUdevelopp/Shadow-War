@@ -36,6 +36,9 @@ Aegis Protocol (https://github.com/Langspan/aegis-protocol).
 
 Moteur 3D : three.js (licence MIT, https://threejs.org).
 
-Carte de la Coupe Guerre du Monde : contours des terres Natural Earth
-(https://www.naturalearthdata.com), domaine public, préparés par world-atlas
-(https://github.com/topojson/world-atlas), licence ISC, Copyright Michael Bostock ; zones découpées pour le jeu.
+Mondes, logo et film d'ouverture : créations originales pour Shadow War. Reliefs,
+côtes, climats et zones inventés par calcul, puis rendus en 3D avec Blender
+(https://www.blender.org). Aucun fond de carte réel n'est utilisé.
+
+Polices : Goldman (logo) et Cinzel (noms des terres), licence SIL Open Font License 1.1
+(https://openfontlicense.org).

@@ -34,6 +34,8 @@ var ECO = (function(){
   var CHEST = [[{pb:.2,en:5},{pb:.3,en:10},{pb:.5,en:15,go:2}],[{pb:.6,en:20},{pb:.9,en:30},{pb:1.5,en:50,go:8}]];
 
   function base(lv){ return lv*5; }
+  /* un tir réussi vaut presque le double de 3 cartes POSSESSION */
+  var SHOT = 1.9;
   function price(lv,star){ var b = Math.max(500,lv*100); return star === 0 ? b : star === 1 ? Math.ceil(b*1.5/10)*10 : b*2; }
   function share(lv,k){ return Math.round(price(lv,0)*k/10)*10; }
   function consol(lv,m){ return Math.ceil(base(lv)*m*.2-1e-9); }
@@ -87,7 +89,7 @@ var ECO = (function(){
       var on = w.pw.on, fr = on.e > x.now, P2 = on.p > x.now ? 2 : 1, A2 = on.a > x.now ? 2 : 1, q = fr ? FREE : m.m, c0 = fr ? 0 : q, B; if (!fr && q === FREE) return {e:"fin"}; if (!fr && MULTS.indexOf(q) < 0) return {e:"mult"}; if (w.en < c0) return {e:"en",q:c0-w.en};
       if (w.pg) auto(w,x); w.en -= c0; if (w.en < EMAX && w.en+c0 >= EMAX) w.t = x.now;
       var t = roll(x.rnd); B = base(w.lv)*q; r = {k:"draw",m:q,c:cards(t,x.rnd),t:t,live:x.live ? 1 : 0}; if (fr) r.fr = 1; w.st.dr++; track(w,x,"draws"); if (x.mis) x.mis("draws",1); if (t){ track(w,x,"triples"); track(w,x,t); if (x.mis) x.mis("triples",1); }
-      if (t === "attack"){ if (x.live && x.shield()) r.br = 1; else { r.dom = B; r.mo = w.lv*5*q; w.st.hi++; } if (x.live && x.struck){ var f = x.struck(r.br||0); if (f && w.rv.a && w.rv.a.i === f) r.vg = venge(w,x,r.br ? "b" : "t"); } if (r.br && x.mis) x.mis("shields",1); }
+      if (t === "attack"){ if (x.live && x.shield()) r.br = 1; else { r.dom = Math.round(B*SHOT); r.mo = w.lv*5*q; w.st.hi++; } if (x.live && x.struck){ var f = x.struck(r.br||0); if (f && w.rv.a && w.rv.a.i === f) r.vg = venge(w,x,r.br ? "b" : "t"); } if (r.br && x.mis) x.mis("shields",1); }
       else if (t === "possession") r.dom = B;
       else if (t === "energy") r.en = 5*q;
       else if (t === "money") r.mo = w.lv*20*q;
@@ -99,7 +101,7 @@ var ECO = (function(){
       noteDraw(w,x,{q:1,mo:r.mo,en:(r.en||0)+(r.rf||0)-c0,dm:x.live ? r.dom : 0}); return r; }
     if (k === "gift"){ if (!w.pg) return {e:"non"}; var L = x.mates(1), to = L.filter(function(y){ return y.i === m.i; })[0]; if (!to) return {k:k,gf:auto(w,x)}; return {k:k,gf:sendGift(w,x,w.pg,to.i,m.g === "en" ? "en" : "dom")}; }
     if (k === "build"){ if (w.b[0]+w.b[1]+w.b[2] >= 9){ w.b = [0,0,0]; w.cy++; } var i = m.i|0; if (!(i >= 0 && i < 3) || w.b[i] >= 3) return {e:"non"}; var c = price(w.lv,w.b[i]); if (m.c !== c) return {e:"prix"}; if (w.mo < c) return {e:"mo",q:c-w.mo};
-      w.mo -= c; w.b[i]++; w.lv++; w.en += 25; w.go += 1; track(w,x,"rebuild"); if (x.mis) x.mis("build",1); note(w,x.now,"build",{mo:-c,en:25,go:1,lv:1}); return {k:k,i:i,c:c,s:w.b[i]}; }
+      w.mo -= c; w.b[i]++; w.lv++; /* +25 énergies et +1 or seulement quand les 3 sont finis (9 étoiles) */ var z = w.b[0]+w.b[1]+w.b[2] >= 9 ? 1 : 0; w.en += 25*z; w.go += z; track(w,x,"rebuild"); if (x.mis) x.mis("build",1); note(w,x.now,"build",{mo:-c,en:25*z,go:z,lv:1}); return {k:k,i:i,c:c,s:w.b[i],z:z}; }
     if (k === "buyE"){ var p = ENERGY[m.i|0]; if (!p) return {e:"non"}; if (w.go < p.go) return {e:"go",q:p.go-w.go}; w.go -= p.go; w.en += p.n; note(w,x.now,k,{go:-p.go,en:p.n}); return {k:k,n:p.n,go:p.go}; }
     if (k === "buyG"){ var g = GOLD[m.i|0]; if (!g) return {e:"non"}; w.go += g.n; note(w,x.now,k,{go:g.n,eur:g.eur}); return {k:k,n:g.n,eur:g.eur}; }
     if (k === "pass"){ var v = m.v|0; if (v < 1 || v > 2 || w.pv >= v) return {e:"non"}; w.pv = v; note(w,x.now,k,{i:v,eur:PASS[v].eur}); r = {k:k,v:v,q:0,mo:0,en:0,go:0,dm:0,lv:0};
@@ -127,6 +129,6 @@ var ECO = (function(){
   function view(w,x,sh){ up(w); var o = w.pw.on, l = function(t){ return Math.max(0,t-x.now); }, a = w.rv.a && w.rv.a.d === x.day ? w.rv.a : null; return {pw:{g:w.pw.g,s:w.pw.s,ch:w.pw.ch,on:{p:l(o.p),a:l(o.a),e:l(o.e)},el:w.pw.ed === x.day ? 1 : 0},rv:{a:a && {i:a.i,n:a.n},c:w.rv.c,p:w.rv.p,bd:w.rv.bd,vd:w.rv.vd === x.day ? 1 : 0},cm:w.cm,lv:w.lv,mo:w.mo,go:w.go,en:w.en,nx:w.en < EMAX ? Math.max(0,w.t+REGEN-x.now) : 0,gx:Math.max(0,w.gd+DAY-x.now),b:w.b,cy:w.cy,sh:sh === undefined ? w.sh : sh,md:w.md,pv:w.pv,pc:w.pc,pt:w.pt,pp:w.pp,gf:w.gf,dl:[w.dl.i,w.dl.d === x.day ? 1 : 0],ev:w.ev,sd:x.sd,st:w.st,sk:w.sk,tr:w.tr,rw:w.rw,sr:w.sr,pg:w.pg,n:w.n}; }
 
   return {PW:PW,STEPS:STEPS,FREE:FREE,RV:RV,CMD:CMD,CMW:CMW,CHEST:CHEST,gain:gain,chest:chest,struck:struck,venge:venge,up:up,MULTS:MULTS,EMAX:EMAX,REGEN:REGEN,DAY:DAY,TIERS:TIERS,SEASON:SEASON,DRAW:DRAW,GOLD:GOLD,ENERGY:ENERGY,PASS:PASS,MATCH:MATCH,CUP:CUP,BEST:BEST,START:START,DAILY:DAILY,EVT:EVT,EVM:EVM,EVP:EVP,CLAN:CLAN,FRIEND:FRIEND,FRIEND_EN:FRIEND_EN,GOLD0:GOLD0,MONEY0:MONEY0,
-    base:base,price:price,share:share,consol:consol,tier:tier,place:place,event:event,fresh:fresh,note:note,touch:touch,reached:reached,has:has,op:op,start:start,finish:finish,final:final,view:view,roll:roll};
+    base:base, SHOT:SHOT,price:price,share:share,consol:consol,tier:tier,place:place,event:event,fresh:fresh,note:note,touch:touch,reached:reached,has:has,op:op,start:start,finish:finish,final:final,view:view,roll:roll};
 })();
 export { ECO };

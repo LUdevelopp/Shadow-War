@@ -121,7 +121,7 @@ export class World extends DurableObject {
   wv(p,w,cu = this.wcOn(p)){ const h = cu ? this.wcHere(p) : this.here(p); return ECO.view(w,{now:this.now(),day:this.today(),sd:this.round(this.today())},h ? h.x.s : undefined); }
   wsend(p,o){ if (this.on.has(p)) this.send(p,{t:"w",w:this.wv(p,this.w(p)),...o}); }
   /* ce que la partie sait d'un joueur, pour le moteur d'économie */
-  x(p,w,m,d = this.today()){ const cu = m.cu ? this.wcHere(p) : null, h = cu || this.here(p), live = !!h && (cu ? this.wcLive(cu.b) : this.live()), T = this, c = () => this.me(p).clan, ln = int(m.l,0,LINES-1); let ti = int(m.ti,0,BOTS-1); if (ti>>1 !== ln) ti = 2*ln+(h ? h.x.i&1 : 0);
+  x(p,w,m,d = this.today()){ const cu = m.cu ? this.wcHere(p) : null, h = cu || this.here(p), /* le match du jour est ouvert dès sa création : les points joués en préparation comptent */ live = !!h && !h.b.end, T = this, c = () => this.me(p).clan, ln = int(m.l,0,LINES-1); let ti = int(m.ti,0,BOTS-1); if (ti>>1 !== ln) ti = 2*ln+(h ? h.x.i&1 : 0);
     const X = {now:this.now(),day:d,ss:this.season(d),sd:this.round(d),rnd:Math.random,live,aid:!!h && ln !== h.i>>1,skin:id => Object.hasOwn(SKIN,id) && SKIN[id],
       shield(){ const t = h.b.u[1-h.s][ti]; if (t.s < 1) return false; t.s--; T.mark(h.b,1-h.s,ti); (h.b.ev || (h.b.ev = [])).push([h.s,h.i,ti,0,1]); return true; },
       /* le vrai joueur visé apprend qui l'a attaqué ; une recrue n'est jamais un rival */
@@ -133,11 +133,11 @@ export class World extends DurableObject {
       refill(){ if (!h){ if (w.sh >= 3) return false; w.sh = 3; return true; } if (h.x.s >= 3) return false; h.x.s = 3; T.mark(h.b,h.s,h.i); return true; },
       mates(all){ const k = c(); if (!k) return []; const L = T.members(k).filter(y => y.id !== p).map(y => ({i:y.id,n:y.name,on:T.on.has(y.id) ? 1 : 0,z:h && h.b.u[h.s][h.i^1].p === y.id ? 1 : 0})).sort((a,b) => b.z-a.z||b.on-a.on||Math.random()-.5); return all ? L : L.slice(0,3); },
       name:to => T.me(to).name,
-      gift(to,k,v){ const W = T.w(to), g = {n:T.me(p).name,k,v}; ECO.touch(W,T.x(to,W,{})); if (k === "en") W.en += v; else { const o = cu ? T.wcHere(to) : T.mine(to,T.me(to).clan); if (o && (cu ? live && o.b === h.b : T.live())){ o.x.d += v; T.mark(o.b,o.s,o.i); } else W.pp += v; } ECO.note(W,T.now(),"got",{n:g.n,...(k === "en" ? {en:v} : {dm:v})}); T.dirty(to); if (T.on.has(to)) T.wsend(to,{g:[g]}); else { W.nt.push(g); if (W.nt.length > 20) W.nt.shift(); } }};
+      gift(to,k,v){ const W = T.w(to), g = {n:T.me(p).name,k,v}; ECO.touch(W,T.x(to,W,{})); if (k === "en") W.en += v; else { const o = cu ? T.wcHere(to) : T.mine(to,T.me(to).clan); if (o && !o.b.end && (!cu || o.b === h.b)){ o.x.d += v; T.mark(o.b,o.s,o.i); } else W.pp += v; } ECO.note(W,T.now(),"got",{n:g.n,...(k === "en" ? {en:v} : {dm:v})}); T.dirty(to); if (T.on.has(to)) T.wsend(to,{g:[g]}); else { W.nt.push(g); if (W.nt.length > 20) W.nt.shift(); } }};
     /* bataille de la Coupe : à part du championnat, donc ni rival, ni vengeance, ni missions de match */
     if (cu){ X.struck = null; const f = X.mis; X.mis = (k,n) => { if (k !== "aid" && k !== "shields") f(k,n); }; } return X; }
   on_op(p,m){ const n = int(m.n,1,1e15), w = this.w(p); if (n <= w.n) return n === w.n ? this.send(p,{t:"op",n,r:w.r,w:this.wv(p,w)}) : 0;
-    if (!m.cu){ const h = this.here(p); if (h && this.live()) this.begin(h.b); } const lv = w.lv, r = this.allow("d"+p,50,1e4) ? ECO.op(w,m,this.x(p,w,m)) : {e:"vite"}; w.n = n; w.r = m.k === "log" ? null : r; if (w.lv !== lv) this.level(p,w.lv);
+    if (!m.cu){ const h = this.here(p); if (h && this.live()) this.begin(h.b); } const lv = w.lv, r = m.cu && m.k === "draw" && this.wcShutB(p) ? {e:"fini"} : this.allow("d"+p,50,1e4) ? ECO.op(w,m,this.x(p,w,m)) : {e:"vite"}; w.n = n; w.r = m.k === "log" ? null : r; if (w.lv !== lv) this.level(p,w.lv);
     this.dirty(p); if (m.k !== "draw" && m.k !== "log") this.flushAll(); this.send(p,{t:"op",n,r,w:this.wv(p,w,!!m.cu)}); }
   on_save(p,m){ if (typeof m.d !== "string" || m.d.length > 2e5 || !this.allow("s"+p,12,6e4)) return; const rev = this.now(); this.q.exec("INSERT INTO saves VALUES(?,?,?) ON CONFLICT(p) DO UPDATE SET rev=excluded.rev,d=excluded.d",p,rev,m.d); this.send(p,{t:"rev",rev}); }
 
@@ -291,7 +291,7 @@ export class World extends DurableObject {
   /* tous les points joués par un joueur, aide comprise */
   sum(B,s,x){ let d = x.d; for (const k of B.hp[s]) if (k[x.p]) d += k[x.p][1]; return d; }
   /* début du match en direct : +25 énergies à chaque vrai joueur, possession du Pass posée sur sa ligne */
-  begin(B){ if (B.go) return; B.go = 1; B.dirty = true; if (B.cup) return; for (const s of [0,1]) for (const x of B.u[s]) if (x.p) this.kick(B,s,x); this.flushAll(); }
+  begin(B){ if (B.go) return; B.go = 1; B.dirty = true; if (B.cup){ for (const s of [0,1]) B.u[s].forEach((x,i) => { if (x.p && x.s < 3){ x.s = 3; this.mark(B,s,i); } }); return; } for (const s of [0,1]) for (const x of B.u[s]) if (x.p) this.kick(B,s,x); this.flushAll(); }
   kick(B,s,x){ const w = this.w(x.p); if (w.mt === B.d) return; x.d += ECO.start(w,this.x(x.p,w,{},B.d)); x.s = 3; this.mark(B,s,B.u[s].indexOf(x)); this.dirty(x.p); this.wsend(x.p,{go:1}); }
   save(B){ const {dirty,ev,ch,full,wl,hc,...o} = B; this.q.exec("INSERT INTO battles VALUES(?,?,?) ON CONFLICT(id) DO UPDATE SET j=excluded.j",B.id,B.d,JSON.stringify(o)); B.dirty = false; }
   flushAll(){ if (this.ft){ clearTimeout(this.ft); this.ft = 0; } for (const B of this.bt.values()) if (B.dirty) this.save(B); for (const [c,M] of this.cms) if (M.dirty){ const {dirty,...o} = M; M.dirty = 0; this.q.exec("INSERT INTO clanm VALUES(?,?) ON CONFLICT(c) DO UPDATE SET j=excluded.j",c,JSON.stringify(o)); } for (const [p,e] of this.ec){ if (e.d){ e.d = 0; if (this.one("SELECT 1 FROM players WHERE id=?",p)) this.q.exec("INSERT INTO eco VALUES(?,?) ON CONFLICT(p) DO UPDATE SET j=excluded.j",p,JSON.stringify(e.w)); } if (!this.on.has(p)) this.ec.delete(p); } }

@@ -5,6 +5,8 @@
   // les fichiers du jeu, sauf ceux listés dans .assetsignore
   "assets": { "directory": "..", "html_handling": "auto-trailing-slash", "not_found_handling": "none" },
   "durable_objects": { "bindings": [{ "name": "WORLD", "class_name": "World" }] },
+  // traduction du tchat Guerre du Monde (part gratuite de chaque jour)
+  "ai": { "binding": "AI" },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["World"] }],
   "vars": {
     "GAME": "https://shadow-war.com/",

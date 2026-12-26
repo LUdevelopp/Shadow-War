@@ -1,7 +1,7 @@
 /* Shadow War : toute l'économie du jeu, au même endroit.
    Le serveur l'exécute (tirages, gains, dépenses) ; le téléphone s'en sert pour afficher les prix. */
 var ECO = (function(){
-  var MULTS = [1,2,3,5,10,20], EMAX = 50, REGEN = 6e5, DAY = 864e5, MEDALS = 10, TIERS = 30, SEASON = 28;
+  var MULTS = [1,3,5,10,15,25,50], EMAX = 50, REGEN = 6e5, DAY = 864e5, MEDALS = 10, TIERS = 30, SEASON = 28;
   /* 3 cartes identiques, sur 100 tirages ; le reste (26) : cartes non identiques */
   var DRAW = [["attack",12],["possession",14],["energy",14],["money",16],["gift",10],["shield",8]];
   var GOLD = [{n:16,eur:"2,49 €"},{n:49,eur:"4,99 €"},{n:106,eur:"9,99 €"},{n:229,eur:"19,99 €"},{n:586,eur:"49,99 €"},{n:1245,eur:"99,99 €"}];
@@ -38,7 +38,7 @@ var ECO = (function(){
   var SHOT = 1.9;
   function price(lv,star){ var b = Math.max(500,lv*100); return star === 0 ? b : star === 1 ? Math.ceil(b*1.5/10)*10 : b*2; }
   function share(lv,k){ return Math.round(price(lv,0)*k/10)*10; }
-  function consol(lv,m){ return Math.ceil(base(lv)*m*.2-1e-9); }
+  function consol(lv,m){ return lv*m; } /* 3 cartes différentes : un tout petit peu d'argent, jamais de possession */
   function tier(n,tr,lv){ var e = PEN.filter(function(x){ return n <= x[0]; })[0], r = lv*(5+n)*(tr+1); return {mo:r,dom:r,en:e[tr+1],go:PGO[n] ? PGO[n][tr] : 0,st:PGO[n] ? 1 : 0}; }
   function place(p){ return p === 1 ? {en:500,go:50,tr:1} : p === 2 ? {en:350,go:35} : p === 3 ? {en:250,go:25} : p <= 7 ? {en:150,go:15} : {en:75,go:5}; }
   /* événement de la saison : le même pour tous, différent de la saison d'avant, 10 jours */
@@ -86,7 +86,7 @@ var ECO = (function(){
   function act(w,m,x){
     var k = m.k, r;
     if (k === "draw"){
-      var on = w.pw.on, fr = on.e > x.now, P2 = on.p > x.now ? 2 : 1, A2 = on.a > x.now ? 2 : 1, q = fr ? FREE : m.m, c0 = fr ? 0 : q, B; if (!fr && q === FREE) return {e:"fin"}; if (!fr && MULTS.indexOf(q) < 0) return {e:"mult"}; if (w.en < c0) return {e:"en",q:c0-w.en};
+      var on = w.pw.on, fr = on.e > x.now, P2 = on.p > x.now ? 2 : 1, A2 = on.a > x.now ? 2 : 1, q = fr ? FREE : m.m, c0 = fr ? 0 : q, B; if (!fr && m.fr) return {e:"fin"}; if (!fr && MULTS.indexOf(q) < 0) return {e:"mult"}; if (w.en < c0) return {e:"en",q:c0-w.en};
       if (w.pg) auto(w,x); w.en -= c0; if (w.en < EMAX && w.en+c0 >= EMAX) w.t = x.now;
       var t = roll(x.rnd); B = base(w.lv)*q; r = {k:"draw",m:q,c:cards(t,x.rnd),t:t,live:x.live ? 1 : 0}; if (fr) r.fr = 1; w.st.dr++; track(w,x,"draws"); if (x.mis) x.mis("draws",1); if (t){ track(w,x,"triples"); track(w,x,t); if (x.mis) x.mis("triples",1); }
       if (t === "attack"){ if (x.live && x.shield()) r.br = 1; else { r.dom = Math.round(B*SHOT); r.mo = w.lv*5*q; w.st.hi++; } if (x.live && x.struck){ var f = x.struck(r.br||0); if (f && w.rv.a && w.rv.a.i === f) r.vg = venge(w,x,r.br ? "b" : "t"); } if (r.br && x.mis) x.mis("shields",1); }
@@ -95,7 +95,7 @@ var ECO = (function(){
       else if (t === "money") r.mo = w.lv*20*q;
       else if (t === "shield"){ if (x.refill()) r.sh = 3; else r.rf = q; }
       else if (t === "gift"){ var M = x.mates(); if (!M.length){ r.en = 5*q; r.me = 1; } else if (m.a){ w.pg = q; r.gf = auto(w,x); } else { w.pg = q; r.ch = M; } }
-      else r.dom = consol(w.lv,q);
+      else r.mo = consol(w.lv,q);
       if (r.dom && P2 > 1){ r.dom *= 2; r.p2 = 1; } if (r.mo && A2 > 1){ r.mo *= 2; r.a2 = 1; }
       if (r.dom && x.live){ x.dom(r.dom); w.st.dm += r.dom; if (x.aid && x.mis) x.mis("aid",1); } w.mo += r.mo||0; w.en += (r.en||0)+(r.rf||0);
       noteDraw(w,x,{q:1,mo:r.mo,en:(r.en||0)+(r.rf||0)-c0,dm:x.live ? r.dom : 0}); return r; }

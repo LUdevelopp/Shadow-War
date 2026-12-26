@@ -34,7 +34,7 @@ function fixtures(seed){ const r = seeded(seed); let a = mix([...Array(14).keys(
 async function photo(u, env, world, ctx){ const k = new Request(new URL(u.pathname,env.GAME)); let r = await caches.default.match(k); if (!r){ r = await world(); if (!r.ok) return new Response(null,{status:404,headers:{"cache-control":"no-store"}}); const c = new Response(r.clone().body,r); c.headers.set("cache-control","public, max-age=86400"); ctx.waitUntil(caches.default.put(k,c)); }
   return new Response(r.body,{headers:{"content-type":"image/jpeg","cache-control":"public, max-age=604800, immutable","access-control-allow-origin":"*","x-content-type-options":"nosniff"}}); }
 export default { async fetch(req, env, ctx){
-  const u = new URL(req.url), o = req.headers.get("Origin"), ok = env.DEV || [env.GAME,env.OLD].some(x => new URL(x).origin === o), world = () => env.WORLD.getByName("monde",{locationHint:"weur"}).fetch(req);
+  const u = new URL(req.url), o = req.headers.get("Origin"), ok = env.DEV || [env.GAME,env.OLD,env.SELF].some(x => new URL(x).origin === o), world = () => env.WORLD.getByName("monde",{locationHint:"weur"}).fetch(req);
   if (u.pathname === "/config") return Response.json({g:!!env.GOOGLE_ID,a:!!env.APPLE_ID},{headers:{"access-control-allow-origin":ok && o || new URL(env.GAME).origin,vary:"Origin","cache-control":"max-age=300"}});
   if (u.pathname === "/ws"){ if (req.headers.get("Upgrade") !== "websocket") return new Response("websocket", {status:426}); return ok ? world() : new Response("origine refusée", {status:403}); }
   if (/^\/a\/\d+-\d+\.jpg$/.test(u.pathname) && req.method === "GET") return photo(u,env,world,ctx);
